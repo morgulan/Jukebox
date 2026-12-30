@@ -1049,7 +1049,7 @@
       }
 
       const pool = state.songs.filter(s => {
-        if (state.activeCategory === 'Sve pjesme' || state.activeCategory === 'Izvođači') return true;
+        if (state.activeCategory === 'Sve pjesme' || state.activeCategory === 'Izvođači' || state.activeCategory === 'Mix Deluxe') return true;
         if (state.activeCategory === 'Mixevi') return s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600);
         return s.genre === state.activeCategory;
       });
@@ -1144,7 +1144,7 @@
       const q = state.searchQuery.trim().toLowerCase();
       const map = new Map();
       state.songs.forEach(s => {
-        if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Izvođači' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return;
+        if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Izvođači' && state.activeCategory !== 'Mix Deluxe' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return;
         if (state.activeCategory === 'Mixevi' && !(s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600))) return;
         const name = decodeHtml(s.artist || 'Nepoznato').trim();
         const key = name.toLowerCase();
@@ -1824,9 +1824,84 @@
 
   <!-- Meniji i popisi bez sličica -->
   <style>
-    .main-grid { grid-template-columns: minmax(0,1fr) 340px !important; }
+    .app-shell {
+      height: 100vh !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .main-grid {
+      grid-template-columns: minmax(0, 1fr) 360px !important;
+      flex: 1 !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
     .main-grid > aside:first-child, #btn-view-toggle, #browse-mode-pills { display: none !important; }
-    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr !important; } }
+    .main-grid > main {
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    #items-container {
+      flex: 1 !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .main-grid > aside:last-child {
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      border-left: 1px solid var(--border-hairline) !important;
+    }
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: minmax(0, 1fr) auto !important;
+      }
+      .main-grid > main {
+        order: 1;
+        height: 100% !important;
+      }
+      .main-grid > aside:last-child {
+        order: 2;
+        height: auto !important;
+        max-height: 44vh !important;
+        overflow-y: auto !important;
+        border-left: 0 !important;
+        border-top: 2px solid var(--accent) !important;
+      }
+      .player-frame {
+        max-height: 190px !important;
+      }
+    }
+
+    /* Mix Deluxe bar & checkboxes */
+    .mix-deluxe-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row .chk {
+      width: 22px;
+      height: 22px;
+      margin-left: 10px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
     #menubar { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding:8px 14px;
       background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); position:relative; z-index:30; }
@@ -1876,8 +1951,49 @@
     const cat = (label, value) => ({ label, cat: value, run: () => selectCategory(value) });
     const sort = (label, key) => ({ label, sort: key, run: () => { sortBy = key; state.selectedIndex = 0; renderItems(); } });
 
+    const mixSelectedArtists = new Set();
+    let mixPlayMode = 'shuffle';
+
+    function toggleMixArtist(name) {
+      if (mixSelectedArtists.has(name)) mixSelectedArtists.delete(name);
+      else mixSelectedArtists.add(name);
+      renderItems();
+    }
+
+    function selectAllVisibleMixArtists() {
+      const list = getUniqueArtistsList();
+      list.forEach(a => mixSelectedArtists.add(a.name));
+      renderItems();
+    }
+
+    function clearMixSelection() {
+      mixSelectedArtists.clear();
+      renderItems();
+    }
+
+    function generateMixDeluxe() {
+      if (!mixSelectedArtists.size) return showToast('Označi barem jednog izvođača za Mix Deluxe.');
+      const selectedLower = new Set(Array.from(mixSelectedArtists).map(x => x.toLowerCase()));
+      let pool = state.songs.filter(s => selectedLower.has((s.artist || '').toLowerCase()));
+      if (!pool.length) return showToast('Nema pjesama za odabrane izvođače.');
+
+      if (mixPlayMode === 'shuffle') {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      } else {
+        pool.sort((a, b) => txt(a.artist, b.artist) || txt(a.title, b.title));
+      }
+
+      state.queue = pool.slice(1);
+      renderQueue();
+      playSong(pool[0]);
+      showToast(`Mix Deluxe pokrenut: ${pool.length} pjesama (${mixSelectedArtists.size} izvođača)`);
+    }
+
     const MENUS = {
-      'Glazba': [cat('Izvođači', 'Izvođači'), cat('Sve pjesme', 'Sve pjesme'), cat('Mixevi', 'Mixevi'), cat('Plejliste', 'Plejliste')],
+      'Glazba': [cat('Izvođači', 'Izvođači'), cat('Sve pjesme', 'Sve pjesme'), cat('Mixevi', 'Mixevi'), cat('Mix Deluxe', 'Mix Deluxe'), cat('Plejliste', 'Plejliste')],
       'Žanrovi': ['Trap & Novi Val', 'Turbofolk & Folk', 'Narodna & Kafanska', 'Pop & Zabavna', 'Ex-YU Rock & Classic'].map(g => cat(g, g)),
       'Radio': RADIO_COUNTRIES.map(c => ({ label: c === 'SVE' ? 'Sve stanice' : c, run: () => { selectCategory(C); setRadioCountry(c); } })),
       'Sortiraj': [sort('Po izvođaču', 'artist'), sort('Po nazivu pjesme', 'title'), sort('Najnovije prvo', 'year')],
@@ -1944,7 +2060,49 @@
       let html = '', info = '';
       actions = [];
 
-      if (category === 'Plejliste') {
+      if (category === 'Mix Deluxe') {
+        const list = getUniqueArtistsList();
+        info = `${list.length} izvođača • označeno ${mixSelectedArtists.size}`;
+        const toolbar = `
+          <div class="mix-deluxe-bar">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="text-xs font-bold text-[#d4a853]">Mix Deluxe — Odaberi izvođače (${mixSelectedArtists.size})</span>
+              <span class="text-[11px] text-slate-400">Označi koga želiš u mixu i klikni Pokreni</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-a="${act(() => { mixPlayMode = mixPlayMode === 'shuffle' ? 'order' : 'shuffle'; renderItems(); })}"
+                class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-200 text-xs font-medium">
+                ${mixPlayMode === 'shuffle' ? '🔀 Izmiješaj' : '☰ Po redu'}
+              </button>
+              <button data-a="${act(selectAllVisibleMixArtists)}"
+                class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-200 text-xs font-medium">
+                Svi
+              </button>
+              <button data-a="${act(clearMixSelection)}"
+                class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-400 text-xs font-medium">
+                Očisti
+              </button>
+              <button data-a="${act(generateMixDeluxe)}"
+                class="px-3.5 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] text-xs font-bold">
+                ▶ Pokreni Mix Deluxe
+              </button>
+            </div>
+          </div>`;
+        let letter = '';
+        html = toolbar + list.map(a => {
+          const first = a.name.charAt(0).toUpperCase();
+          const head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
+          const checked = mixSelectedArtists.has(a.name) ? 'checked' : '';
+          const aIdx = act(() => toggleMixArtist(a.name));
+          return head + `<div class="row ${checked ? 'playing' : ''}">
+            <input type="checkbox" class="chk" ${checked} data-a="${aIdx}" />
+            <button class="main" data-a="${aIdx}">
+              <span class="t">${escapeHtml(a.name)}</span>
+              <span class="m">${escapeHtml(a.count + ' pj.')}</span>
+            </button>
+          </div>`;
+        }).join('');
+      } else if (category === 'Plejliste') {
         const list = getSmartPlaylists();
         info = `${list.length} plejlista`;
         html = list.map(p => row({
