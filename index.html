@@ -8,23 +8,22 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
     :root {
-      --bg-deep: #050814;
-      --bg-panel: #0b122b;
-      --bg-card: #10193a;
-      --gold: #f5c542;
-      --gold-dark: #b88912;
-      --cyan: #22d3ee;
-      --pink: #f43f8e;
-      --red-btn: #dc2626;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-base: #0b101a;
+      --bg-surface: #121926;
+      --bg-elevated: #1a2333;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --accent: #d4a853;
+      --accent-soft: rgba(212, 168, 83, 0.14);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
     }
 
     html, body {
@@ -32,217 +31,162 @@
       padding: 0;
       height: 100%;
       width: 100%;
-      background: radial-gradient(circle at top center, #141f4d 0%, #070b1a 48%, #04060f 100%);
-      color: var(--text-main);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    .font-neon {
-      font-family: 'Orbitron', 'Inter', sans-serif;
-    }
-
-    /* Glavni kabinet */
-    .cabinet-shell {
+    .app-shell {
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
-      max-width: 1680px;
-      margin: 0 auto;
-      padding: 0.65rem;
-      gap: 0.65rem;
-    }
-
-    /* Gornji zaobljeni neonski luk */
-    .arched-header {
-      position: relative;
-      background: linear-gradient(180deg, #1b2861 0%, #0b122b 100%);
-      border: 2px solid var(--gold);
-      border-radius: 999px 999px 18px 18px / 38px 38px 18px 18px;
-      box-shadow:
-        0 0 24px rgba(245, 197, 66, 0.25),
-        inset 0 2px 12px rgba(34, 211, 238, 0.22);
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .neon-title {
-      color: #fff;
-      text-shadow:
-        0 0 8px rgba(34, 211, 238, 0.9),
-        0 0 18px rgba(244, 63, 142, 0.65),
-        0 2px 0 #1e293b;
-      letter-spacing: 0.08em;
-    }
-
-    .coin-badge {
-      background: linear-gradient(145deg, #fde047, #d97706);
-      color: #0f172a;
-      border: 2px solid #fef08a;
-      box-shadow: 0 0 14px rgba(245, 197, 66, 0.5), inset 0 1px 2px rgba(255,255,255,0.8);
-    }
-
-    /* Glavni 3-stupačni kiosk raspored */
-    .kiosk-grid {
-      display: grid;
-      grid-template-columns: 220px minmax(0, 1fr) 340px;
-      gap: 0.75rem;
-      flex: 1;
-      min-height: 0;
-    }
-
-    @media (max-width: 1180px) {
-      .kiosk-grid {
-        grid-template-columns: 195px minmax(0, 1fr) 300px;
-      }
-    }
-
-    @media (max-width: 960px) {
-      .kiosk-grid {
-        grid-template-columns: 1fr;
-      }
-      .kiosk-col-center {
-        max-height: none;
-      }
-    }
-
-    .kiosk-panel {
-      background: rgba(11, 18, 43, 0.92);
-      border: 1px solid rgba(245, 197, 66, 0.32);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
+      height: 100vh;
+      width: 100%;
       overflow: hidden;
     }
 
-    .kiosk-col-center {
-      min-width: 0;
-      min-height: 460px;
-      max-height: calc(100vh - 205px);
-    }
-
-    .kiosk-col-right {
-      min-width: 0;
-      max-height: calc(100vh - 205px);
-    }
-
     @media (max-width: 960px) {
-      .kiosk-col-right, .kiosk-col-center {
-        max-height: none;
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
       }
     }
 
-    /* Prilagođeni scrollbar */
-    .nice-scroll {
+    /* 3-stupačni layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr) 340px;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    @media (max-width: 1200px) {
+      .main-grid {
+        grid-template-columns: 200px minmax(0, 1fr) 300px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+        flex: none;
+      }
+    }
+
+    /* Diskretni scrollbar */
+    .clean-scroll {
       overflow-y: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(245, 197, 66, 0.45) rgba(7, 11, 26, 0.5);
+      scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
     }
-    .nice-scroll::-webkit-scrollbar {
+    .clean-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
-    .nice-scroll::-webkit-scrollbar-track {
-      background: rgba(7, 11, 26, 0.6);
-      border-radius: 99px;
+    .clean-scroll::-webkit-scrollbar-track {
+      background: transparent;
     }
-    .nice-scroll::-webkit-scrollbar-thumb {
-      background: rgba(245, 197, 66, 0.45);
-      border-radius: 99px;
+    .clean-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+    .clean-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
-    /* Aktivna kategorija */
-    .cat-btn {
+    /* Navigacijski gumbi u lijevom stupcu */
+    .nav-pill {
       width: 100%;
       text-align: left;
-      padding: 0.62rem 0.75rem;
+      padding: 0.625rem 0.875rem;
       border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      background: rgba(16, 25, 58, 0.75);
-      color: #cbd5e1;
-      transition: all 0.16s ease;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
+      gap: 0.65rem;
+      transition: all 0.15s ease;
+      cursor: pointer;
     }
-    .cat-btn:hover {
-      border-color: rgba(245, 197, 66, 0.5);
-      color: #fff;
-      background: rgba(245, 197, 66, 0.12);
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
     }
-    .cat-btn.active {
-      background: linear-gradient(90deg, rgba(245, 197, 66, 0.92), rgba(217, 119, 6, 0.9));
-      color: #070b1a;
-      border-color: #fde047;
-      box-shadow: 0 0 14px rgba(245, 197, 66, 0.35);
+    .nav-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(212, 168, 83, 0.25);
+      font-weight: 600;
     }
 
     /* A-Ž tipke */
-    .alpha-btn {
-      min-width: 28px;
-      height: 28px;
-      padding: 0 6px;
+    .alpha-key {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
       border-radius: 7px;
       font-size: 0.72rem;
-      font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: #0f1735;
-      color: #cbd5e1;
-      transition: all 0.14s ease;
+      font-weight: 600;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.12s ease;
       flex-shrink: 0;
+      cursor: pointer;
     }
-    .alpha-btn:hover {
-      border-color: var(--cyan);
-      color: #fff;
+    .alpha-key:hover {
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
     }
-    .alpha-btn.active {
-      background: var(--cyan);
-      color: #04101f;
-      border-color: #67e8f9;
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+    .alpha-key.active {
+      background: var(--accent);
+      color: #0b101a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .alpha-key.empty {
+      opacity: 0.28;
+      color: var(--text-muted);
+    }
+    .alpha-key.empty:hover {
+      opacity: 0.6;
     }
 
-    /* Kartica pjesme */
-    .song-card {
-      background: linear-gradient(180deg, #111b40 0%, #0b122b 100%);
-      border: 1px solid rgba(245, 197, 66, 0.22);
+    /* Kartice */
+    .media-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       border-radius: 12px;
       overflow: hidden;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
     }
-    .song-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    .media-card:hover {
+      background: var(--bg-elevated);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
     }
-    .song-card.selected {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45);
+    .media-card.selected {
+      border-color: var(--accent);
     }
 
-    /* YouTube player container + Audio Mode */
-    .player-stage {
+    /* Player i Audio-Only mod */
+    .player-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #03060f;
-      border-bottom: 1px solid rgba(245, 197, 66, 0.28);
+      background: #070a11;
+      border-bottom: 1px solid var(--border-hairline);
       overflow: hidden;
     }
     #yt-player-wrap {
       width: 100%;
       height: 100%;
-      position: relative;
-      z-index: 1;
     }
     #yt-player-wrap iframe {
       width: 100%;
@@ -261,240 +205,245 @@
       top: 0;
     }
 
-    /* Vinil i ekvilajzer animacija */
-    @keyframes spinVinyl {
+    /* Diskretna animacija vinila i ekvilajzera */
+    @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .vinyl-spin {
-      animation: spinVinyl 6s linear infinite;
+    .vinyl-disc {
+      animation: spinSlow 9s linear infinite;
     }
 
-    @keyframes eqBounce {
-      0%, 100% { height: 6px; }
-      50% { height: 28px; }
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 18px; }
     }
     .eq-bar {
-      width: 5px;
+      width: 3px;
       border-radius: 99px;
-      background: linear-gradient(to top, #22d3ee, #f5c542, #f43f8e);
-      animation: eqBounce 0.8s ease-in-out infinite;
+      background: var(--accent);
+      animation: eqPulse 0.85s ease-in-out infinite;
     }
-    .eq-bar:nth-child(2) { animation-delay: 0.12s; animation-duration: 0.65s; }
-    .eq-bar:nth-child(3) { animation-delay: 0.25s; animation-duration: 0.9s; }
-    .eq-bar:nth-child(4) { animation-delay: 0.08s; animation-duration: 0.72s; }
-    .eq-bar:nth-child(5) { animation-delay: 0.3s; animation-duration: 0.6s; }
-    .eq-bar:nth-child(6) { animation-delay: 0.18s; animation-duration: 0.85s; }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; animation-duration: 0.7s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; animation-duration: 0.95s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.78s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.25s; animation-duration: 0.65s; }
     .eq-paused .eq-bar {
       animation-play-state: paused;
-      height: 6px !important;
+      height: 4px !important;
     }
 
-    /* Donja upravljačka ploča */
-    .control-deck {
-      background: linear-gradient(180deg, #131c42 0%, #090e21 100%);
-      border: 2px solid rgba(245, 197, 66, 0.45);
-      border-radius: 16px;
-      padding: 0.6rem 1rem;
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.1);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .dpad-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #ef4444, #991b1b);
-      border: 2px solid #fca5a5;
-      color: #fff;
-      font-weight: 900;
-      box-shadow: 0 3px 0 #450a0a, 0 5px 10px rgba(0,0,0,0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-      transition: transform 0.08s ease;
-    }
-    .dpad-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #450a0a;
-    }
-
-    .start-btn {
-      width: 78px;
-      height: 78px;
+    /* Prilagođeni range slider */
+    input[type="range"].sleek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
       border-radius: 999px;
-      background: radial-gradient(circle at 35% 30%, #ff6b6b 0%, #dc2626 55%, #7f1d1d 100%);
-      border: 4px solid var(--gold);
-      color: #fff;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      box-shadow:
-        0 0 22px rgba(245, 197, 66, 0.55),
-        0 0 14px rgba(239, 68, 68, 0.7),
-        0 5px 0 #450a0a;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].sleek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
       cursor: pointer;
     }
-    .start-btn:hover {
-      transform: scale(1.04);
-    }
-    .start-btn:active {
-      transform: translateY(3px) scale(0.98);
-      box-shadow: 0 2px 0 #450a0a, 0 0 16px rgba(245, 197, 66, 0.8);
-    }
-    @media (max-width: 640px) {
-      .start-btn {
-        width: 64px;
-        height: 64px;
-        font-size: 0.68rem;
-      }
+    input[type="range"].sleek-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="cabinet-shell">
-    <!-- Gornji zaobljeni luk -->
-    <header class="arched-header">
-      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <span class="text-amber-300 text-lg sm:text-2xl select-none" aria-hidden="true">★</span>
-        <div class="min-w-0">
-          <h1 class="font-neon neon-title font-black text-base sm:text-xl md:text-2xl truncate">SOUNDBOX JUKEBOX</h1>
-          <div class="flex items-center gap-2 text-[10px] sm:text-xs text-cyan-300 font-semibold">
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-extrabold tracking-wide">FREE PLAY</span>
-            <span id="header-song-count" class="text-slate-300">0 pjesama</span>
+  <div class="app-shell">
+    <!-- GLAVNI 3-STUPAČNI RASPORED -->
+    <div class="main-grid">
+      <!-- 1. LIJEVI STUPAC: Navigacija -->
+      <aside class="bg-[#0e1420] border-b lg:border-b-0 lg:border-r border-white/[0.08] flex flex-col justify-between p-3.5 gap-4 min-w-0">
+        <div class="flex flex-col gap-5 min-w-0">
+          <!-- Minimalni brand -->
+          <div class="px-2 pt-1 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold tracking-tight text-slate-100 truncate">SOUNDBOX <span class="text-[#d4a853]">PRO</span></div>
+              <div id="header-song-count" class="text-[11px] text-slate-400 mt-0.5">0 pjesama</div>
+            </div>
+          </div>
+
+          <!-- Glavne sekcije -->
+          <nav id="primary-nav" class="flex flex-col gap-1" aria-label="Glavna navigacija">
+            <button class="nav-pill" data-cat="Izvođači" onclick="selectCategory('Izvođači')">
+              <span class="opacity-80">🎤</span><span class="truncate">Izvođači</span>
+            </button>
+            <button class="nav-pill" data-cat="Plejliste" onclick="selectCategory('Plejliste')">
+              <span class="opacity-80">📂</span><span class="truncate">Plejliste</span>
+            </button>
+            <button class="nav-pill" data-cat="Mixevi" onclick="selectCategory('Mixevi')">
+              <span class="opacity-80">🎧</span><span class="truncate">Mixevi</span>
+            </button>
+            <button class="nav-pill" data-cat="Radio (HR/BiH/SRB/CG)" onclick="selectCategory('Radio (HR/BiH/SRB/CG)')">
+              <span class="opacity-80">📻</span><span class="truncate">Radio (HR/BiH/SRB/CG)</span>
+            </button>
+            <button class="nav-pill" data-cat="Sve pjesme" onclick="selectCategory('Sve pjesme')">
+              <span class="opacity-80">🎵</span><span class="truncate">Sve pjesme</span>
+            </button>
+          </nav>
+
+          <!-- Žanrovski filteri (suptilno odvojeni) -->
+          <div class="pt-3 border-t border-white/[0.06] flex flex-col gap-1">
+            <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Žanrovi</div>
+            <button class="nav-pill text-xs py-1.5" data-cat="Trap & Novi Val" onclick="selectCategory('Trap & Novi Val')">
+              <span class="truncate">Trap &amp; Novi Val</span>
+            </button>
+            <button class="nav-pill text-xs py-1.5" data-cat="Turbofolk & Folk" onclick="selectCategory('Turbofolk & Folk')">
+              <span class="truncate">Turbofolk &amp; Folk</span>
+            </button>
+            <button class="nav-pill text-xs py-1.5" data-cat="Narodna & Kafanska" onclick="selectCategory('Narodna & Kafanska')">
+              <span class="truncate">Narodna &amp; Kafanska</span>
+            </button>
+            <button class="nav-pill text-xs py-1.5" data-cat="Pop & Zabavna" onclick="selectCategory('Pop & Zabavna')">
+              <span class="truncate">Pop &amp; Zabavna</span>
+            </button>
+            <button class="nav-pill text-xs py-1.5" data-cat="Ex-YU Rock & Classic" onclick="selectCategory('Ex-YU Rock & Classic')">
+              <span class="truncate">Ex-YU Rock &amp; Classic</span>
+            </button>
           </div>
         </div>
-        <span class="text-amber-300 text-lg sm:text-2xl select-none hidden sm:inline" aria-hidden="true">★</span>
-      </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <div class="coin-badge rounded-full px-3 py-1 flex items-center gap-1.5 text-xs font-black">
-          <span>RED:</span>
-          <span id="header-queue-count">0</span>
-        </div>
-        <button id="btn-view-toggle" onclick="toggleViewMode()"
-          class="px-3 py-1.5 rounded-xl bg-[#0b122b] border border-cyan-400/40 hover:border-cyan-300 text-cyan-200 text-xs font-bold transition">
-          ☰ Lista
-        </button>
-        <button onclick="openSettingsModal()"
-          class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 text-xs font-black shadow transition">
-          ⚙ Postavke &amp; Baza
-        </button>
-      </div>
-    </header>
-
-    <!-- Glavni 3-stupačni Kiosk -->
-    <main class="kiosk-grid">
-      <!-- LIJEVI STUPAC: Kategorije -->
-      <aside class="kiosk-panel p-2.5 gap-2">
-        <div class="text-[11px] font-black uppercase tracking-wider text-amber-300 px-1 flex items-center justify-between">
-          <span>Kategorije</span>
-          <span id="active-cat-badge" class="text-[10px] text-cyan-300">Sve</span>
-        </div>
-        <div id="category-list" class="flex flex-col gap-1.5"></div>
-
-        <!-- Podfilteri za Mixeve (prikazuju se samo kad je aktivan Mixevi) -->
-        <div id="mix-duration-panel" class="hidden mt-2 pt-2 border-t border-amber-400/25 flex flex-col gap-1.5">
-          <div class="text-[10px] font-black uppercase tracking-wider text-cyan-300 px-1">Trajanje mixeva</div>
-          <div id="mix-duration-list" class="flex flex-col gap-1"></div>
-        </div>
-
-        <!-- Podfilteri za Plejliste (prikazuju se samo kad je aktivan Plejliste) -->
-        <div id="playlist-filter-panel" class="hidden mt-2 pt-2 border-t border-amber-400/25 flex flex-col gap-1.5">
-          <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 px-1">Filter plejlista</div>
-          <div id="playlist-filter-list" class="flex flex-col gap-1"></div>
-          <div class="text-[10px] font-black uppercase tracking-wider text-cyan-300 px-1 mt-1">Sortiranje</div>
-          <select id="playlist-sort-select" onchange="setPlaylistSort(this.value)"
-            class="w-full bg-[#070b1a] border border-cyan-400/35 focus:border-amber-400 rounded-lg px-2 py-1.5 text-[11px] text-white outline-none">
-            <option value="views">Sortiraj: Najgledanije prvo</option>
-            <option value="date">Sortiraj: Najnovije prvo</option>
-            <option value="count">Sortiraj: Broj pjesama</option>
-          </select>
-        </div>
-
-        <!-- Podfilteri država za Radio -->
-        <div id="radio-country-panel" class="hidden mt-2 pt-2 border-t border-amber-400/25 flex flex-col gap-1.5">
-          <div class="text-[10px] font-black uppercase tracking-wider text-pink-300 px-1">Država stanice</div>
-          <div id="radio-country-list" class="flex flex-wrap gap-1"></div>
-          <button onclick="refreshRadioFromApi()"
-            class="mt-1 w-full bg-pink-600/80 hover:bg-pink-500 text-white text-[11px] font-bold py-1.5 px-2 rounded-lg transition">
-            🔄 Osvježi Radio API
+        <!-- Donji dio sidebara: Postavke & FREE PLAY -->
+        <div class="pt-3 border-t border-white/[0.06] flex flex-col gap-2">
+          <button onclick="openSettingsModal()"
+            class="nav-pill bg-[#121926] border border-white/[0.08] hover:border-white/[0.16] text-slate-200 justify-between">
+            <span class="flex items-center gap-2 truncate"><span>⚙</span> Postavke &amp; Baza</span>
           </button>
+          <div class="px-2.5 py-1.5 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-wider uppercase text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> FREE PLAY
+            </span>
+            <span id="sidebar-queue-badge" class="text-[11px] font-medium text-slate-400">Red: 0</span>
+          </div>
         </div>
       </aside>
 
-      <!-- SREDNJI STUPAC: Pretraga, A-Ž i Kartice -->
-      <section class="kiosk-panel kiosk-col-center p-2.5 gap-2.5">
-        <!-- Pretraga -->
-        <div class="flex items-center gap-2">
-          <div class="relative flex-1 min-w-0">
-            <input id="search-input" type="text" placeholder="Traži izvođača, pjesmu ili radio stanicu..."
-              oninput="handleSearchInput(this.value)"
-              class="w-full bg-[#070b1a] border border-amber-400/35 focus:border-cyan-400 rounded-xl pl-3 pr-8 py-2 text-xs sm:text-sm text-white placeholder-slate-400 outline-none" />
-            <button onclick="clearSearch()" title="Očisti pretragu"
-              class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1">✕</button>
+      <!-- 2. SREDNJI STUPAC: Pretraga, A-Ž i Sadržaj -->
+      <main class="flex flex-col min-w-0 min-h-0 bg-[#0b101a]">
+        <!-- Gornja traka -->
+        <header class="px-4 sm:px-6 pt-4 pb-3 border-b border-white/[0.07] flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Pretraga -->
+            <div class="relative flex-1 min-w-[200px]">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="search-input" type="text" placeholder="Pretraži izvođača, pjesmu, mix ili stanicu..."
+                oninput="state.searchQuery = this.value; state.selectedIndex = 0; renderItems();"
+                class="w-full bg-[#121926] border border-white/[0.08] focus:border-[#d4a853]/60 rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 outline-none transition" />
+              <button onclick="clearSearch()" title="Očisti pretragu"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 text-xs">✕</button>
+            </div>
+
+            <!-- Kompaktan prekidač načina pregleda -->
+            <div id="browse-mode-pills" class="flex items-center p-0.5 rounded-xl bg-[#121926] border border-white/[0.08] flex-shrink-0">
+              <button id="pill-mode-artists" onclick="setBrowseMode('artists')"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap">
+                Po izvođačima
+              </button>
+              <button id="pill-mode-songs" onclick="setBrowseMode('songs')"
+                class="px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap">
+                Sve pjesme
+              </button>
+            </div>
+
+            <!-- Grid / Lista prekidač -->
+            <button id="btn-view-toggle" onclick="toggleViewMode()"
+              class="px-3 py-2 rounded-xl bg-[#121926] border border-white/[0.08] hover:border-white/[0.2] text-slate-300 text-xs font-medium transition whitespace-nowrap">
+              ☰ Lista
+            </button>
           </div>
-          <button onclick="shuffleAndPlay()"
-            class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold whitespace-nowrap transition">
-            🔀 Slučajno
-          </button>
+
+          <!-- Horizontalna A-Ž traka -->
+          <div id="alpha-strip" class="flex items-center gap-1 overflow-x-auto clean-scroll pb-0.5"></div>
+
+          <!-- Kontekstualni podfilteri (Mixevi / Plejliste / Radio) -->
+          <div id="subfilters-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-1">
+            <!-- Mixevi -->
+            <div id="mix-duration-panel" class="hidden flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] text-slate-500 mr-1">Trajanje:</span>
+              <div id="mix-duration-list" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+
+            <!-- Plejliste -->
+            <div id="playlist-filter-panel" class="hidden w-full flex flex-wrap items-center justify-between gap-2">
+              <div id="playlist-filter-list" class="flex flex-wrap items-center gap-1.5"></div>
+              <select id="playlist-sort-select" onchange="setPlaylistSort(this.value)"
+                class="bg-[#121926] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none focus:border-[#d4a853]/60">
+                <option value="views">Sortiraj: Najgledanije</option>
+                <option value="date">Sortiraj: Najnovije</option>
+                <option value="count">Sortiraj: Broj pjesama</option>
+              </select>
+            </div>
+
+            <!-- Radio -->
+            <div id="radio-country-panel" class="hidden w-full flex flex-wrap items-center justify-between gap-2">
+              <div id="radio-country-list" class="flex flex-wrap items-center gap-1.5"></div>
+              <button onclick="refreshRadioFromApi()"
+                class="px-3 py-1.5 rounded-lg bg-[#1a2333] hover:bg-[#232f44] border border-white/[0.1] text-slate-200 text-xs font-medium transition">
+                ↻ Osvježi Radio API
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Meta redak -->
+        <div class="px-4 sm:px-6 pt-3 pb-1 flex items-center justify-between text-xs text-slate-400">
+          <div class="flex items-center gap-2">
+            <h2 id="active-section-title" class="text-sm font-semibold text-slate-100">Izvođači</h2>
+            <span id="results-info" class="text-xs text-slate-500">0 stavki</span>
+          </div>
+          <span id="active-filter-summary" class="text-xs font-medium text-[#d4a853]"></span>
         </div>
 
-        <!-- A-Ž filter -->
-        <div id="alpha-strip" class="flex items-center gap-1 overflow-x-auto nice-scroll pb-1"></div>
+        <!-- Glavni prostor s karticama -->
+        <div id="items-container" class="flex-1 clean-scroll px-4 sm:px-6 py-3"></div>
+      </main>
 
-        <!-- Brojač rezultata -->
-        <div class="flex items-center justify-between text-[11px] text-slate-400 px-0.5">
-          <span id="results-info">Prikazano 0 stavki</span>
-          <span id="active-filter-summary" class="text-amber-300 font-semibold"></span>
-        </div>
-
-        <!-- Grid / Lista pjesama ili radija -->
-        <div id="items-container" class="flex-1 nice-scroll pr-1"></div>
-      </section>
-
-      <!-- DESNI STUPAC: Player + Radio + Red čekanja -->
-      <aside class="kiosk-panel kiosk-col-right">
+      <!-- 3. DESNI STUPAC: Player i Red čekanja -->
+      <aside class="bg-[#0e1420] border-t lg:border-t-0 lg:border-l border-white/[0.08] flex flex-col min-w-0 min-h-0">
         <!-- Zaglavlje playera -->
-        <div class="px-3 py-2 bg-[#070b1a] border-b border-amber-400/25 flex items-center justify-between gap-2">
-          <span class="text-[11px] font-black uppercase tracking-wider text-amber-300 truncate">
-            ▶ Sada svira
-          </span>
+        <div class="px-4 py-3 border-b border-white/[0.07] flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sada svira</span>
           <button id="btn-audio-toggle" onclick="toggleAudioOnlyMode()"
-            class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-cyan-400/40 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 transition whitespace-nowrap">
-            🎵 Ugasi video
+            class="px-2.5 py-1 rounded-lg text-[11px] font-medium border border-white/[0.1] bg-[#121926] hover:bg-[#1a2333] text-slate-300 transition whitespace-nowrap">
+            Ugasi video
           </button>
         </div>
 
-        <!-- YouTube Player Stage + Audio Only Overlay -->
-        <div class="player-stage">
+        <!-- 16:9 Player Stage -->
+        <div class="player-frame">
           <div id="yt-player-wrap">
             <iframe id="yt-iframe"
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowfullscreen
-              title="YouTube Jukebox Player"></iframe>
+              title="SOUNDBOX Player"></iframe>
           </div>
 
-          <!-- Audio Mod / Vizualizator -->
+          <!-- Minimalni Audio Mod overlay -->
           <div id="audio-only-overlay"
-            class="hidden absolute inset-0 z-10 bg-[radial-gradient(circle_at_center,#1b2861_0%,#070b1a_75%)] flex flex-col items-center justify-center p-4 text-center gap-2">
-            <div class="w-16 h-16 rounded-full border-4 border-amber-400/80 bg-[#050814] flex items-center justify-center shadow-[0_0_20px_rgba(245,197,66,0.45)] vinyl-spin">
-              <div class="w-5 h-5 rounded-full bg-amber-400 border-2 border-slate-900"></div>
+            class="hidden absolute inset-0 z-10 bg-[#0d1320] flex flex-col items-center justify-center p-5 text-center gap-3">
+            <div class="w-16 h-16 rounded-full border border-white/[0.12] bg-[#151d2e] flex items-center justify-center shadow-lg vinyl-disc">
+              <div class="w-5 h-5 rounded-full bg-[#d4a853] border-4 border-[#0b101a]"></div>
             </div>
-            <span class="text-[10px] font-black tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300">
-              AUDIO MOD AKTIVAN
-            </span>
-            <div id="audio-overlay-title" class="text-xs font-extrabold text-white line-clamp-1 px-2">Odaberi pjesmu za početak</div>
-            <div id="audio-overlay-artist" class="text-[11px] text-amber-300 font-semibold line-clamp-1">SOUNDBOX PRO</div>
-            <div id="audio-eq" class="flex items-end gap-1.5 h-8 mt-1">
-              <div class="eq-bar"></div>
+            <div class="min-w-0 max-w-full px-2">
+              <div id="audio-overlay-title" class="text-xs font-semibold text-slate-100 truncate">Odaberi pjesmu</div>
+              <div id="audio-overlay-artist" class="text-[11px] text-[#d4a853] truncate mt-0.5">Audio mod</div>
+            </div>
+            <div id="audio-eq" class="flex items-end gap-1 h-5">
               <div class="eq-bar"></div>
               <div class="eq-bar"></div>
               <div class="eq-bar"></div>
@@ -503,210 +452,204 @@
             </div>
           </div>
 
-          <!-- Prazno stanje ako ništa ne svira -->
+          <!-- Prazno stanje -->
           <div id="player-empty-overlay"
-            class="absolute inset-0 z-10 bg-[#050814] flex flex-col items-center justify-center p-4 text-center gap-2">
-            <div class="text-3xl">🎶</div>
-            <div class="text-xs font-bold text-amber-300">Jukebox spreman</div>
-            <div class="text-[11px] text-slate-400">Odaberi pjesmu, mix ili radio stanicu.</div>
+            class="absolute inset-0 z-10 bg-[#0d1320] flex flex-col items-center justify-center p-4 text-center gap-1.5">
+            <div class="w-10 h-10 rounded-full bg-[#1a2333] flex items-center justify-center text-slate-400 text-sm mb-1">♪</div>
+            <div class="text-xs font-semibold text-slate-200">Jukebox spreman</div>
+            <div class="text-[11px] text-slate-500">Odaberi pjesmu, mix ili radio</div>
           </div>
         </div>
 
-        <!-- Trenutni info -->
-        <div class="px-3 py-2 border-b border-white/10 bg-[#090f25]">
-          <div id="now-playing-title" class="text-xs font-extrabold text-white truncate">Ništa ne svira</div>
-          <div class="flex items-center justify-between gap-2 mt-0.5">
-            <span id="now-playing-artist" class="text-[11px] text-amber-300 font-semibold truncate">—</span>
-            <span id="now-playing-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold whitespace-nowrap">IDLE</span>
-          </div>
-        </div>
-
-        <!-- Ugrađeni HTML5 Radio Player -->
-        <div id="radio-player-card" class="hidden px-3 py-2.5 bg-gradient-to-r from-pink-950/70 to-indigo-950/70 border-b border-pink-400/35 flex flex-col gap-2">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Trenutno svira info + kontrole -->
+        <div class="px-4 py-3 border-b border-white/[0.07] bg-[#121926]/50 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-[10px] font-black text-pink-300 uppercase tracking-wider">📻 Radio uživo</div>
-              <div id="radio-station-name" class="text-xs font-extrabold text-white truncate">—</div>
+              <div id="now-playing-title" class="text-sm font-semibold text-slate-100 truncate">Ništa ne svira</div>
+              <div id="now-playing-artist" class="text-xs text-[#d4a853] truncate mt-0.5">—</div>
             </div>
-            <div id="radio-eq" class="flex items-end gap-1 h-5 eq-paused">
-              <div class="eq-bar" style="width:4px"></div>
-              <div class="eq-bar" style="width:4px"></div>
-              <div class="eq-bar" style="width:4px"></div>
-              <div class="eq-bar" style="width:4px"></div>
+            <span id="now-playing-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-400 whitespace-nowrap">IDLE</span>
+          </div>
+
+          <!-- Kompaktne kontrole -->
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-1.5">
+              <button onclick="moveSelection(-1)" title="Prethodna"
+                class="w-8 h-8 rounded-lg bg-[#1a2333] hover:bg-[#232f44] text-slate-200 text-xs flex items-center justify-center transition">⏮</button>
+              <button onclick="startButtonAction()" title="Pusti / Pokreni red"
+                class="w-9 h-8 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-bold text-xs flex items-center justify-center transition">▶</button>
+              <button onclick="playNextFromQueue()" title="Sljedeća"
+                class="w-8 h-8 rounded-lg bg-[#1a2333] hover:bg-[#232f44] text-slate-200 text-xs flex items-center justify-center transition">⏭</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-400">🔊</span>
+              <input id="radio-volume" type="range" min="0" max="1" step="0.05" value="0.85"
+                oninput="setRadioVolume(this.value)"
+                class="sleek-slider w-20" />
             </div>
           </div>
-          <div class="flex items-center gap-2">
+        </div>
+
+        <!-- Ugrađeni HTML5 Radio Player (prikazuje se samo dok svira radio) -->
+        <div id="radio-player-card" class="hidden px-4 py-2.5 bg-[#161f30] border-b border-white/[0.08] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">Radio uživo</div>
+            <div id="radio-station-name" class="text-xs font-medium text-slate-100 truncate">—</div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <div id="radio-eq" class="flex items-end gap-0.5 h-4 eq-paused">
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            </div>
             <button id="btn-radio-playpause" onclick="toggleRadioPlayPause()"
-              class="px-3 py-1 rounded-lg bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold">
-              ⏸ Pauza
-            </button>
-            <input id="radio-volume" type="range" min="0" max="1" step="0.05" value="0.85"
-              oninput="setRadioVolume(this.value)"
-              class="flex-1 accent-pink-400 h-1.5 cursor-pointer" />
-            <button onclick="stopRadio()" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
-              ⏹
-            </button>
+              class="px-2.5 py-1 rounded-md bg-white/[0.08] hover:bg-white/[0.14] text-slate-100 text-[11px] font-medium">Pauza</button>
+            <button onclick="stopRadio()"
+              class="px-2 py-1 rounded-md bg-white/[0.06] hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 text-[11px]">⏹</button>
           </div>
           <audio id="radio-audio" preload="none"></audio>
         </div>
 
         <!-- Red čekanja -->
-        <div class="flex-1 min-h-0 flex flex-col p-2.5 gap-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">
-              Red čekanja (<span id="queue-count-panel">0</span>)
-            </span>
-            <button onclick="clearQueue()" class="text-[10px] font-bold text-rose-300 hover:text-rose-200">
-              Očisti sve
-            </button>
+        <div class="flex-1 min-h-0 flex flex-col p-3.5 gap-2.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-xs font-semibold text-slate-300">Red čekanja <span id="queue-count-panel" class="text-slate-500 font-normal ml-1">0</span></span>
+            <button onclick="clearQueue()" class="text-[11px] text-slate-500 hover:text-rose-400 transition">Očisti sve</button>
           </div>
-          <div id="queue-list" class="flex-1 nice-scroll flex flex-col gap-1.5 min-h-[100px]"></div>
+          <div id="queue-list" class="flex-1 clean-scroll flex flex-col gap-1.5 min-h-[100px]"></div>
         </div>
       </aside>
-    </main>
+    </div>
 
-    <!-- Donja upravljačka ploča -->
-    <footer class="control-deck">
-      <!-- Red D-pad -->
-      <div class="flex items-center gap-1.5">
-        <button class="dpad-btn" onclick="moveSelection(-1)" title="Prethodna stavka">◀</button>
-        <div class="flex flex-col gap-1">
-          <button class="dpad-btn" onclick="moveSelection(-2)" title="Gore">▲</button>
-          <button class="dpad-btn" onclick="moveSelection(2)" title="Dolje">▼</button>
-        </div>
-        <button class="dpad-btn" onclick="moveSelection(1)" title="Sljedeća stavka">▶</button>
+    <!-- DISKRETNA DONJA STATUS / KONTROLNA TRAKA -->
+    <footer class="h-12 bg-[#0e1420] border-t border-white/[0.08] px-4 flex items-center justify-between gap-3 flex-shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#d4a853] flex-shrink-0"></span>
+        <span class="text-xs text-slate-400 truncate hidden sm:inline">SOUNDBOX PRO • Kiosk Touch Mode</span>
       </div>
 
-      <!-- Veliki START gumb -->
-      <button class="start-btn" onclick="startButtonAction()" title="Pokreni odabranu ili sljedeću pjesmu iz reda">
-        START
-      </button>
-
-      <!-- Desne kontrole -->
-      <div class="flex items-center gap-2 flex-wrap justify-end">
-        <button onclick="playNextFromQueue()"
-          class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs transition">
-          ⏭ Preskoči
+      <div class="flex items-center gap-2">
+        <button onclick="moveSelection(-1)" class="px-2.5 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium transition">
+          ⏮ Prev
         </button>
-        <div class="flex items-center gap-1.5 bg-[#070b1a] border border-white/10 rounded-xl px-2.5 py-1.5">
-          <span class="text-xs">🔊</span>
-          <input id="master-volume" type="range" min="0" max="1" step="0.05" value="0.85"
-            oninput="setRadioVolume(this.value)"
-            class="w-20 sm:w-24 accent-amber-400 cursor-pointer" />
-        </div>
+        <button onclick="startButtonAction()" class="px-4 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] text-xs font-bold transition">
+          ▶ Pokreni red
+        </button>
+        <button onclick="playNextFromQueue()" class="px-2.5 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium transition">
+          Next ⏭
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-slate-500 hidden sm:inline">Glasnoća</span>
+        <input id="master-volume" type="range" min="0" max="1" step="0.05" value="0.85"
+          oninput="setRadioVolume(this.value)"
+          class="sleek-slider w-20 sm:w-24" />
       </div>
     </footer>
   </div>
 
   <!-- MODAL: Postavke & Baza -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="w-full max-w-3xl max-h-[92vh] bg-[#070b1a] border-2 border-amber-400/60 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-4 py-3 bg-[#0b122b] border-b border-amber-400/30 flex items-center justify-between">
-        <h2 class="font-neon text-sm sm:text-base font-black text-amber-300">⚙ POSTAVKE &amp; BAZA PJESAMA</h2>
-        <button onclick="closeSettingsModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs">✕ Zatvori</button>
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-[#121926] border border-white/[0.12] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#0e1420] border-b border-white/[0.08] flex items-center justify-between">
+        <h2 class="text-sm font-bold text-slate-100">Postavke &amp; Baza pjesama</h2>
+        <button onclick="closeSettingsModal()" class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs font-medium">Zatvori</button>
       </div>
 
-      <div class="p-3 sm:p-4 nice-scroll flex flex-col gap-4">
+      <div class="p-4 sm:p-5 clean-scroll flex flex-col gap-4">
         <!-- 1. Multi-Key YouTube API & Checkpoint -->
-        <section class="bg-[#0b122b] border border-amber-400/30 rounded-xl p-3 flex flex-col gap-2.5">
-          <h3 class="font-bold text-amber-300 text-sm">🔑 1. YouTube Data API v3 ključevi (Multi-Key rotacija &amp; Checkpoint)</h3>
-          <p class="text-[11px] text-slate-400">
-            Upiši jedan ili više API ključeva (jedan po retku). Kad ključ potroši kvotu (403/429), automatski prelazi na sljedeći. Napredak se sprema u checkpoint.
-          </p>
-          <textarea id="api-key-input" rows="3" placeholder="AIzaSy...&#10;AIzaSy... (drugi ključ)&#10;AIzaSy... (treći ključ)"
-            class="w-full bg-[#050814] border border-slate-600 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none font-mono"></textarea>
+        <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-3">
+          <div>
+            <h3 class="font-semibold text-slate-100 text-sm">1. YouTube Data API v3 ključevi (Multi-Key &amp; Checkpoint)</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Jedan ključ po retku. Automatski prelazi na sljedeći kod greške 403/429. Napredak se sprema trajno.</p>
+          </div>
+          <textarea id="api-key-input" rows="3" placeholder="AIzaSy...&#10;AIzaSy... (drugi ključ)"
+            class="w-full bg-[#121926] border border-white/[0.1] focus:border-[#d4a853]/60 rounded-lg px-3 py-2 text-xs text-slate-100 outline-none font-mono"></textarea>
 
-          <div class="bg-[#050814] border border-cyan-400/30 rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span id="checkpoint-status" class="text-cyan-300 font-semibold">Obrađeno: 0 / 0 izvođača</span>
-            <span id="fill-status" class="text-amber-300 font-semibold"></span>
+          <div class="bg-[#121926] border border-white/[0.06] rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="checkpoint-status" class="text-slate-300 font-medium">Obrađeno: 0 / 0 izvođača</span>
+            <span id="fill-status" class="text-[#d4a853] font-medium"></span>
           </div>
 
-          <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
-            <input id="audio-topic-checkbox" type="checkbox" class="accent-amber-400 w-4 h-4 rounded" />
+          <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+            <input id="audio-topic-checkbox" type="checkbox" class="accent-[#d4a853] w-4 h-4 rounded" />
             <span>Traži i čisti Audio / YT Music (<code>Topic</code> + <code>videoCategoryId=10</code>)</span>
           </label>
 
           <div class="flex flex-wrap gap-2">
-            <button onclick="saveApiKeys()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-lg text-xs">Spremi ključeve</button>
-            <button id="btn-resume-db" onclick="startOrResumeFill(false)" class="bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs">▶ Nastavi punjenje</button>
-            <button id="btn-stop-db" onclick="stopFillProcess()" disabled class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white font-bold px-3.5 py-2 rounded-lg text-xs">⏹ Zaustavi</button>
-            <button id="btn-refresh-db" onclick="requestRefreshAll()" class="bg-orange-600 hover:bg-orange-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs">🔄 Refreshaj sve</button>
-            <button onclick="cleanExistingDuplicates()" class="bg-purple-700 hover:bg-purple-600 text-white font-bold px-3.5 py-2 rounded-lg text-xs">🧹 Očisti postojeće duplikate</button>
+            <button onclick="saveApiKeys()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-3.5 py-2 rounded-lg text-xs">Spremi ključeve</button>
+            <button id="btn-resume-db" onclick="startOrResumeFill(false)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3.5 py-2 rounded-lg text-xs">▶ Nastavi punjenje</button>
+            <button id="btn-stop-db" onclick="stopFillProcess()" disabled class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white font-semibold px-3.5 py-2 rounded-lg text-xs">⏹ Zaustavi</button>
+            <button id="btn-refresh-db" onclick="requestRefreshAll()" class="bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 font-semibold px-3.5 py-2 rounded-lg text-xs">↻ Refreshaj sve</button>
+            <button onclick="cleanExistingDuplicates()" class="bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 font-semibold px-3.5 py-2 rounded-lg text-xs">Očisti duplikate</button>
           </div>
 
-          <!-- Inline potvrda umjesto confirm() -->
-          <div id="refresh-confirm-box" class="hidden bg-orange-950/80 border border-orange-400/50 rounded-lg p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="text-orange-200 font-semibold">Resetirati napredak na 0 i krenuti ispočetka? (Smart Dedupe čuva bazu od duplikata)</span>
+          <!-- Inline potvrda bez confirm() -->
+          <div id="refresh-confirm-box" class="hidden bg-[#1a2333] border border-[#d4a853]/40 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-200">Resetirati napredak na 0 i krenuti ispočetka? (Smart Dedupe sprječava duplikate)</span>
             <div class="flex gap-2">
-              <button onclick="confirmRefreshAll(true)" class="bg-orange-500 hover:bg-orange-400 text-slate-950 font-black px-3 py-1 rounded">Da, resetiraj</button>
-              <button onclick="confirmRefreshAll(false)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1 rounded">Odustani</button>
+              <button onclick="confirmRefreshAll(true)" class="bg-[#d4a853] text-[#0b101a] font-bold px-3 py-1 rounded-md">Da, resetiraj</button>
+              <button onclick="confirmRefreshAll(false)" class="bg-white/[0.08] text-slate-200 font-medium px-3 py-1 rounded-md">Odustani</button>
             </div>
           </div>
 
-          <details class="bg-[#050814] border border-white/10 rounded-lg p-2.5">
-            <summary class="text-xs font-bold text-amber-300 cursor-pointer select-none">📝 Uredi listu izvođača (130+ ugrađeno, jedan po retku)</summary>
-            <div class="flex flex-col gap-2 mt-2">
+          <details class="bg-[#121926] border border-white/[0.06] rounded-lg p-3">
+            <summary class="text-xs font-medium text-slate-300 cursor-pointer select-none">Uredi listu izvođača (130+ ugrađeno, jedan po retku)</summary>
+            <div class="flex flex-col gap-2 mt-2.5">
               <textarea id="artists-list-input" rows="5"
-                class="w-full bg-[#070b1a] border border-slate-600 focus:border-amber-400 rounded-lg px-2.5 py-2 text-[11px] text-white outline-none font-mono"></textarea>
+                class="w-full bg-[#0b101a] border border-white/[0.1] focus:border-[#d4a853]/60 rounded-lg px-2.5 py-2 text-[11px] text-slate-200 outline-none font-mono"></textarea>
               <div class="flex flex-wrap gap-2">
-                <button onclick="saveCustomArtistsList()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded text-xs">Spremi listu izvođača</button>
-                <button onclick="resetDefaultArtistsList()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold px-3 py-1.5 rounded text-xs">Vrati zadanih 130+</button>
+                <button onclick="saveCustomArtistsList()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3 py-1.5 rounded-lg text-xs">Spremi listu</button>
+                <button onclick="resetDefaultArtistsList()" class="bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 font-medium px-3 py-1.5 rounded-lg text-xs">Vrati zadanih 130+</button>
               </div>
             </div>
           </details>
 
-          <div id="api-key-log" class="bg-[#03050c] border border-white/10 rounded-lg p-2 text-[11px] font-mono text-emerald-300 max-h-28 overflow-y-auto hidden"></div>
+          <div id="api-key-log" class="bg-[#070a11] border border-white/[0.06] rounded-lg p-2.5 text-[11px] font-mono text-emerald-400 max-h-28 overflow-y-auto hidden"></div>
         </section>
 
-        <!-- 2. Najgledaniji Balkan mixevi -->
-        <section class="bg-[#0b122b] border border-cyan-400/30 rounded-xl p-3 flex flex-col gap-2">
-          <h3 class="font-bold text-cyan-300 text-sm">🎧 2. Povuci najgledanije mixeve (YouTube API)</h3>
-          <p class="text-[11px] text-slate-400">
-            Koristi <code>order=viewCount</code> i <code>videos.list?part=contentDetails</code> za točno trajanje (Do 20 min / 20–60 min / 1–2h / 2h+).
-          </p>
+        <!-- 2. Najgledaniji mixevi -->
+        <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
+          <h3 class="font-semibold text-slate-100 text-sm">2. Povuci najgledanije mixeve (YouTube API)</h3>
           <div class="flex flex-wrap gap-2">
             <input id="mix-query-input" type="text" value="balkan mix" placeholder="npr. balkan mix, narodni mix, ex yu mix"
-              class="flex-1 min-w-[180px] bg-[#050814] border border-slate-600 focus:border-cyan-400 rounded-lg px-3 py-2 text-xs text-white outline-none" />
-            <button onclick="fetchTopMixes()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black px-4 py-2 rounded-lg text-xs">
+              class="flex-1 min-w-[180px] bg-[#121926] border border-white/[0.1] focus:border-[#d4a853]/60 rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
+            <button onclick="fetchTopMixes()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-4 py-2 rounded-lg text-xs">
               Povuci mixeve
             </button>
           </div>
         </section>
 
-        <!-- 2b. YouTube Plejliste -->
-        <section class="bg-[#0b122b] border border-amber-400/30 rounded-xl p-3 flex flex-col gap-2">
-          <h3 class="font-bold text-amber-300 text-sm">📂 2b. Povuci YouTube plejliste (API + Multi-Key)</h3>
-          <p class="text-[11px] text-slate-400">
-            Dohvaća gotove YouTube plejliste sortirane po <code>order=viewCount</code> ili <code>order=date</code> i sprema ih u karticu <strong>Plejliste</strong>.
-          </p>
+        <!-- 3. YouTube Plejliste -->
+        <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
+          <h3 class="font-semibold text-slate-100 text-sm">3. Povuci YouTube plejliste (API + Multi-Key)</h3>
           <div class="flex flex-wrap gap-2">
-            <input id="playlist-query-input" type="text" value="balkan hitovi" placeholder="npr. balkan hitovi, ex yu rock, kafana"
-              class="flex-1 min-w-[160px] bg-[#050814] border border-slate-600 focus:border-amber-400 rounded-lg px-3 py-2 text-xs text-white outline-none" />
-            <select id="playlist-order-input" class="bg-[#050814] border border-slate-600 rounded-lg px-2.5 py-2 text-xs text-white outline-none">
-              <option value="viewCount">Najgledanije (viewCount)</option>
-              <option value="date">Najnovije (date)</option>
+            <input id="playlist-query-input" type="text" value="balkan hitovi" placeholder="npr. balkan hitovi, ex yu rock"
+              class="flex-1 min-w-[160px] bg-[#121926] border border-white/[0.1] focus:border-[#d4a853]/60 rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
+            <select id="playlist-order-input" class="bg-[#121926] border border-white/[0.1] rounded-lg px-2.5 py-2 text-xs text-slate-200 outline-none">
+              <option value="viewCount">Najgledanije</option>
+              <option value="date">Najnovije</option>
             </select>
-            <button onclick="fetchYouTubePlaylists()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-lg text-xs">
-              Povuci YouTube plejliste
+            <button onclick="fetchYouTubePlaylists()" class="bg-white/[0.1] hover:bg-white/[0.16] text-slate-100 font-semibold px-4 py-2 rounded-lg text-xs">
+              Povuci plejliste
             </button>
           </div>
         </section>
 
-        <!-- 3. Ručni unos pjesme -->
-        <section class="bg-[#0b122b] border border-emerald-400/30 rounded-xl p-3 flex flex-col gap-2">
-          <h3 class="font-bold text-emerald-300 text-sm">➕ 3. Dodaj pjesmu ručno (YouTube &amp; YouTube Music, 0 kvote)</h3>
+        <!-- 4. Ručni unos pjesme -->
+        <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
+          <h3 class="font-semibold text-slate-100 text-sm">4. Dodaj pjesmu ručno (YouTube &amp; YT Music, 0 kvote)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input id="manual-url" type="text" placeholder="YouTube / music.youtube.com link ili 11-znamenkasti ID"
-              class="bg-[#050814] border border-slate-600 focus:border-emerald-400 rounded-lg px-3 py-2 text-xs text-white outline-none sm:col-span-2" />
-            <input id="manual-artist" type="text" placeholder="Izvođač (npr. Jala Brat)"
-              class="bg-[#050814] border border-slate-600 rounded-lg px-3 py-2 text-xs text-white outline-none" />
+            <input id="manual-url" type="text" placeholder="youtube.com ili music.youtube.com link / ID"
+              class="bg-[#121926] border border-white/[0.1] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none sm:col-span-2" />
+            <input id="manual-artist" type="text" placeholder="Izvođač"
+              class="bg-[#121926] border border-white/[0.1] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
             <input id="manual-title" type="text" placeholder="Naziv pjesme"
-              class="bg-[#050814] border border-slate-600 rounded-lg px-3 py-2 text-xs text-white outline-none" />
-            <input id="manual-year" type="text" maxlength="4" placeholder="Godina (npr. 2024)"
-              class="bg-[#050814] border border-slate-600 rounded-lg px-3 py-2 text-xs text-white outline-none" />
+              class="bg-[#121926] border border-white/[0.1] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
+            <input id="manual-year" type="text" maxlength="4" placeholder="Godina (opcionalno)"
+              class="bg-[#121926] border border-white/[0.1] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
             <input id="manual-duration" type="text" placeholder="Trajanje (opcionalno, npr. 45:00)"
-              class="bg-[#050814] border border-slate-600 rounded-lg px-3 py-2 text-xs text-white outline-none" />
-            <select id="manual-genre" class="bg-[#050814] border border-slate-600 rounded-lg px-3 py-2 text-xs text-white outline-none sm:col-span-2">
+              class="bg-[#121926] border border-white/[0.1] rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
+            <select id="manual-genre" class="bg-[#121926] border border-white/[0.1] rounded-lg px-3 py-2 text-xs text-slate-200 outline-none sm:col-span-2">
               <option value="Trap & Novi Val">Trap &amp; Novi Val</option>
               <option value="Turbofolk & Folk">Turbofolk &amp; Folk</option>
               <option value="Narodna & Kafanska">Narodna &amp; Kafanska</option>
@@ -715,24 +658,24 @@
               <option value="Mixevi">Mixevi</option>
             </select>
           </div>
-          <button onclick="addManualSong()" class="self-start bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs">
-            Dodaj pjesmu u bazu
+          <button onclick="addManualSong()" class="self-start bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg text-xs">
+            Dodaj u bazu
           </button>
         </section>
 
-        <!-- 4. JSON Izvoz / Uvoz -->
-        <section class="bg-[#0b122b] border border-pink-400/30 rounded-xl p-3 flex flex-col gap-2">
-          <h3 class="font-bold text-pink-300 text-sm">💾 4. Backup baze (JSON Izvoz / Uvoz)</h3>
+        <!-- 5. JSON Izvoz / Uvoz -->
+        <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
+          <h3 class="font-semibold text-slate-100 text-sm">5. Backup baze (JSON)</h3>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="exportJson()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-lg text-xs">
-              ⬇ Izvezi pjesme.json
+            <button onclick="exportJson()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-3.5 py-2 rounded-lg text-xs">
+              Izvezi pjesme.json
             </button>
-            <label class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-3.5 py-2 rounded-lg text-xs cursor-pointer">
-              ⬆ Merge (spoji samo nove)
+            <label class="bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 font-semibold px-3.5 py-2 rounded-lg text-xs cursor-pointer">
+              Uvezi (Merge - samo nove)
               <input type="file" accept=".json,application/json" class="hidden" onchange="importJson(event, 'merge')" />
             </label>
-            <label class="bg-rose-700 hover:bg-rose-600 text-white font-bold px-3.5 py-2 rounded-lg text-xs cursor-pointer">
-              🔁 Replace (zamijeni cijelu bazu)
+            <label class="bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-semibold px-3.5 py-2 rounded-lg text-xs cursor-pointer">
+              Uvezi (Replace - zamijeni sve)
               <input type="file" accept=".json,application/json" class="hidden" onchange="importJson(event, 'replace')" />
             </label>
           </div>
@@ -741,8 +684,8 @@
     </div>
   </div>
 
-  <!-- Toast poruka (bez alert/confirm) -->
-  <div id="toast-box" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-slate-900/95 border border-amber-400 text-amber-200 px-4 py-2 rounded-xl text-xs font-bold shadow-2xl"></div>
+  <!-- Toast poruka -->
+  <div id="toast-box" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-[100] bg-[#1a2333] border border-white/[0.15] text-slate-100 px-4 py-2 rounded-xl text-xs font-medium shadow-2xl"></div>
 
   <script>
     /* ==========================================================
@@ -759,23 +702,11 @@
       PLAYLISTS: 'soundbox_deluxe_playlists'
     };
 
-    const CATEGORIES = [
-      'Sve pjesme',
-      'Plejliste',
-      'Trap & Novi Val',
-      'Turbofolk & Folk',
-      'Narodna & Kafanska',
-      'Pop & Zabavna',
-      'Ex-YU Rock & Classic',
-      'Mixevi',
-      'Radio (HR/BiH/SRB/CG)'
-    ];
-
     const PLAYLIST_FILTERS = [
-      { id: 'all', label: 'Sve plejliste' },
-      { id: 'top', label: '🔥 Najgledanije' },
-      { id: 'new', label: '🆕 Najnovije' },
-      { id: 'classic', label: '📀 Klasici' }
+      { id: 'all', label: 'Sve' },
+      { id: 'top', label: 'Najgledanije' },
+      { id: 'new', label: 'Najnovije' },
+      { id: 'classic', label: 'Klasici' }
     ];
 
     const MIX_FILTERS = [
@@ -787,7 +718,6 @@
     ];
 
     const RADIO_COUNTRIES = ['SVE', 'HR', 'BiH', 'SRB', 'CG'];
-
     const ALPHABET = ['SVE', 'A', 'B', 'C', 'Č', 'Ć', 'D', 'Đ', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'Š', 'T', 'U', 'V', 'Z', 'Ž'];
 
     const DEFAULT_SONGS = [
@@ -814,7 +744,6 @@
       { name: 'Antena M', country: 'CG', genre: 'Pop & Rock', url: 'https://radio.antenam.net/live' }
     ];
 
-    // 130+ balkanskih izvođača raspoređenih po žanrovima
     const BALKAN_ARTISTS = [
       { name: 'Jala Brat', genre: 'Trap & Novi Val' }, { name: 'Buba Corelli', genre: 'Trap & Novi Val' },
       { name: 'Voyage', genre: 'Trap & Novi Val' }, { name: 'Nucci', genre: 'Trap & Novi Val' },
@@ -905,7 +834,10 @@
       radios: [...DEFAULT_RADIO_STATIONS],
       ytPlaylists: [],
       queue: [],
-      activeCategory: 'Sve pjesme',
+      activeCategory: 'Izvođači',
+      browseMode: 'artists', // 'artists' | 'songs'
+      selectedArtist: null,
+      artistSongsSort: 'year',
       activeMixFilter: 'all',
       activePlaylistFilter: 'all',
       activePlaylistSort: 'views',
@@ -930,7 +862,7 @@
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
     function escapeHtml(str) {
@@ -1001,14 +933,12 @@
       } catch (e) {
         state.songs = [...DEFAULT_SONGS];
       }
-
       try {
         const q = localStorage.getItem(STORAGE_KEYS.QUEUE);
         state.queue = q ? JSON.parse(q) : [];
       } catch (e) {
         state.queue = [];
       }
-
       try {
         const extraRadio = localStorage.getItem(STORAGE_KEYS.RADIO_EXTRA);
         if (extraRadio) {
@@ -1018,18 +948,14 @@
           }
         }
       } catch (e) {}
-
       try {
         const pl = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
         state.ytPlaylists = pl ? JSON.parse(pl) : [];
       } catch (e) {
         state.ytPlaylists = [];
       }
-
       state.audioOnly = localStorage.getItem(STORAGE_KEYS.AUDIO_ONLY) === 'true';
-
-      const keysRaw = localStorage.getItem(STORAGE_KEYS.APIKEYS) || '';
-      document.getElementById('api-key-input').value = keysRaw;
+      document.getElementById('api-key-input').value = localStorage.getItem(STORAGE_KEYS.APIKEYS) || '';
     }
 
     function saveSongs() {
@@ -1039,38 +965,57 @@
 
     function saveQueue() {
       localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue));
-      document.getElementById('header-queue-count').textContent = state.queue.length;
       document.getElementById('queue-count-panel').textContent = state.queue.length;
+      document.getElementById('sidebar-queue-badge').textContent = `Red: ${state.queue.length}`;
     }
 
     /* ==========================================================
-       5. RENDER SUČELJA
+       5. RENDER NAVIGACIJE I FILTERA
        ========================================================== */
     function renderCategories() {
-      const container = document.getElementById('category-list');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const active = state.activeCategory === cat ? 'active' : '';
-        const icon = cat.startsWith('Radio') ? '📻' : (cat === 'Mixevi' ? '🎧' : (cat === 'Plejliste' ? '📂' : (cat === 'Sve pjesme' ? '⭐' : '🎵')));
-        return `<button class="cat-btn ${active}" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')">
-          <span class="truncate">${icon} ${escapeHtml(cat)}</span>
-        </button>`;
+      document.querySelectorAll('#primary-nav .nav-pill, aside .nav-pill[data-cat]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === state.activeCategory);
+      });
+
+      document.getElementById('active-section-title').textContent = state.activeCategory.replace(' (HR/BiH/SRB/CG)', '');
+
+      const isMix = state.activeCategory === 'Mixevi';
+      const isPl = state.activeCategory === 'Plejliste';
+      const isRadio = state.activeCategory.startsWith('Radio');
+
+      document.getElementById('subfilters-bar').classList.toggle('hidden', !(isMix || isPl || isRadio));
+      document.getElementById('mix-duration-panel').classList.toggle('hidden', !isMix);
+      document.getElementById('playlist-filter-panel').classList.toggle('hidden', !isPl);
+      document.getElementById('radio-country-panel').classList.toggle('hidden', !isRadio);
+
+      if (isMix) renderMixDurationFilters();
+      if (isPl) renderPlaylistFilters();
+      if (isRadio) renderRadioCountryFilters();
+    }
+
+    function renderMixDurationFilters() {
+      const el = document.getElementById('mix-duration-list');
+      el.innerHTML = MIX_FILTERS.map(f => {
+        const act = state.activeMixFilter === f.id
+          ? 'bg-[#d4a853] text-[#0b101a] font-semibold'
+          : 'bg-[#121926] text-slate-300 border border-white/[0.08] hover:border-white/[0.2]';
+        return `<button onclick="setMixFilter('${f.id}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${f.label}</button>`;
       }).join('');
+    }
 
-      document.getElementById('active-cat-badge').textContent = state.activeCategory.replace(' (HR/BiH/SRB/CG)', '');
-      document.getElementById('mix-duration-panel').classList.toggle('hidden', state.activeCategory !== 'Mixevi');
-      document.getElementById('playlist-filter-panel').classList.toggle('hidden', state.activeCategory !== 'Plejliste');
-      document.getElementById('radio-country-panel').classList.toggle('hidden', !state.activeCategory.startsWith('Radio'));
-
-      if (state.activeCategory === 'Mixevi') renderMixDurationFilters();
-      if (state.activeCategory === 'Plejliste') renderPlaylistFilters();
-      if (state.activeCategory.startsWith('Radio')) renderRadioCountryFilters();
+    function setMixFilter(id) {
+      state.activeMixFilter = id;
+      renderMixDurationFilters();
+      renderItems();
     }
 
     function renderPlaylistFilters() {
       const el = document.getElementById('playlist-filter-list');
       el.innerHTML = PLAYLIST_FILTERS.map(f => {
-        const act = state.activePlaylistFilter === f.id ? 'bg-amber-400 text-slate-950 font-black' : 'bg-[#070b1a] text-slate-300 hover:bg-slate-800';
-        return `<button onclick="setPlaylistFilter('${f.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${act}">${f.label}</button>`;
+        const act = state.activePlaylistFilter === f.id
+          ? 'bg-[#d4a853] text-[#0b101a] font-semibold'
+          : 'bg-[#121926] text-slate-300 border border-white/[0.08] hover:border-white/[0.2]';
+        return `<button onclick="setPlaylistFilter('${f.id}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${f.label}</button>`;
       }).join('');
       const sel = document.getElementById('playlist-sort-select');
       if (sel) sel.value = state.activePlaylistSort;
@@ -1087,6 +1032,100 @@
       renderItems();
     }
 
+    function renderRadioCountryFilters() {
+      const el = document.getElementById('radio-country-list');
+      el.innerHTML = RADIO_COUNTRIES.map(c => {
+        const act = state.activeRadioCountry === c
+          ? 'bg-[#d4a853] text-[#0b101a] font-semibold'
+          : 'bg-[#121926] text-slate-300 border border-white/[0.08] hover:border-white/[0.2]';
+        return `<button onclick="setRadioCountry('${c}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${c}</button>`;
+      }).join('');
+    }
+
+    function setRadioCountry(c) {
+      state.activeRadioCountry = c;
+      renderRadioCountryFilters();
+      renderAlphabet();
+      renderItems();
+    }
+
+    function updateBrowseModeUI() {
+      const isSpecial = state.activeCategory.startsWith('Radio') || state.activeCategory === 'Plejliste';
+      document.getElementById('browse-mode-pills').classList.toggle('hidden', isSpecial);
+      const pArtists = document.getElementById('pill-mode-artists');
+      const pSongs = document.getElementById('pill-mode-songs');
+      if (state.browseMode === 'artists') {
+        pArtists.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-[#d4a853] text-[#0b101a]';
+        pSongs.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-slate-100';
+      } else {
+        pSongs.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-[#d4a853] text-[#0b101a]';
+        pArtists.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap text-slate-400 hover:text-slate-100';
+      }
+    }
+
+    function setBrowseMode(mode) {
+      state.browseMode = mode;
+      state.selectedArtist = null;
+      state.selectedIndex = 0;
+      updateBrowseModeUI();
+      renderAlphabet();
+      renderItems();
+    }
+
+    function getAvailableLetters() {
+      const letters = new Set(['SVE']);
+      const isRadio = state.activeCategory.startsWith('Radio');
+      const isPlaylists = state.activeCategory === 'Plejliste';
+
+      if (isRadio) {
+        state.radios.forEach(r => {
+          if (state.activeRadioCountry !== 'SVE' && r.country !== state.activeRadioCountry) return;
+          const ch = (r.name || '').trim().charAt(0).toUpperCase();
+          if (ch) letters.add(ch);
+        });
+        return letters;
+      }
+
+      if (isPlaylists) {
+        state.ytPlaylists.forEach(p => {
+          const ch = (p.title || '').trim().charAt(0).toUpperCase();
+          if (ch) letters.add(ch);
+        });
+        ['N', 'K', 'E', 'T'].forEach(l => letters.add(l));
+        return letters;
+      }
+
+      const pool = state.songs.filter(s => {
+        if (state.activeCategory === 'Sve pjesme' || state.activeCategory === 'Izvođači') return true;
+        if (state.activeCategory === 'Mixevi') return s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600);
+        return s.genre === state.activeCategory;
+      });
+
+      pool.forEach(s => {
+        const target = state.browseMode === 'artists' ? (s.artist || '') : (s.artist || s.title || '');
+        const ch = target.trim().charAt(0).toUpperCase();
+        if (ch) letters.add(ch);
+        if (state.browseMode !== 'artists') {
+          const ch2 = (s.title || '').trim().charAt(0).toUpperCase();
+          if (ch2) letters.add(ch2);
+        }
+      });
+      return letters;
+    }
+
+    function renderAlphabet() {
+      const el = document.getElementById('alpha-strip');
+      const available = getAvailableLetters();
+      el.innerHTML = ALPHABET.map(ch => {
+        const act = state.activeLetter === ch ? 'active' : '';
+        const empty = (ch !== 'SVE' && !available.has(ch)) ? 'empty' : '';
+        return `<button class="alpha-key ${act} ${empty}" onclick="selectLetter('${ch}')">${ch}</button>`;
+      }).join('');
+    }
+
+    /* ==========================================================
+       6. PAMETNE PLEJLISTE, IZVOĐAČI I FILTRIRANJE
+       ========================================================== */
     function getSmartPlaylists() {
       const songs = state.songs;
       const byYearDesc = [...songs].sort((a, b) => (parseInt(b.year || '0', 10) - parseInt(a.year || '0', 10)));
@@ -1096,170 +1135,196 @@
         {
           id: 'smart-new-balkan',
           title: 'Najnoviji Balkan Hitovi',
-          channel: 'SOUNDBOX Smart Lista',
+          channel: 'SOUNDBOX Smart',
           tag: 'new',
-          tagLabel: '🆕 Najnovije',
+          tagLabel: 'Najnovije',
           publishedAt: '2026-01-01',
           viewScore: 950000,
           songs: byYearDesc.slice(0, 30),
-          thumb: (byYearDesc[0] && byYearDesc[0].thumb) || 'https://placehold.co/320x180/0b122b/f5c542?text=NAJNOVIJE'
+          thumb: byYearDesc[0]?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=NOVO'
         },
         {
           id: 'smart-top-mixes',
           title: 'Najgledaniji / Top Mixevi',
-          channel: 'SOUNDBOX Smart Lista',
+          channel: 'SOUNDBOX Smart',
           tag: 'top',
-          tagLabel: '🔥 Najgledanije',
-          publishedAt: '2025-12-15',
-          viewScore: 1500000,
-          songs: songs.filter(s => s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600)),
-          thumb: (songs.find(s => s.genre === 'Mixevi')?.thumb) || 'https://placehold.co/320x180/0b122b/22d3ee?text=TOP+MIXEVI'
+          tagLabel: 'Top',
+          publishedAt: '2025-11-15',
+          viewScore: 1200000,
+          songs: songs.filter(s => s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600)).slice(0, 30),
+          thumb: (songs.find(s => s.genre === 'Mixevi') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=MIX'
         },
         {
           id: 'smart-kafana',
           title: 'Kafanski & Narodni Klasici',
-          channel: 'SOUNDBOX Smart Lista',
+          channel: 'SOUNDBOX Smart',
           tag: 'classic',
-          tagLabel: '📀 Klasici',
-          publishedAt: '2020-05-01',
-          viewScore: 820000,
-          songs: songs.filter(s => s.genre === 'Narodna & Kafanska' || s.genre === 'Turbofolk & Folk'),
-          thumb: (songs.find(s => s.genre === 'Narodna & Kafanska')?.thumb) || 'https://placehold.co/320x180/0b122b/f5c542?text=KAFANA'
+          tagLabel: 'Klasici',
+          publishedAt: '1995-05-01',
+          viewScore: 880000,
+          songs: songs.filter(s => s.genre === 'Narodna & Kafanska' || s.genre === 'Turbofolk & Folk').slice(0, 30),
+          thumb: (songs.find(s => s.genre === 'Narodna & Kafanska') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=KAFANA'
         },
         {
           id: 'smart-exyu',
           title: 'Ex-YU Legende',
-          channel: 'SOUNDBOX Smart Lista',
+          channel: 'SOUNDBOX Smart',
           tag: 'classic',
-          tagLabel: '📀 Klasici',
-          publishedAt: '2019-08-10',
-          viewScore: 780000,
-          songs: songs.filter(s => s.genre === 'Ex-YU Rock & Classic'),
-          thumb: (songs.find(s => s.genre === 'Ex-YU Rock & Classic')?.thumb) || 'https://placehold.co/320x180/0b122b/f43f8e?text=EX-YU'
+          tagLabel: 'Klasici',
+          publishedAt: '1988-08-20',
+          viewScore: 820000,
+          songs: songs.filter(s => s.genre === 'Ex-YU Rock & Classic').slice(0, 30),
+          thumb: (songs.find(s => s.genre === 'Ex-YU Rock & Classic') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=EX-YU'
         },
         {
-          id: 'smart-trap-2020',
+          id: 'smart-trap',
           title: 'Trap & Novi Val 2020+',
-          channel: 'SOUNDBOX Smart Lista',
+          channel: 'SOUNDBOX Smart',
           tag: 'new',
-          tagLabel: '🆕 Najnovije',
-          publishedAt: '2025-11-20',
-          viewScore: 1120000,
-          songs: songs.filter(s => s.genre === 'Trap & Novi Val' && (parseInt(s.year || '0', 10) >= 2020 || !s.year)),
-          thumb: (songs.find(s => s.genre === 'Trap & Novi Val')?.thumb) || 'https://placehold.co/320x180/0b122b/22d3ee?text=TRAP+2020%2B'
+          tagLabel: 'Novo',
+          publishedAt: '2025-12-10',
+          viewScore: 910000,
+          songs: songs.filter(s => s.genre === 'Trap & Novi Val' || parseInt(s.year || '0', 10) >= 2020).slice(0, 30),
+          thumb: (songs.find(s => s.genre === 'Trap & Novi Val') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=TRAP'
         },
         {
           id: 'smart-nonstop',
           title: 'Najduži Non-Stop Setovi',
-          channel: 'SOUNDBOX Smart Lista',
+          channel: 'SOUNDBOX Smart',
           tag: 'top',
-          tagLabel: '🔥 Najgledanije',
-          publishedAt: '2025-10-01',
-          viewScore: 690000,
-          songs: byDurDesc.filter(s => (s.durationSec || 0) >= 1200).slice(0, 25),
-          thumb: (byDurDesc[0] && byDurDesc[0].thumb) || 'https://placehold.co/320x180/0b122b/f5c542?text=NON-STOP'
+          tagLabel: 'Non-Stop',
+          publishedAt: '2025-09-01',
+          viewScore: 760000,
+          songs: byDurDesc.slice(0, 20),
+          thumb: byDurDesc[0]?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=SET'
         }
       ];
 
-      const external = (state.ytPlaylists || []).map(p => ({
-        id: p.id,
-        title: p.title,
-        channel: p.channel || 'YouTube Plejlista',
+      const external = state.ytPlaylists.map(p => ({
+        ...p,
         tag: p.tag || 'top',
-        tagLabel: p.tag === 'new' ? '🆕 Najnovije' : '🔥 Najgledanije',
-        publishedAt: p.publishedAt || '2025-01-01',
+        tagLabel: p.tag === 'new' ? 'Najnovije' : 'YouTube',
         viewScore: p.viewCount || 500000,
-        itemCount: p.itemCount || 0,
         isExternal: true,
-        thumb: p.thumb || 'https://placehold.co/320x180/0b122b/f5c542?text=YT+PLAYLIST'
+        songs: []
       }));
 
       let all = [...builtIn, ...external];
       if (state.activePlaylistFilter !== 'all') {
         all = all.filter(p => p.tag === state.activePlaylistFilter);
       }
-      if (state.searchQuery.trim()) {
-        const q = state.searchQuery.trim().toLowerCase();
-        all = all.filter(p => `${p.title} ${p.channel}`.toLowerCase().includes(q));
-      }
       if (state.activeLetter !== 'SVE') {
-        const ch = state.activeLetter.toLowerCase();
-        all = all.filter(p => (p.title || '').toLowerCase().startsWith(ch));
+        const l = state.activeLetter.toLowerCase();
+        all = all.filter(p => (p.title || '').toLowerCase().startsWith(l));
+      }
+      const q = state.searchQuery.trim().toLowerCase();
+      if (q) {
+        all = all.filter(p => `${p.title} ${p.channel}`.toLowerCase().includes(q));
       }
 
       if (state.activePlaylistSort === 'date') {
         all.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
       } else if (state.activePlaylistSort === 'count') {
-        all.sort((a, b) => ((b.songs ? b.songs.length : b.itemCount || 0) - (a.songs ? a.songs.length : a.itemCount || 0)));
+        all.sort((a, b) => ((b.isExternal ? (b.itemCount || 0) : b.songs.length) - (a.isExternal ? (a.itemCount || 0) : a.songs.length)));
       } else {
         all.sort((a, b) => (b.viewScore || 0) - (a.viewScore || 0));
       }
       return all;
     }
 
-    function playSmartPlaylist(plId) {
-      const all = getSmartPlaylists();
-      const pl = all.find(x => x.id === plId);
+    function playSmartPlaylist(id) {
+      const pl = getSmartPlaylists().find(p => p.id === id);
       if (!pl) return;
       if (pl.isExternal) {
         stopRadio(true);
         state.currentSong = { id: pl.id, title: pl.title, artist: pl.channel };
-        const iframe = document.getElementById('yt-iframe');
-        iframe.src = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(pl.id)}&autoplay=1`;
+        document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(pl.id)}&autoplay=1`;
         document.getElementById('now-playing-title').textContent = pl.title;
         document.getElementById('now-playing-artist').textContent = pl.channel;
-        document.getElementById('now-playing-badge').textContent = 'YT LISTA';
-        document.getElementById('audio-overlay-title').textContent = pl.title;
-        document.getElementById('audio-overlay-artist').textContent = pl.channel;
+        document.getElementById('now-playing-badge').textContent = 'PLAYLIST';
         applyAudioOnlyUI();
-        showToast(`Pokrećem YouTube plejlistu: ${pl.title}`);
+        showToast(`Plejlista pokrenuta: ${pl.title}`);
         return;
       }
-      if (!pl.songs || !pl.songs.length) {
-        showToast('Ova plejlista je trenutno prazna. Popuni bazu u Postavkama!');
+      if (!pl.songs.length) {
+        showToast('Plejlista je trenutno prazna.');
         return;
       }
       state.queue = [...pl.songs.slice(1), ...state.queue];
       renderQueue();
       playSong(pl.songs[0]);
-      showToast(`▶ Pusti sve: ${pl.title} (${pl.songs.length} pjesama)`);
+      showToast(`Pokrenuta plejlista: ${pl.title} (${pl.songs.length})`);
     }
 
-    function deleteSavedPlaylist(plId) {
-      state.ytPlaylists = state.ytPlaylists.filter(p => p.id !== plId);
+    function deleteSavedPlaylist(id) {
+      state.ytPlaylists = state.ytPlaylists.filter(p => p.id !== id);
       localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(state.ytPlaylists));
       renderItems();
-      showToast('YouTube plejlista uklonjena.');
+      showToast('Plejlista uklonjena.');
     }
 
-    function renderMixDurationFilters() {
-      const el = document.getElementById('mix-duration-list');
-      el.innerHTML = MIX_FILTERS.map(f => {
-        const act = state.activeMixFilter === f.id ? 'bg-cyan-500 text-slate-950 font-black' : 'bg-[#070b1a] text-slate-300 hover:bg-slate-800';
-        return `<button onclick="setMixFilter('${f.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${act}">${f.label}</button>`;
-      }).join('');
+    function getUniqueArtistsList() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const map = new Map();
+
+      state.songs.forEach(s => {
+        if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Izvođači' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return;
+        if (state.activeCategory === 'Mixevi' && !(s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600))) return;
+
+        const name = (s.artist || 'Nepoznato').trim();
+        const key = name.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, {
+            name,
+            count: 0,
+            genre: s.genre || 'Pop & Zabavna',
+            thumb: s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`
+          });
+        }
+        map.get(key).count++;
+      });
+
+      let arr = Array.from(map.values());
+      if (state.activeLetter !== 'SVE') {
+        const l = state.activeLetter.toLowerCase();
+        arr = arr.filter(a => a.name.toLowerCase().startsWith(l));
+      }
+      if (q) {
+        arr = arr.filter(a => `${a.name} ${a.genre}`.toLowerCase().includes(q));
+      }
+      arr.sort((a, b) => a.name.localeCompare(b.name, 'hr'));
+      return arr;
     }
 
-    function renderRadioCountryFilters() {
-      const el = document.getElementById('radio-country-list');
-      el.innerHTML = RADIO_COUNTRIES.map(c => {
-        const act = state.activeRadioCountry === c ? 'bg-pink-500 text-white border-pink-300' : 'bg-[#070b1a] text-slate-300 border-white/10 hover:border-pink-400/50';
-        return `<button onclick="setRadioCountry('${c}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition ${act}">${c}</button>`;
-      }).join('');
+    function openArtistView(artistName) {
+      state.selectedArtist = artistName;
+      state.selectedIndex = 0;
+      renderItems();
     }
 
-    function renderAlphabet() {
-      const el = document.getElementById('alpha-strip');
-      el.innerHTML = ALPHABET.map(ch => {
-        const act = state.activeLetter === ch ? 'active' : '';
-        return `<button class="alpha-btn ${act}" onclick="selectLetter('${ch}')">${ch}</button>`;
-      }).join('');
+    function closeArtistView() {
+      state.selectedArtist = null;
+      renderItems();
+    }
+
+    function setArtistSongsSort(sortBy) {
+      state.artistSongsSort = sortBy;
+      renderItems();
+    }
+
+    function playAllByArtist(artistName) {
+      const list = state.songs.filter(s => (s.artist || '').toLowerCase() === artistName.toLowerCase());
+      if (!list.length) return;
+      state.queue = [...list.slice(1), ...state.queue];
+      renderQueue();
+      playSong(list[0]);
+      showToast(`Pusti sve: ${artistName} (${list.length})`);
     }
 
     function getFilteredSongs() {
       const q = state.searchQuery.trim().toLowerCase();
       return state.songs.filter(s => {
-        if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return false;
+        if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Izvođači' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return false;
         if (state.activeCategory === 'Mixevi') {
           const isMix = s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600);
           if (!isMix) return false;
@@ -1271,13 +1336,10 @@
         }
         if (state.activeLetter !== 'SVE') {
           const letter = state.activeLetter.toLowerCase();
-          const aMatch = (s.artist || '').toLowerCase().startsWith(letter);
-          const tMatch = (s.title || '').toLowerCase().startsWith(letter);
-          if (!aMatch && !tMatch) return false;
+          if (!(s.artist || '').toLowerCase().startsWith(letter) && !(s.title || '').toLowerCase().startsWith(letter)) return false;
         }
         if (q) {
-          const hay = `${s.artist || ''} ${s.title || ''} ${s.genre || ''} ${s.year || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+          if (!`${s.artist || ''} ${s.title || ''} ${s.genre || ''} ${s.year || ''}`.toLowerCase().includes(q)) return false;
         }
         return true;
       });
@@ -1293,41 +1355,62 @@
       });
     }
 
+    function renderSongCardHtml(s, idx) {
+      return `
+        <div class="media-card ${idx === state.selectedIndex ? 'selected' : ''} flex flex-col">
+          <div class="relative aspect-video bg-[#070a11] overflow-hidden cursor-pointer" onclick="playSongById('${s.id}')">
+            <img src="${escapeHtml(s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`)}" alt=""
+              onerror="this.src='https://placehold.co/320x180/121926/d4a853?text=MUSIC'"
+              class="w-full h-full object-cover" />
+            ${s.durationText ? `<span class="absolute bottom-2 right-2 bg-black/75 text-slate-100 text-[10px] font-medium px-1.5 py-0.5 rounded">${escapeHtml(s.durationText)}</span>` : ''}
+          </div>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 cursor-pointer flex-1" onclick="playSongById('${s.id}')">
+              <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(s.title)}</div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(s.artist)}</div>
+            </div>
+            <button onclick="addToQueueById('${s.id}')" title="Dodaj u red"
+              class="w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-[#d4a853] text-slate-200 hover:text-[#0b101a] text-sm font-medium flex items-center justify-center flex-shrink-0 transition">+</button>
+          </div>
+        </div>
+      `;
+    }
+
     function renderItems() {
       const container = document.getElementById('items-container');
       const isRadio = state.activeCategory.startsWith('Radio');
       const isPlaylists = state.activeCategory === 'Plejliste';
-      document.getElementById('active-filter-summary').textContent = state.activeLetter !== 'SVE' ? `Slovo: ${state.activeLetter}` : '';
+      document.getElementById('active-filter-summary').textContent = state.activeLetter !== 'SVE' ? `Slovo ${state.activeLetter}` : '';
+      updateBrowseModeUI();
 
+      // PLEJLISTE
       if (isPlaylists) {
         const list = getSmartPlaylists();
-        document.getElementById('results-info').textContent = `Prikazano ${list.length} plejlista`;
+        document.getElementById('results-info').textContent = `${list.length} plejlista`;
         if (!list.length) {
-          container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Nema plejlista za ovaj filter.</div>`;
+          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema plejlista za ovaj filter.</div>`;
           return;
         }
-        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
           ${list.map(pl => {
             const count = pl.isExternal ? (pl.itemCount || 'YT') : pl.songs.length;
-            return `<div class="song-card flex flex-col">
-              <div class="relative aspect-video bg-black overflow-hidden">
+            return `<div class="media-card flex flex-col">
+              <div class="relative aspect-video bg-[#070a11] overflow-hidden cursor-pointer" onclick="playSmartPlaylist('${escapeHtml(pl.id)}')">
                 <img src="${escapeHtml(pl.thumb)}" alt=""
-                  onerror="this.src='https://placehold.co/320x180/0b122b/f5c542?text=PLAYLIST'"
+                  onerror="this.src='https://placehold.co/320x180/121926/d4a853?text=PLAYLIST'"
                   class="w-full h-full object-cover" />
-                <span class="absolute top-1.5 left-1.5 bg-black/80 border border-amber-400/50 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded">${escapeHtml(pl.tagLabel)}</span>
-                <span class="absolute bottom-1.5 right-1.5 bg-cyan-500 text-slate-950 text-[10px] font-black px-1.5 py-0.5 rounded">${count} pjesama</span>
+                <span class="absolute top-2 left-2 bg-black/75 text-[#d4a853] text-[10px] font-medium px-2 py-0.5 rounded">${escapeHtml(pl.tagLabel)}</span>
+                <span class="absolute bottom-2 right-2 bg-black/75 text-slate-100 text-[10px] font-medium px-1.5 py-0.5 rounded">${count} pjesama</span>
               </div>
-              <div class="p-2.5 flex flex-col flex-1 justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-white line-clamp-1">${escapeHtml(pl.title)}</div>
-                  <div class="text-[11px] text-amber-300 font-semibold truncate">${escapeHtml(pl.channel)} • ${escapeHtml((pl.publishedAt || '').slice(0, 10))}</div>
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(pl.title)}</div>
+                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(pl.channel)}</div>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="playSmartPlaylist('${escapeHtml(pl.id)}')" class="flex-1 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs">
-                    ▶ Pusti sve
-                  </button>
-                  ${pl.isExternal ? `<button onclick="deleteSavedPlaylist('${escapeHtml(pl.id)}')" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-300 hover:text-white text-xs" title="Obriši plejlistu">🗑</button>` : ''}
-                </div>
+                <button onclick="playSmartPlaylist('${escapeHtml(pl.id)}')"
+                  class="px-3 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] text-[11px] font-semibold flex-shrink-0 transition">
+                  ▶ Pusti sve
+                </button>
               </div>
             </div>`;
           }).join('')}
@@ -1335,26 +1418,27 @@
         return;
       }
 
+      // RADIO
       if (isRadio) {
         const list = getFilteredRadios();
-        document.getElementById('results-info').textContent = `Prikazano ${list.length} radio stanica`;
+        document.getElementById('results-info').textContent = `${list.length} stanica`;
         if (!list.length) {
-          container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Nema radio stanica za ovaj filter.</div>`;
+          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema radio stanica za ovaj filter.</div>`;
           return;
         }
-        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-          ${list.map((r, i) => `
-            <div class="song-card p-3 flex flex-col justify-between gap-2">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-black text-white truncate">📻 ${escapeHtml(r.name)}</span>
-                  <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-pink-500/20 border border-pink-400/40 text-pink-300">${escapeHtml(r.country)}</span>
+        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+          ${list.map(r => `
+            <div class="media-card p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(r.name)}</span>
+                  <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/[0.06] text-[#d4a853]">${escapeHtml(r.country)}</span>
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5 truncate">${escapeHtml(r.genre || 'Glazba')}</div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.genre || 'Glazba')}</div>
               </div>
               <button onclick="playRadioByUrl('${escapeHtml(r.url)}', '${escapeHtml(r.name)}', '${escapeHtml(r.country)}')"
-                class="w-full py-1.5 rounded-lg bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white text-xs font-bold transition">
-                ▶ Slušaj uživo
+                class="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#d4a853] text-slate-200 hover:text-[#0b101a] text-[11px] font-semibold flex-shrink-0 transition">
+                ▶ Slušaj
               </button>
             </div>
           `).join('')}
@@ -1362,29 +1446,65 @@
         return;
       }
 
-      const list = getFilteredSongs();
-      document.getElementById('results-info').textContent = `Prikazano ${list.length} pjesama`;
-      if (!list.length) {
-        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">Nema rezultata. Pokušaj drugi filter ili dodaj pjesme u Postavkama.</div>`;
+      // POSVEĆENI PRIKAZ IZVOĐAČA
+      if (state.selectedArtist) {
+        let artistSongs = state.songs.filter(s => (s.artist || '').toLowerCase() === state.selectedArtist.toLowerCase());
+        if (state.artistSongsSort === 'title') {
+          artistSongs.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'hr'));
+        } else {
+          artistSongs.sort((a, b) => (parseInt(b.year || '0', 10) - parseInt(a.year || '0', 10)) || (a.title || '').localeCompare(b.title || '', 'hr'));
+        }
+        document.getElementById('results-info').textContent = `${artistSongs.length} pjesama`;
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.07]">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="closeArtistView()" class="px-3 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium whitespace-nowrap">
+                ← Svi izvođači
+              </button>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-100 truncate">${escapeHtml(state.selectedArtist)}</div>
+                <div class="text-[11px] text-slate-400">${artistSongs.length} pjesama u bazi</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="setArtistSongsSort(this.value)" class="bg-[#121926] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none">
+                <option value="year" ${state.artistSongsSort === 'year' ? 'selected' : ''}>Godina</option>
+                <option value="title" ${state.artistSongsSort === 'title' ? 'selected' : ''}>A–Ž</option>
+              </select>
+              <button onclick="playAllByArtist('${escapeHtml(state.selectedArtist).replace(/'/g, "\\'")}')"
+                class="px-3.5 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold text-xs whitespace-nowrap transition">
+                ▶ Pusti sve
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+            ${artistSongs.map((s, idx) => renderSongCardHtml(s, idx)).join('')}
+          </div>`;
         return;
       }
-      if (state.selectedIndex >= list.length) state.selectedIndex = 0;
 
-      if (state.viewMode === 'list') {
-        container.innerHTML = `<div class="flex flex-col gap-1.5">
-          ${list.map((s, idx) => `
-            <div class="song-card ${idx === state.selectedIndex ? 'selected' : ''} p-2 flex items-center gap-2.5">
-              <img src="${escapeHtml(s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`)}" alt=""
-                onerror="this.src='https://placehold.co/120x68/0b122b/f5c542?text=JUKEBOX'"
-                class="w-16 h-10 object-cover rounded-md flex-shrink-0 border border-white/10" />
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-extrabold text-white truncate">${escapeHtml(s.title)}</div>
-                <div class="text-[11px] text-amber-300 truncate">${escapeHtml(s.artist)} ${s.year ? `• ${escapeHtml(s.year)}` : ''} ${s.durationText ? `• ${escapeHtml(s.durationText)}` : ''}</div>
+      // KARTICE IZVOĐAČA
+      if (state.browseMode === 'artists') {
+        const artists = getUniqueArtistsList();
+        document.getElementById('results-info').textContent = `${artists.length} izvođača`;
+        if (!artists.length) {
+          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema izvođača za ovaj filter.</div>`;
+          return;
+        }
+        container.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5">
+          ${artists.map(a => `
+            <div onclick="openArtistView('${escapeHtml(a.name).replace(/'/g, "\\'")}')"
+              class="media-card cursor-pointer flex flex-col">
+              <div class="relative aspect-video bg-[#070a11] overflow-hidden">
+                <img src="${escapeHtml(a.thumb)}" alt=""
+                  onerror="this.src='https://placehold.co/320x180/121926/d4a853?text=ARTIST'"
+                  class="w-full h-full object-cover" />
               </div>
-              <div class="flex items-center gap-1 flex-shrink-0">
-                <button onclick="playSongById('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">▶</button>
-                <button onclick="addToQueueById('${s.id}')" class="px-2 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs">+ Red</button>
-                <button onclick="deleteSongById('${s.id}')" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-300 hover:text-white text-xs">🗑</button>
+              <div class="p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(a.name)}</div>
+                </div>
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 flex-shrink-0">${a.count}</span>
               </div>
             </div>
           `).join('')}
@@ -1392,29 +1512,36 @@
         return;
       }
 
-      container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-        ${list.map((s, idx) => `
-          <div class="song-card ${idx === state.selectedIndex ? 'selected' : ''} flex flex-col">
-            <div class="relative aspect-video bg-black overflow-hidden">
+      // SVE PJESME / MIXEVI
+      const list = getFilteredSongs();
+      document.getElementById('results-info').textContent = `${list.length} pjesama`;
+      if (!list.length) {
+        container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema rezultata. Pokušaj drugi filter.</div>`;
+        return;
+      }
+      if (state.selectedIndex >= list.length) state.selectedIndex = 0;
+
+      if (state.viewMode === 'list') {
+        container.innerHTML = `<div class="flex flex-col gap-1.5">
+          ${list.map((s, idx) => `
+            <div class="media-card ${idx === state.selectedIndex ? 'selected' : ''} px-3 py-2 flex items-center gap-3">
               <img src="${escapeHtml(s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`)}" alt=""
-                onerror="this.src='https://placehold.co/320x180/0b122b/f5c542?text=SOUNDBOX'"
-                class="w-full h-full object-cover" />
-              ${s.durationText ? `<span class="absolute bottom-1.5 right-1.5 bg-amber-400 text-slate-950 text-[10px] font-black px-1.5 py-0.5 rounded">${escapeHtml(s.durationText)}</span>` : ''}
-              ${s.year ? `<span class="absolute top-1.5 left-1.5 bg-black/75 text-cyan-200 text-[10px] font-bold px-1.5 py-0.5 rounded">${escapeHtml(s.year)}</span>` : ''}
-            </div>
-            <div class="p-2.5 flex flex-col flex-1 justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold text-white line-clamp-1">${escapeHtml(s.title)}</div>
-                <div class="text-[11px] text-amber-300 font-semibold truncate">${escapeHtml(s.artist)}</div>
+                onerror="this.src='https://placehold.co/120x68/121926/d4a853?text=MUSIC'"
+                class="w-14 h-9 object-cover rounded-md flex-shrink-0 cursor-pointer" onclick="playSongById('${s.id}')" />
+              <div class="min-w-0 flex-1 cursor-pointer" onclick="playSongById('${s.id}')">
+                <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(s.title)}</div>
+                <div class="text-[11px] text-slate-400 truncate">${escapeHtml(s.artist)} ${s.durationText ? `• ${escapeHtml(s.durationText)}` : ''}</div>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="playSongById('${s.id}')" class="flex-1 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs">▶ Pusti</button>
-                <button onclick="addToQueueById('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs">+ Red</button>
-                <button onclick="deleteSongById('${s.id}')" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-700 text-slate-300 hover:text-white text-xs" title="Obriši">🗑</button>
-              </div>
+              <button onclick="addToQueueById('${s.id}')" title="Dodaj u red"
+                class="w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-[#d4a853] text-slate-200 hover:text-[#0b101a] text-sm font-medium flex items-center justify-center flex-shrink-0 transition">+</button>
             </div>
-          </div>
-        `).join('')}
+          `).join('')}
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+        ${list.map((s, idx) => renderSongCardHtml(s, idx)).join('')}
       </div>`;
     }
 
@@ -1422,25 +1549,22 @@
       const el = document.getElementById('queue-list');
       saveQueue();
       if (!state.queue.length) {
-        el.innerHTML = `<div class="text-[11px] text-slate-500 text-center py-4">Red čekanja je prazan. Dodaj pjesme gumbom "+ Red".</div>`;
+        el.innerHTML = `<div class="text-xs text-slate-500 text-center py-6">Red čekanja je prazan.</div>`;
         return;
       }
       el.innerHTML = state.queue.map((s, idx) => `
-        <div class="bg-[#070b1a] border border-white/10 rounded-lg p-2 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="text-[11px] font-bold text-white truncate">${idx + 1}. ${escapeHtml(s.title)}</div>
-            <div class="text-[10px] text-amber-300 truncate">${escapeHtml(s.artist)}</div>
+        <div class="bg-[#121926] border border-white/[0.06] rounded-lg px-2.5 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0 cursor-pointer flex-1" onclick="playQueueItem(${idx})">
+            <div class="text-xs font-medium text-slate-200 truncate">${idx + 1}. ${escapeHtml(s.title)}</div>
+            <div class="text-[11px] text-slate-400 truncate">${escapeHtml(s.artist)}</div>
           </div>
-          <div class="flex items-center gap-1 flex-shrink-0">
-            <button onclick="playQueueItem(${idx})" class="text-cyan-300 hover:text-white text-xs px-1">▶</button>
-            <button onclick="removeQueueItem(${idx})" class="text-rose-400 hover:text-rose-200 text-xs px-1">✕</button>
-          </div>
+          <button onclick="removeQueueItem(${idx})" class="text-slate-500 hover:text-rose-400 text-xs px-1 transition" title="Ukloni">✕</button>
         </div>
       `).join('');
     }
 
     /* ==========================================================
-       6. KONTROLE REPRODUKCIJE & AUDIO MOD
+       7. REPRODUKCIJA & AUDIO MOD
        ========================================================== */
     function applyAudioOnlyUI() {
       const wrap = document.getElementById('yt-player-wrap');
@@ -1451,13 +1575,13 @@
       if (state.audioOnly) {
         wrap.classList.add('audio-only-hidden');
         overlay.classList.toggle('hidden', !hasSong);
-        btn.innerHTML = '📺 Prikaži video';
-        btn.classList.add('bg-amber-500/20', 'border-amber-400', 'text-amber-200');
+        btn.textContent = 'Prikaži video';
+        btn.classList.add('border-[#d4a853]/50', 'text-[#d4a853]');
       } else {
         wrap.classList.remove('audio-only-hidden');
         overlay.classList.add('hidden');
-        btn.innerHTML = '🎵 Ugasi video';
-        btn.classList.remove('bg-amber-500/20', 'border-amber-400', 'text-amber-200');
+        btn.textContent = 'Ugasi video';
+        btn.classList.remove('border-[#d4a853]/50', 'text-[#d4a853]');
       }
       document.getElementById('player-empty-overlay').classList.toggle('hidden', hasSong);
     }
@@ -1466,15 +1590,14 @@
       state.audioOnly = !state.audioOnly;
       localStorage.setItem(STORAGE_KEYS.AUDIO_ONLY, String(state.audioOnly));
       applyAudioOnlyUI();
-      showToast(state.audioOnly ? 'Audio mod uključen (video skriven)' : 'Video mod uključen');
+      showToast(state.audioOnly ? 'Audio mod uključen' : 'Video mod uključen');
     }
 
     function playSong(song) {
       if (!song) return;
       stopRadio(true);
       state.currentSong = song;
-      const iframe = document.getElementById('yt-iframe');
-      iframe.src = `https://www.youtube.com/embed/${song.id}?autoplay=1&rel=0&playsinline=1`;
+      document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${song.id}?autoplay=1&rel=0&playsinline=1`;
       document.getElementById('now-playing-title').textContent = song.title;
       document.getElementById('now-playing-artist').textContent = song.artist;
       document.getElementById('now-playing-badge').textContent = 'YOUTUBE';
@@ -1500,7 +1623,7 @@
       state.songs = state.songs.filter(x => x.id !== id);
       saveSongs();
       renderItems();
-      showToast('Pjesma uklonjena iz baze.');
+      showToast('Pjesma uklonjena.');
     }
 
     function playQueueItem(idx) {
@@ -1523,15 +1646,9 @@
       if (state.queue.length > 0) {
         playQueueItem(0);
       } else {
-        shuffleAndPlay();
+        const list = getFilteredSongs();
+        if (list.length) playSong(list[Math.floor(Math.random() * list.length)]);
       }
-    }
-
-    function shuffleAndPlay() {
-      const list = getFilteredSongs();
-      if (!list.length) return;
-      const pick = list[Math.floor(Math.random() * list.length)];
-      playSong(pick);
     }
 
     function startButtonAction() {
@@ -1539,9 +1656,7 @@
         playQueueItem(0);
       } else {
         const list = getFilteredSongs();
-        if (list.length > 0) {
-          playSong(list[state.selectedIndex] || list[0]);
-        }
+        if (list.length > 0) playSong(list[state.selectedIndex] || list[0]);
       }
     }
 
@@ -1553,19 +1668,19 @@
     }
 
     /* ==========================================================
-       7. RADIO PLAYER (HTML5 AUDIO)
+       8. RADIO PLAYER
        ========================================================== */
     function playRadioByUrl(url, name, country) {
       state.currentRadio = { url, name, country };
       const audio = document.getElementById('radio-audio');
       audio.src = url;
       audio.volume = parseFloat(document.getElementById('radio-volume').value || '0.85');
-      audio.play().catch(() => showToast('Klikni ▶ na radio kartici ako preglednik blokira autoplay.'));
+      audio.play().catch(() => showToast('Klikni Slušaj ako preglednik blokira autoplay.'));
 
       document.getElementById('radio-player-card').classList.remove('hidden');
       document.getElementById('radio-station-name').textContent = `${name} (${country})`;
       document.getElementById('radio-eq').classList.remove('eq-paused');
-      document.getElementById('btn-radio-playpause').textContent = '⏸ Pauza';
+      document.getElementById('btn-radio-playpause').textContent = 'Pauza';
       document.getElementById('now-playing-title').textContent = name;
       document.getElementById('now-playing-artist').textContent = `Radio uživo • ${country}`;
       document.getElementById('now-playing-badge').textContent = 'RADIO';
@@ -1577,11 +1692,11 @@
       if (audio.paused) {
         audio.play().catch(() => {});
         document.getElementById('radio-eq').classList.remove('eq-paused');
-        document.getElementById('btn-radio-playpause').textContent = '⏸ Pauza';
+        document.getElementById('btn-radio-playpause').textContent = 'Pauza';
       } else {
         audio.pause();
         document.getElementById('radio-eq').classList.add('eq-paused');
-        document.getElementById('btn-radio-playpause').textContent = '▶ Pusti';
+        document.getElementById('btn-radio-playpause').textContent = 'Pusti';
       }
     }
 
@@ -1606,7 +1721,7 @@
       const countryMap = { HR: 'Croatia', BiH: 'Bosnia And Herzegovina', SRB: 'Serbia', CG: 'Montenegro' };
       const target = state.activeRadioCountry === 'SVE' ? 'Croatia' : countryMap[state.activeRadioCountry];
       try {
-        showToast(`Dohvaćam glazbene stanice (${target})...`);
+        showToast(`Osvježavam stanice (${target})...`);
         const res = await fetch(`https://de1.api.radio-browser.info/json/stations/bycountry/${encodeURIComponent(target)}?limit=15&order=clickcount&reverse=true&hidebroken=true`);
         if (!res.ok) throw new Error('API nedostupan');
         const data = await res.json();
@@ -1627,7 +1742,7 @@
         if (added.length) {
           localStorage.setItem(STORAGE_KEYS.RADIO_EXTRA, JSON.stringify(state.radios.slice(DEFAULT_RADIO_STATIONS.length)));
           renderItems();
-          showToast(`Dodano ${added.length} novih radio stanica!`);
+          showToast(`Dodano ${added.length} novih stanica.`);
         } else {
           showToast('Sve popularne stanice su već učitane.');
         }
@@ -1637,37 +1752,32 @@
     }
 
     /* ==========================================================
-       8. FILTERI I NAVIGACIJA
+       9. NAVIGACIJA
        ========================================================== */
     function selectCategory(cat) {
       state.activeCategory = cat;
       state.selectedIndex = 0;
+      state.selectedArtist = null;
+      if (cat === 'Izvođači') {
+        state.browseMode = 'artists';
+      } else if (cat === 'Sve pjesme' || cat === 'Mixevi') {
+        state.browseMode = 'songs';
+      } else if (!cat.startsWith('Radio') && cat !== 'Plejliste') {
+        state.browseMode = 'artists';
+      }
       renderCategories();
-      renderItems();
-    }
-
-    function setMixFilter(id) {
-      state.activeMixFilter = id;
-      renderMixDurationFilters();
-      renderItems();
-    }
-
-    function setRadioCountry(c) {
-      state.activeRadioCountry = c;
-      renderRadioCountryFilters();
+      renderAlphabet();
       renderItems();
     }
 
     function selectLetter(ch) {
       state.activeLetter = ch;
       state.selectedIndex = 0;
+      state.selectedArtist = null;
+      if (!state.activeCategory.startsWith('Radio') && state.activeCategory !== 'Plejliste' && state.activeCategory !== 'Mixevi') {
+        state.browseMode = 'artists';
+      }
       renderAlphabet();
-      renderItems();
-    }
-
-    function handleSearchInput(val) {
-      state.searchQuery = val;
-      state.selectedIndex = 0;
       renderItems();
     }
 
@@ -1684,7 +1794,7 @@
     }
 
     /* ==========================================================
-       9. MODAL POSTAVKI, MULTI-KEY, CHECKPOINT & DEDUPE
+       10. POSTAVKE, MULTI-KEY, CHECKPOINT & DEDUPE
        ========================================================== */
     function openSettingsModal() {
       document.getElementById('settings-modal').classList.remove('hidden');
@@ -1796,13 +1906,13 @@
       state.songs = cleaned;
       saveSongs();
       renderItems();
-      showToast(removed > 0 ? `Očišćeno ${removed} duplikata!` : 'Nema duplikata u bazi.');
+      showToast(removed > 0 ? `Očišćeno ${removed} duplikata.` : 'Nema duplikata.');
     }
 
     async function startOrResumeFill(fromStart = false) {
       const keys = parseApiKeys();
       if (!keys.length) {
-        showToast('Upiši barem jedan YouTube API v3 ključ!');
+        showToast('Upiši barem jedan YouTube API v3 ključ.');
         return;
       }
       saveApiKeys();
@@ -1824,13 +1934,13 @@
       const existingFp = new Set(state.songs.map(s => getSongFingerprint(s.artist, s.title)));
       const processedSet = new Set(progress.processed);
 
-      appendKeyLog(`▶ Pokrećem od ${progress.index}/${artists.length}. Ključeva: ${keys.length}`);
+      appendKeyLog(`Pokrećem od ${progress.index}/${artists.length} (ključeva: ${keys.length})`);
 
       for (let i = progress.index; i < artists.length; i++) {
         if (fillAbortRequested) {
           progress.index = i;
           saveProgress(progress);
-          appendKeyLog(`⏹ Zaustavljeno na ${i}/${artists.length}.`);
+          appendKeyLog(`Zaustavljeno na ${i}/${artists.length}.`);
           break;
         }
         const art = artists[i];
@@ -1848,7 +1958,7 @@
             const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true${extra}&maxResults=4&q=${encodeURIComponent(q)}&key=${encodeURIComponent(keys[keyIndex])}`;
             const res = await fetch(url);
             if (res.status === 403 || res.status === 429) {
-              appendKeyLog(`⚠ Ključ #${keyIndex + 1} kvota potrošena (${res.status}). Prebacujem...`);
+              appendKeyLog(`Ključ #${keyIndex + 1} kvota potrošena (${res.status}), prebacujem...`);
               keyIndex++;
               continue;
             }
@@ -1882,7 +1992,7 @@
             }
             done = true;
           } catch (e) {
-            appendKeyLog(`⚠ Greška za ${art.name}: ${e.message}`);
+            appendKeyLog(`Greška za ${art.name}: ${e.message}`);
             done = true;
           }
         }
@@ -1890,7 +2000,7 @@
         if (keyIndex >= keys.length) {
           progress.index = i;
           saveProgress(progress);
-          appendKeyLog(`⛔ Svi ključevi iscrpljeni! Checkpoint na ${i}/${artists.length}.`);
+          appendKeyLog(`Svi ključevi iscrpljeni. Checkpoint na ${i}/${artists.length}.`);
           break;
         }
 
@@ -1904,15 +2014,16 @@
       document.getElementById('btn-resume-db').disabled = false;
       document.getElementById('btn-refresh-db').disabled = false;
       document.getElementById('btn-stop-db').disabled = true;
+      renderAlphabet();
       renderItems();
-      status.textContent = `Gotovo: +${added} novih, preskočeno ${skipped} duplikata.`;
-      showToast(`Dodano +${added} pjesama (preskočeno ${skipped} duplikata).`);
+      status.textContent = `Gotovo: +${added} novih, preskočeno ${skipped}.`;
+      showToast(`Dodano +${added} pjesama.`);
     }
 
     async function fetchTopMixes() {
       const keys = parseApiKeys();
       if (!keys.length) {
-        showToast('Upiši barem jedan YouTube API ključ!');
+        showToast('Upiši barem jedan YouTube API ključ.');
         return;
       }
       const query = document.getElementById('mix-query-input').value.trim() || 'balkan mix';
@@ -1924,7 +2035,7 @@
           const k = encodeURIComponent(keys[keyIndex]);
           const sRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&videoDuration=long&videoEmbeddable=true&maxResults=25&q=${encodeURIComponent(query)}&key=${k}`);
           if (sRes.status === 403 || sRes.status === 429) {
-            appendKeyLog(`⚠ Mixevi: Ključ #${keyIndex + 1} kvota potrošena.`);
+            appendKeyLog(`Mixevi: Ključ #${keyIndex + 1} kvota potrošena.`);
             keyIndex++;
             continue;
           }
@@ -1954,8 +2065,7 @@
           }
           saveSongs();
           renderItems();
-          appendKeyLog(`🎧 Dodano ${added} mixeva za "${query}".`);
-          showToast(`Dodano ${added} novih mixeva!`);
+          showToast(`Dodano ${added} mixeva.`);
           return;
         } catch (e) {
           showToast('Greška pri dohvaćanju mixeva.');
@@ -1968,7 +2078,7 @@
     async function fetchYouTubePlaylists() {
       const keys = parseApiKeys();
       if (!keys.length) {
-        showToast('Upiši barem jedan YouTube API ključ!');
+        showToast('Upiši barem jedan YouTube API ključ.');
         return;
       }
       const query = (document.getElementById('playlist-query-input')?.value || '').trim() || 'balkan hitovi';
@@ -1979,10 +2089,9 @@
       while (keyIndex < keys.length) {
         try {
           const k = encodeURIComponent(keys[keyIndex]);
-          const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=playlist&order=${encodeURIComponent(order)}&maxResults=15&q=${encodeURIComponent(query)}&key=${k}`;
-          const res = await fetch(url);
+          const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=playlist&order=${encodeURIComponent(order)}&maxResults=15&q=${encodeURIComponent(query)}&key=${k}`);
           if (res.status === 403 || res.status === 429) {
-            appendKeyLog(`⚠ Plejliste: Ključ #${keyIndex + 1} kvota potrošena.`);
+            appendKeyLog(`Plejliste: Ključ #${keyIndex + 1} kvota potrošena.`);
             keyIndex++;
             continue;
           }
@@ -2020,12 +2129,11 @@
             added++;
           }
           localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(state.ytPlaylists));
-          appendKeyLog(`📂 Dodano ${added} YouTube plejlista (${order}) za "${query}".`);
-          showToast(`Dodano ${added} YouTube plejlista!`);
+          showToast(`Dodano ${added} plejlista.`);
           if (state.activeCategory === 'Plejliste') renderItems();
           return;
         } catch (e) {
-          showToast('Greška pri dohvaćanju YouTube plejlista.');
+          showToast('Greška pri dohvaćanju plejlista.');
           return;
         }
       }
@@ -2041,26 +2149,23 @@
       const genre = document.getElementById('manual-genre').value;
 
       if (!id || !artist || !title) {
-        showToast('Unesi ispravan YouTube link/ID, izvođača i naziv pjesme.');
+        showToast('Unesi ispravan YouTube link/ID, izvođača i naziv.');
         return;
       }
       const fp = getSongFingerprint(artist, title);
       if (state.songs.some(s => s.id === id || getSongFingerprint(s.artist, s.title) === fp)) {
-        showToast('Ta pjesma već postoji u bazi (Smart Dedupe).');
+        showToast('Ta pjesma već postoji u bazi.');
         return;
       }
       const sec = parseManualDurationToSec(durTxt);
       state.songs.unshift({
-        id,
-        title,
-        artist,
-        year,
-        genre,
+        id, title, artist, year, genre,
         durationSec: sec,
         durationText: sec ? formatSeconds(sec) : durTxt,
         thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
       });
       saveSongs();
+      renderAlphabet();
       renderItems();
       document.getElementById('manual-url').value = '';
       document.getElementById('manual-title').value = '';
@@ -2086,12 +2191,13 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error('Format mora biti JSON lista.');
+          if (!Array.isArray(parsed)) throw new Error('Neispravan format.');
           if (mode === 'replace') {
             state.songs = parsed;
             saveSongs();
+            renderAlphabet();
             renderItems();
-            showToast(`Zamijenjeno! Učitano ${parsed.length} pjesama.`);
+            showToast(`Učitano ${parsed.length} pjesama.`);
           } else {
             const seenIds = new Set(state.songs.map(s => s.id));
             const seenFp = new Set(state.songs.map(s => getSongFingerprint(s.artist, s.title)));
@@ -2105,8 +2211,9 @@
               added++;
             }
             saveSongs();
+            renderAlphabet();
             renderItems();
-            showToast(`Spojeno! Dodano ${added} novih pjesama.`);
+            showToast(`Spojeno: +${added} novih pjesama.`);
           }
         } catch (e) {
           showToast('Neispravna JSON datoteka.');
@@ -2116,9 +2223,6 @@
       reader.readAsText(file);
     }
 
-    /* ==========================================================
-       10. INICIJALIZACIJA
-       ========================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       saveSongs();
@@ -2130,6 +2234,187 @@
       updateCheckpointUI();
     });
   </script>
+<!-- Meniji i popisi bez sličica -->
+<style>
+  .main-grid { grid-template-columns: minmax(0,1fr) 340px !important; }
+  .main-grid > aside:first-child, #btn-view-toggle, #browse-mode-pills { display: none !important; }
+  @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr !important; } }
+
+  #menubar { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding:8px 14px;
+    background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); position:relative; z-index:30; }
+  #menubar .brand { font-weight:800; margin-right:14px; }
+  #menubar .brand span { color:var(--accent); }
+  #menubar details { position:relative; }
+  #menubar summary { list-style:none; cursor:pointer; padding:8px 14px; border-radius:8px; font-size:14px; font-weight:600; }
+  #menubar summary::-webkit-details-marker { display:none; }
+  #menubar summary:hover, #menubar details[open] summary { background:var(--accent-soft); color:var(--accent); }
+  #menubar .drop { position:absolute; top:calc(100% + 4px); left:0; min-width:220px; max-height:65vh; overflow-y:auto;
+    padding:6px; background:var(--bg-elevated); border:1px solid rgba(255,255,255,.14); border-radius:10px;
+    box-shadow:0 14px 34px rgba(0,0,0,.5); }
+  #menubar .drop button { display:block; width:100%; text-align:left; padding:10px 12px; border-radius:7px; font-size:14px; }
+  #menubar .drop button:hover, #menubar .drop button.on { background:var(--accent-soft); color:var(--accent); }
+  @media (max-width: 640px) {
+    #menubar details { position:static; }
+    #menubar .drop { left:8px; right:8px; top:100%; }
+  }
+
+  .rows { border-top:1px solid var(--border-hairline); }
+  .row { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border-hairline); }
+  .row:hover, .row.sel { background:var(--bg-surface); }
+  .row.playing { box-shadow:inset 3px 0 0 var(--accent); background:var(--accent-soft); }
+  .row .main { flex:1; min-width:0; display:flex; gap:14px; align-items:baseline; text-align:left; padding:11px 10px; }
+  .row .t { flex:1; min-width:0; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .s { display:block; font-size:12px; font-weight:400; color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis; }
+  .row .m { font-size:12px; color:var(--text-secondary); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .row .add { width:34px; height:34px; margin-right:6px; border-radius:8px; border:1px solid var(--border-hairline); flex-shrink:0; }
+  .row .add:hover { background:var(--accent); color:var(--bg-base); }
+  .group { padding:16px 10px 4px; color:var(--accent); font-weight:800; font-size:14px; }
+</style>
+
+<script>
+(function () {
+  let sortBy = 'artist';
+  const C = 'Radio (HR/BiH/SRB/CG)';
+  const txt = (a, b) => String(a || '').localeCompare(String(b || ''), 'hr');
+  const sorters = {
+    artist: (a, b) => txt(a.artist, b.artist) || txt(a.title, b.title),
+    title:  (a, b) => txt(a.title, b.title),
+    year:   (a, b) => (+b.year || 0) - (+a.year || 0) || txt(a.title, b.title)
+  };
+
+  const baseFiltered = getFilteredSongs;
+  getFilteredSongs = () => baseFiltered().sort(sorters[sortBy]);
+
+  /* ---------- MENIJI ---------- */
+  const cat = (label, value) => ({ label, cat: value, run: () => selectCategory(value) });
+  const sort = (label, key) => ({ label, sort: key, run: () => { sortBy = key; state.selectedIndex = 0; renderItems(); } });
+
+  const MENUS = {
+    'Glazba': [cat('Izvođači', 'Izvođači'), cat('Sve pjesme', 'Sve pjesme'), cat('Mixevi', 'Mixevi'), cat('Plejliste', 'Plejliste')],
+    'Žanrovi': ['Trap & Novi Val', 'Turbofolk & Folk', 'Narodna & Kafanska', 'Pop & Zabavna', 'Ex-YU Rock & Classic'].map(g => cat(g, g)),
+    'Radio': RADIO_COUNTRIES.map(c => ({ label: c === 'SVE' ? 'Sve stanice' : c, run: () => { selectCategory(C); setRadioCountry(c); } })),
+    'Sortiraj': [sort('Po izvođaču', 'artist'), sort('Po nazivu pjesme', 'title'), sort('Najnovije prvo', 'year')],
+    'Alati': [
+      { label: 'Postavke i baza', run: openSettingsModal },
+      { label: 'Video uključi / isključi', run: toggleAudioOnlyMode },
+      { label: 'Očisti duplikate', run: cleanExistingDuplicates },
+      { label: 'Spremi kopiju baze', run: () => exportJson() }
+    ]
+  };
+
+  const bar = document.createElement('nav');
+  bar.id = 'menubar';
+  bar.innerHTML = '<div class="brand">SOUNDBOX <span>PRO</span></div>';
+
+  Object.entries(MENUS).forEach(([name, items]) => {
+    const d = document.createElement('details');
+    d.innerHTML = `<summary>${name} ▾</summary><div class="drop"></div>`;
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.textContent = it.label;
+      if (it.cat) b.dataset.cat = it.cat;
+      if (it.sort) b.dataset.sort = it.sort;
+      b.onclick = () => { d.open = false; it.run(); };
+      d.lastChild.appendChild(b);
+    });
+    d.addEventListener('toggle', () => {
+      if (d.open) bar.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; });
+    });
+    bar.appendChild(d);
+  });
+  document.querySelector('.app-shell').prepend(bar);
+
+  document.addEventListener('click', e => {
+    if (!bar.contains(e.target)) bar.querySelectorAll('details').forEach(d => d.open = false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') bar.querySelectorAll('details').forEach(d => d.open = false);
+  });
+
+  /* ---------- POPISI ---------- */
+  let actions = [];
+  const act = fn => actions.push(fn) - 1;
+
+  function row({ title, sub, meta, play, add, cls = '' }) {
+    return `<div class="row ${cls}">
+      <button class="main" data-a="${act(play)}">
+        <span class="t">${escapeHtml(title)}${sub ? `<span class="s">${escapeHtml(sub)}</span>` : ''}</span>
+        <span class="m">${escapeHtml(meta || '')}</span>
+      </button>
+      ${add ? `<button class="add" title="Dodaj u red" data-a="${act(add)}">+</button>` : ''}
+    </div>`;
+  }
+
+  const songRow = (s, i) => row({
+    title: s.title, sub: s.artist,
+    meta: [s.year, s.durationText].filter(Boolean).join('  '),
+    play: () => playSong(s), add: () => addToQueueById(s.id),
+    cls: state.currentSong?.id === s.id ? 'playing' : (i === state.selectedIndex ? 'sel' : '')
+  });
+
+  renderItems = function () {
+    const box = document.getElementById('items-container');
+    const category = state.activeCategory;
+    let html = '', info = '';
+    actions = [];
+
+    if (category === 'Plejliste') {
+      const list = getSmartPlaylists();
+      info = `${list.length} plejlista`;
+      html = list.map(p => row({
+        title: p.title, sub: p.channel,
+        meta: `${p.isExternal ? (p.itemCount || 'YT') : p.songs.length} pjesama`,
+        play: () => playSmartPlaylist(p.id)
+      })).join('');
+    } else if (category.startsWith('Radio')) {
+      const list = getFilteredRadios().sort((a, b) => txt(a.name, b.name));
+      info = `${list.length} stanica`;
+      html = list.map(r => row({
+        title: r.name, sub: r.genre, meta: r.country,
+        play: () => playRadioByUrl(r.url, r.name, r.country)
+      })).join('');
+    } else if (state.selectedArtist) {
+      const name = state.selectedArtist;
+      const list = state.songs.filter(s => (s.artist || '').toLowerCase() === name.toLowerCase()).sort(sorters[sortBy]);
+      info = `${list.length} pjesama`;
+      html = row({ title: '← Svi izvođači', play: closeArtistView })
+        + row({ title: `▶ Pusti sve: ${name}`, play: () => playAllByArtist(name) })
+        + list.map(songRow).join('');
+    } else if (state.browseMode === 'artists') {
+      const list = getUniqueArtistsList();
+      info = `${list.length} izvođača`;
+      let letter = '';
+      html = list.map(a => {
+        const first = a.name.charAt(0).toUpperCase();
+        const head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
+        return head + row({ title: a.name, meta: `${a.count} pj.`, play: () => openArtistView(a.name) });
+      }).join('');
+    } else {
+      const list = getFilteredSongs();
+      info = `${list.length} pjesama`;
+      html = list.map(songRow).join('');
+    }
+
+    box.innerHTML = html
+      ? `<div class="rows">${html}</div>`
+      : '<div class="py-12 text-center text-sm text-slate-400">Nema rezultata. Odaberi drugi filter ili obriši pretragu.</div>';
+    document.getElementById('results-info').textContent = info;
+    document.getElementById('active-filter-summary').textContent =
+      state.activeLetter !== 'SVE' ? `Slovo ${state.activeLetter}` : '';
+    bar.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat === category));
+    bar.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === sortBy));
+  };
+
+  document.getElementById('items-container').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (b) actions[b.dataset.a]();
+  });
+
+  const basePlay = playSong;
+  playSong = song => { basePlay(song); renderItems(); };
+
+  renderItems();
+})();
+</script>
 </body>
 </html>
-```
