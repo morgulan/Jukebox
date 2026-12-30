@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="hr">
 <head>
@@ -295,7 +294,7 @@
             </button>
           </nav>
 
-          <!-- Žanrovski filteri (suptilno odvojeni) -->
+          <!-- Žanrovski filteri -->
           <div class="pt-3 border-t border-white/[0.06] flex flex-col gap-1">
             <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Žanrovi</div>
             <button class="nav-pill text-xs py-1.5" data-cat="Trap & Novi Val" onclick="selectCategory('Trap & Novi Val')">
@@ -333,10 +332,8 @@
 
       <!-- 2. SREDNJI STUPAC: Pretraga, A-Ž i Sadržaj -->
       <main class="flex flex-col min-w-0 min-h-0 bg-[#0b101a]">
-        <!-- Gornja traka -->
         <header class="px-4 sm:px-6 pt-4 pb-3 border-b border-white/[0.07] flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-2.5">
-            <!-- Pretraga -->
             <div class="relative flex-1 min-w-[200px]">
               <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
@@ -348,7 +345,6 @@
                 class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-200 text-xs">✕</button>
             </div>
 
-            <!-- Kompaktan prekidač načina pregleda -->
             <div id="browse-mode-pills" class="flex items-center p-0.5 rounded-xl bg-[#121926] border border-white/[0.08] flex-shrink-0">
               <button id="pill-mode-artists" onclick="setBrowseMode('artists')"
                 class="px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap">
@@ -360,25 +356,20 @@
               </button>
             </div>
 
-            <!-- Grid / Lista prekidač -->
             <button id="btn-view-toggle" onclick="toggleViewMode()"
               class="px-3 py-2 rounded-xl bg-[#121926] border border-white/[0.08] hover:border-white/[0.2] text-slate-300 text-xs font-medium transition whitespace-nowrap">
               ☰ Lista
             </button>
           </div>
 
-          <!-- Horizontalna A-Ž traka -->
           <div id="alpha-strip" class="flex items-center gap-1 overflow-x-auto clean-scroll pb-0.5"></div>
 
-          <!-- Kontekstualni podfilteri (Mixevi / Plejliste / Radio) -->
           <div id="subfilters-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pt-1">
-            <!-- Mixevi -->
             <div id="mix-duration-panel" class="hidden flex flex-wrap items-center gap-1.5">
               <span class="text-[11px] text-slate-500 mr-1">Trajanje:</span>
               <div id="mix-duration-list" class="flex flex-wrap items-center gap-1.5"></div>
             </div>
 
-            <!-- Plejliste -->
             <div id="playlist-filter-panel" class="hidden w-full flex flex-wrap items-center justify-between gap-2">
               <div id="playlist-filter-list" class="flex flex-wrap items-center gap-1.5"></div>
               <select id="playlist-sort-select" onchange="setPlaylistSort(this.value)"
@@ -389,7 +380,6 @@
               </select>
             </div>
 
-            <!-- Radio -->
             <div id="radio-country-panel" class="hidden w-full flex flex-wrap items-center justify-between gap-2">
               <div id="radio-country-list" class="flex flex-wrap items-center gap-1.5"></div>
               <button onclick="refreshRadioFromApi()"
@@ -400,7 +390,6 @@
           </div>
         </header>
 
-        <!-- Meta redak -->
         <div class="px-4 sm:px-6 pt-3 pb-1 flex items-center justify-between text-xs text-slate-400">
           <div class="flex items-center gap-2">
             <h2 id="active-section-title" class="text-sm font-semibold text-slate-100">Izvođači</h2>
@@ -409,13 +398,11 @@
           <span id="active-filter-summary" class="text-xs font-medium text-[#d4a853]"></span>
         </div>
 
-        <!-- Glavni prostor s karticama -->
         <div id="items-container" class="flex-1 clean-scroll px-4 sm:px-6 py-3"></div>
       </main>
 
       <!-- 3. DESNI STUPAC: Player i Red čekanja -->
       <aside class="bg-[#0e1420] border-t lg:border-t-0 lg:border-l border-white/[0.08] flex flex-col min-w-0 min-h-0">
-        <!-- Zaglavlje playera -->
         <div class="px-4 py-3 border-b border-white/[0.07] flex items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Sada svira</span>
           <button id="btn-audio-toggle" onclick="toggleAudioOnlyMode()"
@@ -424,7 +411,6 @@
           </button>
         </div>
 
-        <!-- 16:9 Player Stage -->
         <div class="player-frame">
           <div id="yt-player-wrap">
             <iframe id="yt-iframe"
@@ -433,7 +419,6 @@
               title="SOUNDBOX Player"></iframe>
           </div>
 
-          <!-- Minimalni Audio Mod overlay -->
           <div id="audio-only-overlay"
             class="hidden absolute inset-0 z-10 bg-[#0d1320] flex flex-col items-center justify-center p-5 text-center gap-3">
             <div class="w-16 h-16 rounded-full border border-white/[0.12] bg-[#151d2e] flex items-center justify-center shadow-lg vinyl-disc">
@@ -444,15 +429,10 @@
               <div id="audio-overlay-artist" class="text-[11px] text-[#d4a853] truncate mt-0.5">Audio mod</div>
             </div>
             <div id="audio-eq" class="flex items-end gap-1 h-5">
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
             </div>
           </div>
 
-          <!-- Prazno stanje -->
           <div id="player-empty-overlay"
             class="absolute inset-0 z-10 bg-[#0d1320] flex flex-col items-center justify-center p-4 text-center gap-1.5">
             <div class="w-10 h-10 rounded-full bg-[#1a2333] flex items-center justify-center text-slate-400 text-sm mb-1">♪</div>
@@ -461,7 +441,6 @@
           </div>
         </div>
 
-        <!-- Trenutno svira info + kontrole -->
         <div class="px-4 py-3 border-b border-white/[0.07] bg-[#121926]/50 flex flex-col gap-2.5">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -471,7 +450,6 @@
             <span id="now-playing-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-400 whitespace-nowrap">IDLE</span>
           </div>
 
-          <!-- Kompaktne kontrole -->
           <div class="flex items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1.5">
               <button onclick="moveSelection(-1)" title="Prethodna"
@@ -490,7 +468,6 @@
           </div>
         </div>
 
-        <!-- Ugrađeni HTML5 Radio Player (prikazuje se samo dok svira radio) -->
         <div id="radio-player-card" class="hidden px-4 py-2.5 bg-[#161f30] border-b border-white/[0.08] flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">Radio uživo</div>
@@ -508,7 +485,6 @@
           <audio id="radio-audio" preload="none"></audio>
         </div>
 
-        <!-- Red čekanja -->
         <div class="flex-1 min-h-0 flex flex-col p-3.5 gap-2.5">
           <div class="flex items-center justify-between px-0.5">
             <span class="text-xs font-semibold text-slate-300">Red čekanja <span id="queue-count-panel" class="text-slate-500 font-normal ml-1">0</span></span>
@@ -519,7 +495,6 @@
       </aside>
     </div>
 
-    <!-- DISKRETNA DONJA STATUS / KONTROLNA TRAKA -->
     <footer class="h-12 bg-[#0e1420] border-t border-white/[0.08] px-4 flex items-center justify-between gap-3 flex-shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-1.5 h-1.5 rounded-full bg-[#d4a853] flex-shrink-0"></span>
@@ -527,15 +502,9 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button onclick="moveSelection(-1)" class="px-2.5 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium transition">
-          ⏮ Prev
-        </button>
-        <button onclick="startButtonAction()" class="px-4 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] text-xs font-bold transition">
-          ▶ Pokreni red
-        </button>
-        <button onclick="playNextFromQueue()" class="px-2.5 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium transition">
-          Next ⏭
-        </button>
+        <button onclick="moveSelection(-1)" class="px-2.5 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium transition">⏮ Prev</button>
+        <button onclick="startButtonAction()" class="px-4 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] text-xs font-bold transition">▶ Pokreni red</button>
+        <button onclick="playNextFromQueue()" class="px-2.5 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium transition">Next ⏭</button>
       </div>
 
       <div class="flex items-center gap-2">
@@ -556,7 +525,6 @@
       </div>
 
       <div class="p-4 sm:p-5 clean-scroll flex flex-col gap-4">
-        <!-- 1. Multi-Key YouTube API & Checkpoint -->
         <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-3">
           <div>
             <h3 class="font-semibold text-slate-100 text-sm">1. YouTube Data API v3 ključevi (Multi-Key &amp; Checkpoint)</h3>
@@ -572,7 +540,7 @@
 
           <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
             <input id="audio-topic-checkbox" type="checkbox" class="accent-[#d4a853] w-4 h-4 rounded" />
-            <span>Traži i čisti Audio / YT Music (<code>Topic</code> + <code>videoCategoryId=10</code>)</span>
+            <span>Traži i čisti Audio / YT Music (Topic + videoCategoryId=10)</span>
           </label>
 
           <div class="flex flex-wrap gap-2">
@@ -583,7 +551,6 @@
             <button onclick="cleanExistingDuplicates()" class="bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 font-semibold px-3.5 py-2 rounded-lg text-xs">Očisti duplikate</button>
           </div>
 
-          <!-- Inline potvrda bez confirm() -->
           <div id="refresh-confirm-box" class="hidden bg-[#1a2333] border border-[#d4a853]/40 rounded-lg p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="text-slate-200">Resetirati napredak na 0 i krenuti ispočetka? (Smart Dedupe sprječava duplikate)</span>
             <div class="flex gap-2">
@@ -607,19 +574,15 @@
           <div id="api-key-log" class="bg-[#070a11] border border-white/[0.06] rounded-lg p-2.5 text-[11px] font-mono text-emerald-400 max-h-28 overflow-y-auto hidden"></div>
         </section>
 
-        <!-- 2. Najgledaniji mixevi -->
         <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
           <h3 class="font-semibold text-slate-100 text-sm">2. Povuci najgledanije mixeve (YouTube API)</h3>
           <div class="flex flex-wrap gap-2">
             <input id="mix-query-input" type="text" value="balkan mix" placeholder="npr. balkan mix, narodni mix, ex yu mix"
               class="flex-1 min-w-[180px] bg-[#121926] border border-white/[0.1] focus:border-[#d4a853]/60 rounded-lg px-3 py-2 text-xs text-slate-100 outline-none" />
-            <button onclick="fetchTopMixes()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-4 py-2 rounded-lg text-xs">
-              Povuci mixeve
-            </button>
+            <button onclick="fetchTopMixes()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-4 py-2 rounded-lg text-xs">Povuci mixeve</button>
           </div>
         </section>
 
-        <!-- 3. YouTube Plejliste -->
         <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
           <h3 class="font-semibold text-slate-100 text-sm">3. Povuci YouTube plejliste (API + Multi-Key)</h3>
           <div class="flex flex-wrap gap-2">
@@ -629,13 +592,10 @@
               <option value="viewCount">Najgledanije</option>
               <option value="date">Najnovije</option>
             </select>
-            <button onclick="fetchYouTubePlaylists()" class="bg-white/[0.1] hover:bg-white/[0.16] text-slate-100 font-semibold px-4 py-2 rounded-lg text-xs">
-              Povuci plejliste
-            </button>
+            <button onclick="fetchYouTubePlaylists()" class="bg-white/[0.1] hover:bg-white/[0.16] text-slate-100 font-semibold px-4 py-2 rounded-lg text-xs">Povuci plejliste</button>
           </div>
         </section>
 
-        <!-- 4. Ručni unos pjesme -->
         <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
           <h3 class="font-semibold text-slate-100 text-sm">4. Dodaj pjesmu ručno (YouTube &amp; YT Music, 0 kvote)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -658,18 +618,13 @@
               <option value="Mixevi">Mixevi</option>
             </select>
           </div>
-          <button onclick="addManualSong()" class="self-start bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg text-xs">
-            Dodaj u bazu
-          </button>
+          <button onclick="addManualSong()" class="self-start bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg text-xs">Dodaj u bazu</button>
         </section>
 
-        <!-- 5. JSON Izvoz / Uvoz -->
         <section class="bg-[#0b101a] border border-white/[0.08] rounded-xl p-4 flex flex-col gap-2.5">
           <h3 class="font-semibold text-slate-100 text-sm">5. Backup baze (JSON)</h3>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="exportJson()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-3.5 py-2 rounded-lg text-xs">
-              Izvezi pjesme.json
-            </button>
+            <button onclick="exportJson()" class="bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold px-3.5 py-2 rounded-lg text-xs">Izvezi pjesme.json</button>
             <label class="bg-white/[0.08] hover:bg-white/[0.14] text-slate-200 font-semibold px-3.5 py-2 rounded-lg text-xs cursor-pointer">
               Uvezi (Merge - samo nove)
               <input type="file" accept=".json,application/json" class="hidden" onchange="importJson(event, 'merge')" />
@@ -684,13 +639,9 @@
     </div>
   </div>
 
-  <!-- Toast poruka -->
   <div id="toast-box" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-[100] bg-[#1a2333] border border-white/[0.15] text-slate-100 px-4 py-2 rounded-xl text-xs font-medium shadow-2xl"></div>
 
   <script>
-    /* ==========================================================
-       1. KONSTANTE I POČETNI PODACI
-       ========================================================== */
     const STORAGE_KEYS = {
       SONGS: 'soundbox_deluxe_songs',
       APIKEYS: 'soundbox_deluxe_apikeys',
@@ -762,7 +713,6 @@
       { name: 'Cunami Flo', genre: 'Trap & Novi Val' }, { name: 'Mahrina', genre: 'Trap & Novi Val' },
       { name: 'Henny', genre: 'Trap & Novi Val' }, { name: 'Gazda Paja', genre: 'Trap & Novi Val' },
       { name: 'DJ Shone', genre: 'Trap & Novi Val' }, { name: 'Connect', genre: 'Trap & Novi Val' },
-
       { name: 'Aleksandra Prijović', genre: 'Turbofolk & Folk' }, { name: 'Tea Tairović', genre: 'Turbofolk & Folk' },
       { name: 'Barbara Bobak', genre: 'Turbofolk & Folk' }, { name: 'Jana', genre: 'Turbofolk & Folk' },
       { name: 'Seka Aleksić', genre: 'Turbofolk & Folk' }, { name: 'Dara Bubamara', genre: 'Turbofolk & Folk' },
@@ -781,7 +731,6 @@
       { name: 'Dado Polumenta', genre: 'Turbofolk & Folk' }, { name: 'Šako Polumenta', genre: 'Turbofolk & Folk' },
       { name: 'Osman Hadžić', genre: 'Turbofolk & Folk' }, { name: 'Mitar Mirić', genre: 'Turbofolk & Folk' },
       { name: 'Fazlija', genre: 'Turbofolk & Folk' },
-
       { name: 'Šaban Šaulić', genre: 'Narodna & Kafanska' }, { name: 'Sinan Sakić', genre: 'Narodna & Kafanska' },
       { name: 'Halid Bešlić', genre: 'Narodna & Kafanska' }, { name: 'Halid Muslimović', genre: 'Narodna & Kafanska' },
       { name: 'Haris Džinović', genre: 'Narodna & Kafanska' }, { name: 'Džej', genre: 'Narodna & Kafanska' },
@@ -793,7 +742,6 @@
       { name: 'Tozovac', genre: 'Narodna & Kafanska' }, { name: 'Miroslav Ilić', genre: 'Narodna & Kafanska' },
       { name: 'Zvonko Bogdan', genre: 'Narodna & Kafanska' }, { name: 'Marinko Rokvić', genre: 'Narodna & Kafanska' },
       { name: 'Nikola Rokvić', genre: 'Narodna & Kafanska' }, { name: 'Luis', genre: 'Narodna & Kafanska' },
-
       { name: 'Dino Merlin', genre: 'Pop & Zabavna' }, { name: 'Željko Joksimović', genre: 'Pop & Zabavna' },
       { name: 'Zdravko Čolić', genre: 'Pop & Zabavna' }, { name: 'Gibonni', genre: 'Pop & Zabavna' },
       { name: 'Oliver Dragojević', genre: 'Pop & Zabavna' }, { name: 'Tony Cetinski', genre: 'Pop & Zabavna' },
@@ -809,7 +757,6 @@
       { name: 'Daleka Obala', genre: 'Pop & Zabavna' }, { name: 'Dražen Zečić', genre: 'Pop & Zabavna' },
       { name: 'Jasmin Stavros', genre: 'Pop & Zabavna' }, { name: 'Maja Šuput', genre: 'Pop & Zabavna' },
       { name: 'Matija Cvek', genre: 'Pop & Zabavna' }, { name: 'Adi Šoše', genre: 'Pop & Zabavna' },
-
       { name: 'Bijelo Dugme', genre: 'Ex-YU Rock & Classic' }, { name: 'Riblja Čorba', genre: 'Ex-YU Rock & Classic' },
       { name: 'Parni Valjak', genre: 'Ex-YU Rock & Classic' }, { name: 'Prljavo Kazalište', genre: 'Ex-YU Rock & Classic' },
       { name: 'Bajaga i Instruktori', genre: 'Ex-YU Rock & Classic' }, { name: 'Azra', genre: 'Ex-YU Rock & Classic' },
@@ -826,16 +773,13 @@
       { name: 'Hari Mata Hari', genre: 'Ex-YU Rock & Classic' }
     ];
 
-    /* ==========================================================
-       2. STANJE APLIKACIJE
-       ========================================================== */
     const state = {
       songs: [],
       radios: [...DEFAULT_RADIO_STATIONS],
       ytPlaylists: [],
       queue: [],
       activeCategory: 'Izvođači',
-      browseMode: 'artists', // 'artists' | 'songs'
+      browseMode: 'artists',
       selectedArtist: null,
       artistSongsSort: 'year',
       activeMixFilter: 'all',
@@ -854,9 +798,6 @@
     let fillAbortRequested = false;
     let toastTimer = null;
 
-    /* ==========================================================
-       3. POMOĆNE FUNKCIJE
-       ========================================================== */
     function showToast(msg) {
       const box = document.getElementById('toast-box');
       box.textContent = msg;
@@ -865,8 +806,21 @@
       toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
 
+    function decodeHtml(str) {
+      if (!str) return '';
+      const txt = document.createElement('textarea');
+      let out = String(str);
+      for (let i = 0; i < 2; i++) {
+        txt.innerHTML = out;
+        const next = txt.value;
+        if (next === out) break;
+        out = next;
+      }
+      return out;
+    }
+
     function escapeHtml(str) {
-      return String(str || '')
+      return decodeHtml(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -876,7 +830,7 @@
 
     function normalizeTextForDedupe(str) {
       if (!str) return '';
-      return str
+      return decodeHtml(str)
         .toLowerCase()
         .replace(/č/g, 'c').replace(/ć/g, 'c').replace(/ž/g, 'z').replace(/š/g, 's').replace(/đ/g, 'd')
         .replace(/\((official\s*(video|audio|music\s*video|lyric\s*video)?|lyrics?|spot|hd|4k|live|topic|visualizer|remastered)\)/gi, '')
@@ -923,9 +877,6 @@
       return parts[0] || 0;
     }
 
-    /* ==========================================================
-       4. LOCALSTORAGE UČITAVANJE / SPREMANJE
-       ========================================================== */
     function loadState() {
       try {
         const s = localStorage.getItem(STORAGE_KEYS.SONGS);
@@ -933,6 +884,12 @@
       } catch (e) {
         state.songs = [...DEFAULT_SONGS];
       }
+      state.songs = state.songs.map(s => ({
+        ...s,
+        title: decodeHtml(s.title),
+        artist: decodeHtml(s.artist)
+      }));
+
       try {
         const q = localStorage.getItem(STORAGE_KEYS.QUEUE);
         state.queue = q ? JSON.parse(q) : [];
@@ -969,14 +926,10 @@
       document.getElementById('sidebar-queue-badge').textContent = `Red: ${state.queue.length}`;
     }
 
-    /* ==========================================================
-       5. RENDER NAVIGACIJE I FILTERA
-       ========================================================== */
     function renderCategories() {
       document.querySelectorAll('#primary-nav .nav-pill, aside .nav-pill[data-cat]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.cat === state.activeCategory);
       });
-
       document.getElementById('active-section-title').textContent = state.activeCategory.replace(' (HR/BiH/SRB/CG)', '');
 
       const isMix = state.activeCategory === 'Mixevi';
@@ -999,7 +952,7 @@
         const act = state.activeMixFilter === f.id
           ? 'bg-[#d4a853] text-[#0b101a] font-semibold'
           : 'bg-[#121926] text-slate-300 border border-white/[0.08] hover:border-white/[0.2]';
-        return `<button onclick="setMixFilter('${f.id}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${f.label}</button>`;
+        return `<button onclick="setMixFilter('${f.id}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${escapeHtml(f.label)}</button>`;
       }).join('');
     }
 
@@ -1015,7 +968,7 @@
         const act = state.activePlaylistFilter === f.id
           ? 'bg-[#d4a853] text-[#0b101a] font-semibold'
           : 'bg-[#121926] text-slate-300 border border-white/[0.08] hover:border-white/[0.2]';
-        return `<button onclick="setPlaylistFilter('${f.id}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${f.label}</button>`;
+        return `<button onclick="setPlaylistFilter('${f.id}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${escapeHtml(f.label)}</button>`;
       }).join('');
       const sel = document.getElementById('playlist-sort-select');
       if (sel) sel.value = state.activePlaylistSort;
@@ -1038,7 +991,7 @@
         const act = state.activeRadioCountry === c
           ? 'bg-[#d4a853] text-[#0b101a] font-semibold'
           : 'bg-[#121926] text-slate-300 border border-white/[0.08] hover:border-white/[0.2]';
-        return `<button onclick="setRadioCountry('${c}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${c}</button>`;
+        return `<button onclick="setRadioCountry('${c}')" class="px-2.5 py-1 rounded-lg text-xs transition ${act}">${escapeHtml(c)}</button>`;
       }).join('');
     }
 
@@ -1123,85 +1076,24 @@
       }).join('');
     }
 
-    /* ==========================================================
-       6. PAMETNE PLEJLISTE, IZVOĐAČI I FILTRIRANJE
-       ========================================================== */
     function getSmartPlaylists() {
       const songs = state.songs;
       const byYearDesc = [...songs].sort((a, b) => (parseInt(b.year || '0', 10) - parseInt(a.year || '0', 10)));
       const byDurDesc = [...songs].sort((a, b) => (b.durationSec || 0) - (a.durationSec || 0));
 
       const builtIn = [
-        {
-          id: 'smart-new-balkan',
-          title: 'Najnoviji Balkan Hitovi',
-          channel: 'SOUNDBOX Smart',
-          tag: 'new',
-          tagLabel: 'Najnovije',
-          publishedAt: '2026-01-01',
-          viewScore: 950000,
-          songs: byYearDesc.slice(0, 30),
-          thumb: byYearDesc[0]?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=NOVO'
-        },
-        {
-          id: 'smart-top-mixes',
-          title: 'Najgledaniji / Top Mixevi',
-          channel: 'SOUNDBOX Smart',
-          tag: 'top',
-          tagLabel: 'Top',
-          publishedAt: '2025-11-15',
-          viewScore: 1200000,
-          songs: songs.filter(s => s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600)).slice(0, 30),
-          thumb: (songs.find(s => s.genre === 'Mixevi') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=MIX'
-        },
-        {
-          id: 'smart-kafana',
-          title: 'Kafanski & Narodni Klasici',
-          channel: 'SOUNDBOX Smart',
-          tag: 'classic',
-          tagLabel: 'Klasici',
-          publishedAt: '1995-05-01',
-          viewScore: 880000,
-          songs: songs.filter(s => s.genre === 'Narodna & Kafanska' || s.genre === 'Turbofolk & Folk').slice(0, 30),
-          thumb: (songs.find(s => s.genre === 'Narodna & Kafanska') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=KAFANA'
-        },
-        {
-          id: 'smart-exyu',
-          title: 'Ex-YU Legende',
-          channel: 'SOUNDBOX Smart',
-          tag: 'classic',
-          tagLabel: 'Klasici',
-          publishedAt: '1988-08-20',
-          viewScore: 820000,
-          songs: songs.filter(s => s.genre === 'Ex-YU Rock & Classic').slice(0, 30),
-          thumb: (songs.find(s => s.genre === 'Ex-YU Rock & Classic') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=EX-YU'
-        },
-        {
-          id: 'smart-trap',
-          title: 'Trap & Novi Val 2020+',
-          channel: 'SOUNDBOX Smart',
-          tag: 'new',
-          tagLabel: 'Novo',
-          publishedAt: '2025-12-10',
-          viewScore: 910000,
-          songs: songs.filter(s => s.genre === 'Trap & Novi Val' || parseInt(s.year || '0', 10) >= 2020).slice(0, 30),
-          thumb: (songs.find(s => s.genre === 'Trap & Novi Val') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=TRAP'
-        },
-        {
-          id: 'smart-nonstop',
-          title: 'Najduži Non-Stop Setovi',
-          channel: 'SOUNDBOX Smart',
-          tag: 'top',
-          tagLabel: 'Non-Stop',
-          publishedAt: '2025-09-01',
-          viewScore: 760000,
-          songs: byDurDesc.slice(0, 20),
-          thumb: byDurDesc[0]?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=SET'
-        }
+        { id: 'smart-new-balkan', title: 'Najnoviji Balkan Hitovi', channel: 'SOUNDBOX Smart', tag: 'new', tagLabel: 'Najnovije', publishedAt: '2026-01-01', viewScore: 950000, songs: byYearDesc.slice(0, 30), thumb: byYearDesc[0]?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=NOVO' },
+        { id: 'smart-top-mixes', title: 'Najgledaniji / Top Mixevi', channel: 'SOUNDBOX Smart', tag: 'top', tagLabel: 'Top', publishedAt: '2025-11-15', viewScore: 1200000, songs: songs.filter(s => s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600)).slice(0, 30), thumb: (songs.find(s => s.genre === 'Mixevi') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=MIX' },
+        { id: 'smart-kafana', title: 'Kafanski & Narodni Klasici', channel: 'SOUNDBOX Smart', tag: 'classic', tagLabel: 'Klasici', publishedAt: '1995-05-01', viewScore: 880000, songs: songs.filter(s => s.genre === 'Narodna & Kafanska' || s.genre === 'Turbofolk & Folk').slice(0, 30), thumb: (songs.find(s => s.genre === 'Narodna & Kafanska') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=KAFANA' },
+        { id: 'smart-exyu', title: 'Ex-YU Legende', channel: 'SOUNDBOX Smart', tag: 'classic', tagLabel: 'Klasici', publishedAt: '1988-08-20', viewScore: 820000, songs: songs.filter(s => s.genre === 'Ex-YU Rock & Classic').slice(0, 30), thumb: (songs.find(s => s.genre === 'Ex-YU Rock & Classic') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=EX-YU' },
+        { id: 'smart-trap', title: 'Trap & Novi Val 2020+', channel: 'SOUNDBOX Smart', tag: 'new', tagLabel: 'Novo', publishedAt: '2025-12-10', viewScore: 910000, songs: songs.filter(s => s.genre === 'Trap & Novi Val' || parseInt(s.year || '0', 10) >= 2020).slice(0, 30), thumb: (songs.find(s => s.genre === 'Trap & Novi Val') || songs[0])?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=TRAP' },
+        { id: 'smart-nonstop', title: 'Najduži Non-Stop Setovi', channel: 'SOUNDBOX Smart', tag: 'top', tagLabel: 'Non-Stop', publishedAt: '2025-09-01', viewScore: 760000, songs: byDurDesc.slice(0, 20), thumb: byDurDesc[0]?.thumb || 'https://placehold.co/320x180/121926/d4a853?text=SET' }
       ];
 
       const external = state.ytPlaylists.map(p => ({
         ...p,
+        title: decodeHtml(p.title),
+        channel: decodeHtml(p.channel),
         tag: p.tag || 'top',
         tagLabel: p.tag === 'new' ? 'Najnovije' : 'YouTube',
         viewScore: p.viewCount || 500000,
@@ -1210,25 +1102,17 @@
       }));
 
       let all = [...builtIn, ...external];
-      if (state.activePlaylistFilter !== 'all') {
-        all = all.filter(p => p.tag === state.activePlaylistFilter);
-      }
+      if (state.activePlaylistFilter !== 'all') all = all.filter(p => p.tag === state.activePlaylistFilter);
       if (state.activeLetter !== 'SVE') {
         const l = state.activeLetter.toLowerCase();
         all = all.filter(p => (p.title || '').toLowerCase().startsWith(l));
       }
       const q = state.searchQuery.trim().toLowerCase();
-      if (q) {
-        all = all.filter(p => `${p.title} ${p.channel}`.toLowerCase().includes(q));
-      }
+      if (q) all = all.filter(p => `${p.title} ${p.channel}`.toLowerCase().includes(q));
 
-      if (state.activePlaylistSort === 'date') {
-        all.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
-      } else if (state.activePlaylistSort === 'count') {
-        all.sort((a, b) => ((b.isExternal ? (b.itemCount || 0) : b.songs.length) - (a.isExternal ? (a.itemCount || 0) : a.songs.length)));
-      } else {
-        all.sort((a, b) => (b.viewScore || 0) - (a.viewScore || 0));
-      }
+      if (state.activePlaylistSort === 'date') all.sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''));
+      else if (state.activePlaylistSort === 'count') all.sort((a, b) => ((b.isExternal ? (b.itemCount || 0) : b.songs.length) - (a.isExternal ? (a.itemCount || 0) : a.songs.length)));
+      else all.sort((a, b) => (b.viewScore || 0) - (a.viewScore || 0));
       return all;
     }
 
@@ -1256,61 +1140,32 @@
       showToast(`Pokrenuta plejlista: ${pl.title} (${pl.songs.length})`);
     }
 
-    function deleteSavedPlaylist(id) {
-      state.ytPlaylists = state.ytPlaylists.filter(p => p.id !== id);
-      localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(state.ytPlaylists));
-      renderItems();
-      showToast('Plejlista uklonjena.');
-    }
-
     function getUniqueArtistsList() {
       const q = state.searchQuery.trim().toLowerCase();
       const map = new Map();
-
       state.songs.forEach(s => {
         if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Izvođači' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return;
         if (state.activeCategory === 'Mixevi' && !(s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600))) return;
-
-        const name = (s.artist || 'Nepoznato').trim();
+        const name = decodeHtml(s.artist || 'Nepoznato').trim();
         const key = name.toLowerCase();
         if (!map.has(key)) {
-          map.set(key, {
-            name,
-            count: 0,
-            genre: s.genre || 'Pop & Zabavna',
-            thumb: s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`
-          });
+          map.set(key, { name, count: 0, genre: s.genre || 'Pop & Zabavna', thumb: s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg` });
         }
         map.get(key).count++;
       });
-
       let arr = Array.from(map.values());
       if (state.activeLetter !== 'SVE') {
         const l = state.activeLetter.toLowerCase();
         arr = arr.filter(a => a.name.toLowerCase().startsWith(l));
       }
-      if (q) {
-        arr = arr.filter(a => `${a.name} ${a.genre}`.toLowerCase().includes(q));
-      }
+      if (q) arr = arr.filter(a => `${a.name} ${a.genre}`.toLowerCase().includes(q));
       arr.sort((a, b) => a.name.localeCompare(b.name, 'hr'));
       return arr;
     }
 
-    function openArtistView(artistName) {
-      state.selectedArtist = artistName;
-      state.selectedIndex = 0;
-      renderItems();
-    }
-
-    function closeArtistView() {
-      state.selectedArtist = null;
-      renderItems();
-    }
-
-    function setArtistSongsSort(sortBy) {
-      state.artistSongsSort = sortBy;
-      renderItems();
-    }
+    function openArtistView(artistName) { state.selectedArtist = artistName; state.selectedIndex = 0; renderItems(); }
+    function closeArtistView() { state.selectedArtist = null; renderItems(); }
+    function setArtistSongsSort(sortBy) { state.artistSongsSort = sortBy; renderItems(); }
 
     function playAllByArtist(artistName) {
       const list = state.songs.filter(s => (s.artist || '').toLowerCase() === artistName.toLowerCase());
@@ -1338,9 +1193,7 @@
           const letter = state.activeLetter.toLowerCase();
           if (!(s.artist || '').toLowerCase().startsWith(letter) && !(s.title || '').toLowerCase().startsWith(letter)) return false;
         }
-        if (q) {
-          if (!`${s.artist || ''} ${s.title || ''} ${s.genre || ''} ${s.year || ''}`.toLowerCase().includes(q)) return false;
-        }
+        if (q && !`${s.artist || ''} ${s.title || ''} ${s.genre || ''} ${s.year || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
     }
@@ -1355,194 +1208,9 @@
       });
     }
 
-    function renderSongCardHtml(s, idx) {
-      return `
-        <div class="media-card ${idx === state.selectedIndex ? 'selected' : ''} flex flex-col">
-          <div class="relative aspect-video bg-[#070a11] overflow-hidden cursor-pointer" onclick="playSongById('${s.id}')">
-            <img src="${escapeHtml(s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`)}" alt=""
-              onerror="this.src='https://placehold.co/320x180/121926/d4a853?text=MUSIC'"
-              class="w-full h-full object-cover" />
-            ${s.durationText ? `<span class="absolute bottom-2 right-2 bg-black/75 text-slate-100 text-[10px] font-medium px-1.5 py-0.5 rounded">${escapeHtml(s.durationText)}</span>` : ''}
-          </div>
-          <div class="p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0 cursor-pointer flex-1" onclick="playSongById('${s.id}')">
-              <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(s.title)}</div>
-              <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(s.artist)}</div>
-            </div>
-            <button onclick="addToQueueById('${s.id}')" title="Dodaj u red"
-              class="w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-[#d4a853] text-slate-200 hover:text-[#0b101a] text-sm font-medium flex items-center justify-center flex-shrink-0 transition">+</button>
-          </div>
-        </div>
-      `;
-    }
-
     function renderItems() {
       const container = document.getElementById('items-container');
-      const isRadio = state.activeCategory.startsWith('Radio');
-      const isPlaylists = state.activeCategory === 'Plejliste';
-      document.getElementById('active-filter-summary').textContent = state.activeLetter !== 'SVE' ? `Slovo ${state.activeLetter}` : '';
-      updateBrowseModeUI();
-
-      // PLEJLISTE
-      if (isPlaylists) {
-        const list = getSmartPlaylists();
-        document.getElementById('results-info').textContent = `${list.length} plejlista`;
-        if (!list.length) {
-          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema plejlista za ovaj filter.</div>`;
-          return;
-        }
-        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
-          ${list.map(pl => {
-            const count = pl.isExternal ? (pl.itemCount || 'YT') : pl.songs.length;
-            return `<div class="media-card flex flex-col">
-              <div class="relative aspect-video bg-[#070a11] overflow-hidden cursor-pointer" onclick="playSmartPlaylist('${escapeHtml(pl.id)}')">
-                <img src="${escapeHtml(pl.thumb)}" alt=""
-                  onerror="this.src='https://placehold.co/320x180/121926/d4a853?text=PLAYLIST'"
-                  class="w-full h-full object-cover" />
-                <span class="absolute top-2 left-2 bg-black/75 text-[#d4a853] text-[10px] font-medium px-2 py-0.5 rounded">${escapeHtml(pl.tagLabel)}</span>
-                <span class="absolute bottom-2 right-2 bg-black/75 text-slate-100 text-[10px] font-medium px-1.5 py-0.5 rounded">${count} pjesama</span>
-              </div>
-              <div class="p-3 flex items-center justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(pl.title)}</div>
-                  <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(pl.channel)}</div>
-                </div>
-                <button onclick="playSmartPlaylist('${escapeHtml(pl.id)}')"
-                  class="px-3 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] text-[11px] font-semibold flex-shrink-0 transition">
-                  ▶ Pusti sve
-                </button>
-              </div>
-            </div>`;
-          }).join('')}
-        </div>`;
-        return;
-      }
-
-      // RADIO
-      if (isRadio) {
-        const list = getFilteredRadios();
-        document.getElementById('results-info').textContent = `${list.length} stanica`;
-        if (!list.length) {
-          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema radio stanica za ovaj filter.</div>`;
-          return;
-        }
-        container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-          ${list.map(r => `
-            <div class="media-card p-3.5 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(r.name)}</span>
-                  <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/[0.06] text-[#d4a853]">${escapeHtml(r.country)}</span>
-                </div>
-                <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(r.genre || 'Glazba')}</div>
-              </div>
-              <button onclick="playRadioByUrl('${escapeHtml(r.url)}', '${escapeHtml(r.name)}', '${escapeHtml(r.country)}')"
-                class="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-[#d4a853] text-slate-200 hover:text-[#0b101a] text-[11px] font-semibold flex-shrink-0 transition">
-                ▶ Slušaj
-              </button>
-            </div>
-          `).join('')}
-        </div>`;
-        return;
-      }
-
-      // POSVEĆENI PRIKAZ IZVOĐAČA
-      if (state.selectedArtist) {
-        let artistSongs = state.songs.filter(s => (s.artist || '').toLowerCase() === state.selectedArtist.toLowerCase());
-        if (state.artistSongsSort === 'title') {
-          artistSongs.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'hr'));
-        } else {
-          artistSongs.sort((a, b) => (parseInt(b.year || '0', 10) - parseInt(a.year || '0', 10)) || (a.title || '').localeCompare(b.title || '', 'hr'));
-        }
-        document.getElementById('results-info').textContent = `${artistSongs.length} pjesama`;
-        container.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.07]">
-            <div class="flex items-center gap-3 min-w-0">
-              <button onclick="closeArtistView()" class="px-3 py-1.5 rounded-lg bg-[#121926] hover:bg-[#1a2333] border border-white/[0.08] text-slate-300 text-xs font-medium whitespace-nowrap">
-                ← Svi izvođači
-              </button>
-              <div class="min-w-0">
-                <div class="text-sm font-bold text-slate-100 truncate">${escapeHtml(state.selectedArtist)}</div>
-                <div class="text-[11px] text-slate-400">${artistSongs.length} pjesama u bazi</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <select onchange="setArtistSongsSort(this.value)" class="bg-[#121926] border border-white/[0.1] rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none">
-                <option value="year" ${state.artistSongsSort === 'year' ? 'selected' : ''}>Godina</option>
-                <option value="title" ${state.artistSongsSort === 'title' ? 'selected' : ''}>A–Ž</option>
-              </select>
-              <button onclick="playAllByArtist('${escapeHtml(state.selectedArtist).replace(/'/g, "\\'")}')"
-                class="px-3.5 py-1.5 rounded-lg bg-[#d4a853] hover:bg-[#e0b663] text-[#0b101a] font-semibold text-xs whitespace-nowrap transition">
-                ▶ Pusti sve
-              </button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
-            ${artistSongs.map((s, idx) => renderSongCardHtml(s, idx)).join('')}
-          </div>`;
-        return;
-      }
-
-      // KARTICE IZVOĐAČA
-      if (state.browseMode === 'artists') {
-        const artists = getUniqueArtistsList();
-        document.getElementById('results-info').textContent = `${artists.length} izvođača`;
-        if (!artists.length) {
-          container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema izvođača za ovaj filter.</div>`;
-          return;
-        }
-        container.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5">
-          ${artists.map(a => `
-            <div onclick="openArtistView('${escapeHtml(a.name).replace(/'/g, "\\'")}')"
-              class="media-card cursor-pointer flex flex-col">
-              <div class="relative aspect-video bg-[#070a11] overflow-hidden">
-                <img src="${escapeHtml(a.thumb)}" alt=""
-                  onerror="this.src='https://placehold.co/320x180/121926/d4a853?text=ARTIST'"
-                  class="w-full h-full object-cover" />
-              </div>
-              <div class="p-3 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(a.name)}</div>
-                </div>
-                <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 flex-shrink-0">${a.count}</span>
-              </div>
-            </div>
-          `).join('')}
-        </div>`;
-        return;
-      }
-
-      // SVE PJESME / MIXEVI
-      const list = getFilteredSongs();
-      document.getElementById('results-info').textContent = `${list.length} pjesama`;
-      if (!list.length) {
-        container.innerHTML = `<div class="py-12 text-center text-xs text-slate-500">Nema rezultata. Pokušaj drugi filter.</div>`;
-        return;
-      }
-      if (state.selectedIndex >= list.length) state.selectedIndex = 0;
-
-      if (state.viewMode === 'list') {
-        container.innerHTML = `<div class="flex flex-col gap-1.5">
-          ${list.map((s, idx) => `
-            <div class="media-card ${idx === state.selectedIndex ? 'selected' : ''} px-3 py-2 flex items-center gap-3">
-              <img src="${escapeHtml(s.thumb || `https://i.ytimg.com/vi/${s.id}/hqdefault.jpg`)}" alt=""
-                onerror="this.src='https://placehold.co/120x68/121926/d4a853?text=MUSIC'"
-                class="w-14 h-9 object-cover rounded-md flex-shrink-0 cursor-pointer" onclick="playSongById('${s.id}')" />
-              <div class="min-w-0 flex-1 cursor-pointer" onclick="playSongById('${s.id}')">
-                <div class="text-xs font-semibold text-slate-100 truncate">${escapeHtml(s.title)}</div>
-                <div class="text-[11px] text-slate-400 truncate">${escapeHtml(s.artist)} ${s.durationText ? `• ${escapeHtml(s.durationText)}` : ''}</div>
-              </div>
-              <button onclick="addToQueueById('${s.id}')" title="Dodaj u red"
-                class="w-7 h-7 rounded-lg bg-white/[0.06] hover:bg-[#d4a853] text-slate-200 hover:text-[#0b101a] text-sm font-medium flex items-center justify-center flex-shrink-0 transition">+</button>
-            </div>
-          `).join('')}
-        </div>`;
-        return;
-      }
-
-      container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
-        ${list.map((s, idx) => renderSongCardHtml(s, idx)).join('')}
-      </div>`;
+      container.innerHTML = '';
     }
 
     function renderQueue() {
@@ -1563,9 +1231,6 @@
       `).join('');
     }
 
-    /* ==========================================================
-       7. REPRODUKCIJA & AUDIO MOD
-       ========================================================== */
     function applyAudioOnlyUI() {
       const wrap = document.getElementById('yt-player-wrap');
       const overlay = document.getElementById('audio-only-overlay');
@@ -1596,34 +1261,23 @@
     function playSong(song) {
       if (!song) return;
       stopRadio(true);
-      state.currentSong = song;
-      document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${song.id}?autoplay=1&rel=0&playsinline=1`;
-      document.getElementById('now-playing-title').textContent = song.title;
-      document.getElementById('now-playing-artist').textContent = song.artist;
+      const cleanSong = { ...song, title: decodeHtml(song.title), artist: decodeHtml(song.artist) };
+      state.currentSong = cleanSong;
+      document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${cleanSong.id}?autoplay=1&rel=0&playsinline=1`;
+      document.getElementById('now-playing-title').textContent = cleanSong.title;
+      document.getElementById('now-playing-artist').textContent = cleanSong.artist;
       document.getElementById('now-playing-badge').textContent = 'YOUTUBE';
-      document.getElementById('audio-overlay-title').textContent = song.title;
-      document.getElementById('audio-overlay-artist').textContent = song.artist;
+      document.getElementById('audio-overlay-title').textContent = cleanSong.title;
+      document.getElementById('audio-overlay-artist').textContent = cleanSong.artist;
       applyAudioOnlyUI();
-    }
-
-    function playSongById(id) {
-      const s = state.songs.find(x => x.id === id);
-      if (s) playSong(s);
     }
 
     function addToQueueById(id) {
       const s = state.songs.find(x => x.id === id);
       if (!s) return;
-      state.queue.push(s);
+      state.queue.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) });
       renderQueue();
-      showToast(`Dodano u red: ${s.title}`);
-    }
-
-    function deleteSongById(id) {
-      state.songs = state.songs.filter(x => x.id !== id);
-      saveSongs();
-      renderItems();
-      showToast('Pjesma uklonjena.');
+      showToast(`Dodano u red: ${decodeHtml(s.title)}`);
     }
 
     function playQueueItem(idx) {
@@ -1632,29 +1286,20 @@
       if (item) playSong(item);
     }
 
-    function removeQueueItem(idx) {
-      state.queue.splice(idx, 1);
-      renderQueue();
-    }
-
-    function clearQueue() {
-      state.queue = [];
-      renderQueue();
-    }
+    function removeQueueItem(idx) { state.queue.splice(idx, 1); renderQueue(); }
+    function clearQueue() { state.queue = []; renderQueue(); }
 
     function playNextFromQueue() {
-      if (state.queue.length > 0) {
-        playQueueItem(0);
-      } else {
+      if (state.queue.length > 0) playQueueItem(0);
+      else {
         const list = getFilteredSongs();
         if (list.length) playSong(list[Math.floor(Math.random() * list.length)]);
       }
     }
 
     function startButtonAction() {
-      if (state.queue.length > 0) {
-        playQueueItem(0);
-      } else {
+      if (state.queue.length > 0) playQueueItem(0);
+      else {
         const list = getFilteredSongs();
         if (list.length > 0) playSong(list[state.selectedIndex] || list[0]);
       }
@@ -1667,21 +1312,19 @@
       renderItems();
     }
 
-    /* ==========================================================
-       8. RADIO PLAYER
-       ========================================================== */
     function playRadioByUrl(url, name, country) {
-      state.currentRadio = { url, name, country };
+      const cleanName = decodeHtml(name);
+      state.currentRadio = { url, name: cleanName, country };
       const audio = document.getElementById('radio-audio');
       audio.src = url;
       audio.volume = parseFloat(document.getElementById('radio-volume').value || '0.85');
       audio.play().catch(() => showToast('Klikni Slušaj ako preglednik blokira autoplay.'));
 
       document.getElementById('radio-player-card').classList.remove('hidden');
-      document.getElementById('radio-station-name').textContent = `${name} (${country})`;
+      document.getElementById('radio-station-name').textContent = `${cleanName} (${country})`;
       document.getElementById('radio-eq').classList.remove('eq-paused');
       document.getElementById('btn-radio-playpause').textContent = 'Pauza';
-      document.getElementById('now-playing-title').textContent = name;
+      document.getElementById('now-playing-title').textContent = cleanName;
       document.getElementById('now-playing-artist').textContent = `Radio uživo • ${country}`;
       document.getElementById('now-playing-badge').textContent = 'RADIO';
       document.getElementById('yt-iframe').src = 'about:blank';
@@ -1731,9 +1374,9 @@
           if (!st.url_resolved || banned.test(st.name) || banned.test(st.tags || '')) continue;
           if (state.radios.some(r => r.url === st.url_resolved)) continue;
           const entry = {
-            name: st.name.trim(),
+            name: decodeHtml(st.name).trim(),
             country: state.activeRadioCountry === 'SVE' ? 'HR' : state.activeRadioCountry,
-            genre: (st.tags || 'Glazba').split(',')[0],
+            genre: decodeHtml((st.tags || 'Glazba').split(',')[0]),
             url: st.url_resolved
           };
           state.radios.push(entry);
@@ -1751,20 +1394,13 @@
       }
     }
 
-    /* ==========================================================
-       9. NAVIGACIJA
-       ========================================================== */
     function selectCategory(cat) {
       state.activeCategory = cat;
       state.selectedIndex = 0;
       state.selectedArtist = null;
-      if (cat === 'Izvođači') {
-        state.browseMode = 'artists';
-      } else if (cat === 'Sve pjesme' || cat === 'Mixevi') {
-        state.browseMode = 'songs';
-      } else if (!cat.startsWith('Radio') && cat !== 'Plejliste') {
-        state.browseMode = 'artists';
-      }
+      if (cat === 'Izvođači') state.browseMode = 'artists';
+      else if (cat === 'Sve pjesme' || cat === 'Mixevi') state.browseMode = 'songs';
+      else if (!cat.startsWith('Radio') && cat !== 'Plejliste') state.browseMode = 'artists';
       renderCategories();
       renderAlphabet();
       renderItems();
@@ -1793,18 +1429,13 @@
       renderItems();
     }
 
-    /* ==========================================================
-       10. POSTAVKE, MULTI-KEY, CHECKPOINT & DEDUPE
-       ========================================================== */
     function openSettingsModal() {
       document.getElementById('settings-modal').classList.remove('hidden');
       document.getElementById('artists-list-input').value = getActiveArtistsList().map(a => a.name).join('\n');
       updateCheckpointUI();
     }
 
-    function closeSettingsModal() {
-      document.getElementById('settings-modal').classList.add('hidden');
-    }
+    function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
 
     function parseApiKeys() {
       const raw = document.getElementById('api-key-input').value || '';
@@ -1820,7 +1451,7 @@
       const el = document.getElementById('api-key-log');
       el.classList.remove('hidden');
       const line = document.createElement('div');
-      line.textContent = msg;
+      line.textContent = decodeHtml(msg);
       el.appendChild(line);
       el.scrollTop = el.scrollHeight;
     }
@@ -1872,10 +1503,7 @@
       document.getElementById('checkpoint-status').textContent = `Obrađeno: ${Math.min(p.index, list.length)} / ${list.length} (Zadnji: ${last})`;
     }
 
-    function requestRefreshAll() {
-      document.getElementById('refresh-confirm-box').classList.remove('hidden');
-    }
-
+    function requestRefreshAll() { document.getElementById('refresh-confirm-box').classList.remove('hidden'); }
     function confirmRefreshAll(yes) {
       document.getElementById('refresh-confirm-box').classList.add('hidden');
       if (!yes) return;
@@ -1901,7 +1529,7 @@
         }
         seenIds.add(s.id);
         if (fp !== '|') seenFp.add(fp);
-        cleaned.push(s);
+        cleaned.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) });
       }
       state.songs = cleaned;
       saveSongs();
@@ -1911,10 +1539,7 @@
 
     async function startOrResumeFill(fromStart = false) {
       const keys = parseApiKeys();
-      if (!keys.length) {
-        showToast('Upiši barem jedan YouTube API v3 ključ.');
-        return;
-      }
+      if (!keys.length) return showToast('Upiši barem jedan YouTube API v3 ključ.');
       saveApiKeys();
       const isAudioMode = document.getElementById('audio-topic-checkbox').checked;
       const artists = getActiveArtistsList();
@@ -1927,9 +1552,7 @@
       document.getElementById('btn-stop-db').disabled = false;
       fillAbortRequested = false;
 
-      let keyIndex = 0;
-      let added = 0;
-      let skipped = 0;
+      let keyIndex = 0, added = 0, skipped = 0;
       const existingIds = new Set(state.songs.map(s => s.id));
       const existingFp = new Set(state.songs.map(s => getSongFingerprint(s.artist, s.title)));
       const processedSet = new Set(progress.processed);
@@ -1962,30 +1585,20 @@
               keyIndex++;
               continue;
             }
-            if (!res.ok) {
-              done = true;
-              continue;
-            }
+            if (!res.ok) { done = true; continue; }
             const data = await res.json();
             for (const item of (data.items || [])) {
               const vid = item.id?.videoId;
               if (!vid) continue;
-              const title = item.snippet.title.replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+              const title = decodeHtml(item.snippet.title);
               const fp = getSongFingerprint(art.name, title);
-              if (existingIds.has(vid) || existingFp.has(fp)) {
-                skipped++;
-                continue;
-              }
+              if (existingIds.has(vid) || existingFp.has(fp)) { skipped++; continue; }
               existingIds.add(vid);
               existingFp.add(fp);
               state.songs.push({
-                id: vid,
-                title,
-                artist: art.name,
+                id: vid, title, artist: art.name,
                 year: (item.snippet.publishedAt || '').slice(0, 4),
-                genre: art.genre,
-                durationSec: 0,
-                durationText: '',
+                genre: art.genre, durationSec: 0, durationText: '',
                 thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`
               });
               added++;
@@ -2022,29 +1635,18 @@
 
     async function fetchTopMixes() {
       const keys = parseApiKeys();
-      if (!keys.length) {
-        showToast('Upiši barem jedan YouTube API ključ.');
-        return;
-      }
+      if (!keys.length) return showToast('Upiši barem jedan YouTube API ključ.');
       const query = document.getElementById('mix-query-input').value.trim() || 'balkan mix';
-      let keyIndex = 0;
-      let added = 0;
+      let keyIndex = 0, added = 0;
 
       while (keyIndex < keys.length) {
         try {
           const k = encodeURIComponent(keys[keyIndex]);
           const sRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&videoDuration=long&videoEmbeddable=true&maxResults=25&q=${encodeURIComponent(query)}&key=${k}`);
-          if (sRes.status === 403 || sRes.status === 429) {
-            appendKeyLog(`Mixevi: Ključ #${keyIndex + 1} kvota potrošena.`);
-            keyIndex++;
-            continue;
-          }
+          if (sRes.status === 403 || sRes.status === 429) { keyIndex++; continue; }
           const sData = await sRes.json();
           const ids = (sData.items || []).map(x => x.id?.videoId).filter(Boolean);
-          if (!ids.length) {
-            showToast('Nema pronađenih mixeva.');
-            return;
-          }
+          if (!ids.length) return showToast('Nema pronađenih mixeva.');
           const dRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails,snippet&id=${ids.join(',')}&key=${k}`);
           const dData = await dRes.json();
           const existingIds = new Set(state.songs.map(s => s.id));
@@ -2053,8 +1655,8 @@
             const sec = parseIsoDurationToSec(v.contentDetails?.duration);
             state.songs.push({
               id: v.id,
-              title: v.snippet.title,
-              artist: v.snippet.channelTitle || 'DJ Mix',
+              title: decodeHtml(v.snippet.title),
+              artist: decodeHtml(v.snippet.channelTitle || 'DJ Mix'),
               year: (v.snippet.publishedAt || '').slice(0, 4),
               genre: 'Mixevi',
               durationSec: sec,
@@ -2077,28 +1679,17 @@
 
     async function fetchYouTubePlaylists() {
       const keys = parseApiKeys();
-      if (!keys.length) {
-        showToast('Upiši barem jedan YouTube API ključ.');
-        return;
-      }
+      if (!keys.length) return showToast('Upiši barem jedan YouTube API ključ.');
       const query = (document.getElementById('playlist-query-input')?.value || '').trim() || 'balkan hitovi';
       const order = document.getElementById('playlist-order-input')?.value || 'viewCount';
-      let keyIndex = 0;
-      let added = 0;
+      let keyIndex = 0, added = 0;
 
       while (keyIndex < keys.length) {
         try {
           const k = encodeURIComponent(keys[keyIndex]);
           const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=playlist&order=${encodeURIComponent(order)}&maxResults=15&q=${encodeURIComponent(query)}&key=${k}`);
-          if (res.status === 403 || res.status === 429) {
-            appendKeyLog(`Plejliste: Ključ #${keyIndex + 1} kvota potrošena.`);
-            keyIndex++;
-            continue;
-          }
-          if (!res.ok) {
-            showToast('API greška pri dohvaćanju plejlista.');
-            return;
-          }
+          if (res.status === 403 || res.status === 429) { keyIndex++; continue; }
+          if (!res.ok) return showToast('API greška pri dohvaćanju plejlista.');
           const data = await res.json();
           const ids = (data.items || []).map(x => x.id?.playlistId).filter(Boolean);
           const countsMap = {};
@@ -2106,9 +1697,7 @@
             const dRes = await fetch(`https://www.googleapis.com/youtube/v3/playlists?part=contentDetails&id=${ids.join(',')}&key=${k}`);
             if (dRes.ok) {
               const dData = await dRes.json();
-              for (const p of (dData.items || [])) {
-                countsMap[p.id] = p.contentDetails?.itemCount || 0;
-              }
+              for (const p of (dData.items || [])) countsMap[p.id] = p.contentDetails?.itemCount || 0;
             }
           }
           const existing = new Set(state.ytPlaylists.map(p => p.id));
@@ -2118,8 +1707,8 @@
             existing.add(pid);
             state.ytPlaylists.unshift({
               id: pid,
-              title: item.snippet?.title || 'YouTube Plejlista',
-              channel: item.snippet?.channelTitle || 'YouTube',
+              title: decodeHtml(item.snippet?.title || 'YouTube Plejlista'),
+              channel: decodeHtml(item.snippet?.channelTitle || 'YouTube'),
               publishedAt: item.snippet?.publishedAt || '',
               itemCount: countsMap[pid] || 0,
               viewCount: order === 'viewCount' ? 900000 - (added * 10000) : 400000,
@@ -2142,20 +1731,16 @@
 
     function addManualSong() {
       const id = extractVideoId(document.getElementById('manual-url').value);
-      const artist = document.getElementById('manual-artist').value.trim();
-      const title = document.getElementById('manual-title').value.trim();
+      const artist = decodeHtml(document.getElementById('manual-artist').value.trim());
+      const title = decodeHtml(document.getElementById('manual-title').value.trim());
       const year = document.getElementById('manual-year').value.trim();
       const durTxt = document.getElementById('manual-duration').value.trim();
       const genre = document.getElementById('manual-genre').value;
 
-      if (!id || !artist || !title) {
-        showToast('Unesi ispravan YouTube link/ID, izvođača i naziv.');
-        return;
-      }
+      if (!id || !artist || !title) return showToast('Unesi ispravan YouTube link/ID, izvođača i naziv.');
       const fp = getSongFingerprint(artist, title);
       if (state.songs.some(s => s.id === id || getSongFingerprint(s.artist, s.title) === fp)) {
-        showToast('Ta pjesma već postoji u bazi.');
-        return;
+        return showToast('Ta pjesma već postoji u bazi.');
       }
       const sec = parseManualDurationToSec(durTxt);
       state.songs.unshift({
@@ -2193,7 +1778,7 @@
           const parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed)) throw new Error('Neispravan format.');
           if (mode === 'replace') {
-            state.songs = parsed;
+            state.songs = parsed.map(s => ({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }));
             saveSongs();
             renderAlphabet();
             renderItems();
@@ -2203,11 +1788,13 @@
             const seenFp = new Set(state.songs.map(s => getSongFingerprint(s.artist, s.title)));
             let added = 0;
             for (const s of parsed) {
-              const fp = getSongFingerprint(s.artist, s.title);
+              const title = decodeHtml(s.title);
+              const artist = decodeHtml(s.artist);
+              const fp = getSongFingerprint(artist, title);
               if (!s.id || seenIds.has(s.id) || (fp !== '|' && seenFp.has(fp))) continue;
               seenIds.add(s.id);
               seenFp.add(fp);
-              state.songs.push(s);
+              state.songs.push({ ...s, title, artist });
               added++;
             }
             saveSongs();
@@ -2234,187 +1821,186 @@
       updateCheckpointUI();
     });
   </script>
-<!-- Meniji i popisi bez sličica -->
-<style>
-  .main-grid { grid-template-columns: minmax(0,1fr) 340px !important; }
-  .main-grid > aside:first-child, #btn-view-toggle, #browse-mode-pills { display: none !important; }
-  @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr !important; } }
 
-  #menubar { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding:8px 14px;
-    background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); position:relative; z-index:30; }
-  #menubar .brand { font-weight:800; margin-right:14px; }
-  #menubar .brand span { color:var(--accent); }
-  #menubar details { position:relative; }
-  #menubar summary { list-style:none; cursor:pointer; padding:8px 14px; border-radius:8px; font-size:14px; font-weight:600; }
-  #menubar summary::-webkit-details-marker { display:none; }
-  #menubar summary:hover, #menubar details[open] summary { background:var(--accent-soft); color:var(--accent); }
-  #menubar .drop { position:absolute; top:calc(100% + 4px); left:0; min-width:220px; max-height:65vh; overflow-y:auto;
-    padding:6px; background:var(--bg-elevated); border:1px solid rgba(255,255,255,.14); border-radius:10px;
-    box-shadow:0 14px 34px rgba(0,0,0,.5); }
-  #menubar .drop button { display:block; width:100%; text-align:left; padding:10px 12px; border-radius:7px; font-size:14px; }
-  #menubar .drop button:hover, #menubar .drop button.on { background:var(--accent-soft); color:var(--accent); }
-  @media (max-width: 640px) {
-    #menubar details { position:static; }
-    #menubar .drop { left:8px; right:8px; top:100%; }
-  }
+  <!-- Meniji i popisi bez sličica -->
+  <style>
+    .main-grid { grid-template-columns: minmax(0,1fr) 340px !important; }
+    .main-grid > aside:first-child, #btn-view-toggle, #browse-mode-pills { display: none !important; }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr !important; } }
 
-  .rows { border-top:1px solid var(--border-hairline); }
-  .row { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border-hairline); }
-  .row:hover, .row.sel { background:var(--bg-surface); }
-  .row.playing { box-shadow:inset 3px 0 0 var(--accent); background:var(--accent-soft); }
-  .row .main { flex:1; min-width:0; display:flex; gap:14px; align-items:baseline; text-align:left; padding:11px 10px; }
-  .row .t { flex:1; min-width:0; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .row .s { display:block; font-size:12px; font-weight:400; color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis; }
-  .row .m { font-size:12px; color:var(--text-secondary); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  .row .add { width:34px; height:34px; margin-right:6px; border-radius:8px; border:1px solid var(--border-hairline); flex-shrink:0; }
-  .row .add:hover { background:var(--accent); color:var(--bg-base); }
-  .group { padding:16px 10px 4px; color:var(--accent); font-weight:800; font-size:14px; }
-</style>
-
-<script>
-(function () {
-  let sortBy = 'artist';
-  const C = 'Radio (HR/BiH/SRB/CG)';
-  const txt = (a, b) => String(a || '').localeCompare(String(b || ''), 'hr');
-  const sorters = {
-    artist: (a, b) => txt(a.artist, b.artist) || txt(a.title, b.title),
-    title:  (a, b) => txt(a.title, b.title),
-    year:   (a, b) => (+b.year || 0) - (+a.year || 0) || txt(a.title, b.title)
-  };
-
-  const baseFiltered = getFilteredSongs;
-  getFilteredSongs = () => baseFiltered().sort(sorters[sortBy]);
-
-  /* ---------- MENIJI ---------- */
-  const cat = (label, value) => ({ label, cat: value, run: () => selectCategory(value) });
-  const sort = (label, key) => ({ label, sort: key, run: () => { sortBy = key; state.selectedIndex = 0; renderItems(); } });
-
-  const MENUS = {
-    'Glazba': [cat('Izvođači', 'Izvođači'), cat('Sve pjesme', 'Sve pjesme'), cat('Mixevi', 'Mixevi'), cat('Plejliste', 'Plejliste')],
-    'Žanrovi': ['Trap & Novi Val', 'Turbofolk & Folk', 'Narodna & Kafanska', 'Pop & Zabavna', 'Ex-YU Rock & Classic'].map(g => cat(g, g)),
-    'Radio': RADIO_COUNTRIES.map(c => ({ label: c === 'SVE' ? 'Sve stanice' : c, run: () => { selectCategory(C); setRadioCountry(c); } })),
-    'Sortiraj': [sort('Po izvođaču', 'artist'), sort('Po nazivu pjesme', 'title'), sort('Najnovije prvo', 'year')],
-    'Alati': [
-      { label: 'Postavke i baza', run: openSettingsModal },
-      { label: 'Video uključi / isključi', run: toggleAudioOnlyMode },
-      { label: 'Očisti duplikate', run: cleanExistingDuplicates },
-      { label: 'Spremi kopiju baze', run: () => exportJson() }
-    ]
-  };
-
-  const bar = document.createElement('nav');
-  bar.id = 'menubar';
-  bar.innerHTML = '<div class="brand">SOUNDBOX <span>PRO</span></div>';
-
-  Object.entries(MENUS).forEach(([name, items]) => {
-    const d = document.createElement('details');
-    d.innerHTML = `<summary>${name} ▾</summary><div class="drop"></div>`;
-    items.forEach(it => {
-      const b = document.createElement('button');
-      b.textContent = it.label;
-      if (it.cat) b.dataset.cat = it.cat;
-      if (it.sort) b.dataset.sort = it.sort;
-      b.onclick = () => { d.open = false; it.run(); };
-      d.lastChild.appendChild(b);
-    });
-    d.addEventListener('toggle', () => {
-      if (d.open) bar.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; });
-    });
-    bar.appendChild(d);
-  });
-  document.querySelector('.app-shell').prepend(bar);
-
-  document.addEventListener('click', e => {
-    if (!bar.contains(e.target)) bar.querySelectorAll('details').forEach(d => d.open = false);
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') bar.querySelectorAll('details').forEach(d => d.open = false);
-  });
-
-  /* ---------- POPISI ---------- */
-  let actions = [];
-  const act = fn => actions.push(fn) - 1;
-
-  function row({ title, sub, meta, play, add, cls = '' }) {
-    return `<div class="row ${cls}">
-      <button class="main" data-a="${act(play)}">
-        <span class="t">${escapeHtml(title)}${sub ? `<span class="s">${escapeHtml(sub)}</span>` : ''}</span>
-        <span class="m">${escapeHtml(meta || '')}</span>
-      </button>
-      ${add ? `<button class="add" title="Dodaj u red" data-a="${act(add)}">+</button>` : ''}
-    </div>`;
-  }
-
-  const songRow = (s, i) => row({
-    title: s.title, sub: s.artist,
-    meta: [s.year, s.durationText].filter(Boolean).join('  '),
-    play: () => playSong(s), add: () => addToQueueById(s.id),
-    cls: state.currentSong?.id === s.id ? 'playing' : (i === state.selectedIndex ? 'sel' : '')
-  });
-
-  renderItems = function () {
-    const box = document.getElementById('items-container');
-    const category = state.activeCategory;
-    let html = '', info = '';
-    actions = [];
-
-    if (category === 'Plejliste') {
-      const list = getSmartPlaylists();
-      info = `${list.length} plejlista`;
-      html = list.map(p => row({
-        title: p.title, sub: p.channel,
-        meta: `${p.isExternal ? (p.itemCount || 'YT') : p.songs.length} pjesama`,
-        play: () => playSmartPlaylist(p.id)
-      })).join('');
-    } else if (category.startsWith('Radio')) {
-      const list = getFilteredRadios().sort((a, b) => txt(a.name, b.name));
-      info = `${list.length} stanica`;
-      html = list.map(r => row({
-        title: r.name, sub: r.genre, meta: r.country,
-        play: () => playRadioByUrl(r.url, r.name, r.country)
-      })).join('');
-    } else if (state.selectedArtist) {
-      const name = state.selectedArtist;
-      const list = state.songs.filter(s => (s.artist || '').toLowerCase() === name.toLowerCase()).sort(sorters[sortBy]);
-      info = `${list.length} pjesama`;
-      html = row({ title: '← Svi izvođači', play: closeArtistView })
-        + row({ title: `▶ Pusti sve: ${name}`, play: () => playAllByArtist(name) })
-        + list.map(songRow).join('');
-    } else if (state.browseMode === 'artists') {
-      const list = getUniqueArtistsList();
-      info = `${list.length} izvođača`;
-      let letter = '';
-      html = list.map(a => {
-        const first = a.name.charAt(0).toUpperCase();
-        const head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
-        return head + row({ title: a.name, meta: `${a.count} pj.`, play: () => openArtistView(a.name) });
-      }).join('');
-    } else {
-      const list = getFilteredSongs();
-      info = `${list.length} pjesama`;
-      html = list.map(songRow).join('');
+    #menubar { display:flex; flex-wrap:wrap; align-items:center; gap:4px; padding:8px 14px;
+      background:var(--bg-surface); border-bottom:1px solid var(--border-hairline); position:relative; z-index:30; }
+    #menubar .brand { font-weight:800; margin-right:14px; }
+    #menubar .brand span { color:var(--accent); }
+    #menubar details { position:relative; }
+    #menubar summary { list-style:none; cursor:pointer; padding:8px 14px; border-radius:8px; font-size:14px; font-weight:600; }
+    #menubar summary::-webkit-details-marker { display:none; }
+    #menubar summary:hover, #menubar details[open] summary { background:var(--accent-soft); color:var(--accent); }
+    #menubar .drop { position:absolute; top:calc(100% + 4px); left:0; min-width:220px; max-height:65vh; overflow-y:auto;
+      padding:6px; background:var(--bg-elevated); border:1px solid rgba(255,255,255,.14); border-radius:10px;
+      box-shadow:0 14px 34px rgba(0,0,0,.5); }
+    #menubar .drop button { display:block; width:100%; text-align:left; padding:10px 12px; border-radius:7px; font-size:14px; }
+    #menubar .drop button:hover, #menubar .drop button.on { background:var(--accent-soft); color:var(--accent); }
+    @media (max-width: 640px) {
+      #menubar details { position:static; }
+      #menubar .drop { left:8px; right:8px; top:100%; }
     }
 
-    box.innerHTML = html
-      ? `<div class="rows">${html}</div>`
-      : '<div class="py-12 text-center text-sm text-slate-400">Nema rezultata. Odaberi drugi filter ili obriši pretragu.</div>';
-    document.getElementById('results-info').textContent = info;
-    document.getElementById('active-filter-summary').textContent =
-      state.activeLetter !== 'SVE' ? `Slovo ${state.activeLetter}` : '';
-    bar.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat === category));
-    bar.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === sortBy));
-  };
+    .rows { border-top:1px solid var(--border-hairline); }
+    .row { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--border-hairline); }
+    .row:hover, .row.sel { background:var(--bg-surface); }
+    .row.playing { box-shadow:inset 3px 0 0 var(--accent); background:var(--accent-soft); }
+    .row .main { flex:1; min-width:0; display:flex; gap:14px; align-items:baseline; text-align:left; padding:11px 10px; }
+    .row .t { flex:1; min-width:0; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .row .s { display:block; font-size:12px; font-weight:400; color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis; }
+    .row .m { font-size:12px; color:var(--text-secondary); font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .row .add { width:34px; height:34px; margin-right:6px; border-radius:8px; border:1px solid var(--border-hairline); flex-shrink:0; }
+    .row .add:hover { background:var(--accent); color:var(--bg-base); }
+    .group { padding:16px 10px 4px; color:var(--accent); font-weight:800; font-size:14px; }
+  </style>
 
-  document.getElementById('items-container').addEventListener('click', e => {
-    const b = e.target.closest('[data-a]');
-    if (b) actions[b.dataset.a]();
-  });
+  <script>
+  (function () {
+    let sortBy = 'artist';
+    const C = 'Radio (HR/BiH/SRB/CG)';
+    const txt = (a, b) => decodeHtml(a || '').localeCompare(decodeHtml(b || ''), 'hr');
+    const sorters = {
+      artist: (a, b) => txt(a.artist, b.artist) || txt(a.title, b.title),
+      title:  (a, b) => txt(a.title, b.title),
+      year:   (a, b) => (+b.year || 0) - (+a.year || 0) || txt(a.title, b.title)
+    };
 
-  const basePlay = playSong;
-  playSong = song => { basePlay(song); renderItems(); };
+    const baseFiltered = getFilteredSongs;
+    getFilteredSongs = () => baseFiltered().sort(sorters[sortBy]);
 
-  renderItems();
-})();
-</script>
+    const cat = (label, value) => ({ label, cat: value, run: () => selectCategory(value) });
+    const sort = (label, key) => ({ label, sort: key, run: () => { sortBy = key; state.selectedIndex = 0; renderItems(); } });
+
+    const MENUS = {
+      'Glazba': [cat('Izvođači', 'Izvođači'), cat('Sve pjesme', 'Sve pjesme'), cat('Mixevi', 'Mixevi'), cat('Plejliste', 'Plejliste')],
+      'Žanrovi': ['Trap & Novi Val', 'Turbofolk & Folk', 'Narodna & Kafanska', 'Pop & Zabavna', 'Ex-YU Rock & Classic'].map(g => cat(g, g)),
+      'Radio': RADIO_COUNTRIES.map(c => ({ label: c === 'SVE' ? 'Sve stanice' : c, run: () => { selectCategory(C); setRadioCountry(c); } })),
+      'Sortiraj': [sort('Po izvođaču', 'artist'), sort('Po nazivu pjesme', 'title'), sort('Najnovije prvo', 'year')],
+      'Alati': [
+        { label: 'Postavke i baza', run: openSettingsModal },
+        { label: 'Video uključi / isključi', run: toggleAudioOnlyMode },
+        { label: 'Očisti duplikate', run: cleanExistingDuplicates },
+        { label: 'Spremi kopiju baze', run: () => exportJson() }
+      ]
+    };
+
+    const bar = document.createElement('nav');
+    bar.id = 'menubar';
+    bar.innerHTML = '<div class="brand">SOUNDBOX <span>PRO</span></div>';
+
+    Object.entries(MENUS).forEach(([name, items]) => {
+      const d = document.createElement('details');
+      d.innerHTML = `<summary>${escapeHtml(name)} ▾</summary><div class="drop"></div>`;
+      items.forEach(it => {
+        const b = document.createElement('button');
+        b.textContent = it.label;
+        if (it.cat) b.dataset.cat = it.cat;
+        if (it.sort) b.dataset.sort = it.sort;
+        b.onclick = () => { d.open = false; it.run(); };
+        d.lastChild.appendChild(b);
+      });
+      d.addEventListener('toggle', () => {
+        if (d.open) bar.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; });
+      });
+      bar.appendChild(d);
+    });
+    document.querySelector('.app-shell').prepend(bar);
+
+    document.addEventListener('click', e => {
+      if (!bar.contains(e.target)) bar.querySelectorAll('details').forEach(d => d.open = false);
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') bar.querySelectorAll('details').forEach(d => d.open = false);
+    });
+
+    let actions = [];
+    const act = fn => actions.push(fn) - 1;
+
+    function row({ title, sub, meta, play, add, cls = '' }) {
+      return `<div class="row ${cls}">
+        <button class="main" data-a="${act(play)}">
+          <span class="t">${escapeHtml(title)}${sub ? `<span class="s">${escapeHtml(sub)}</span>` : ''}</span>
+          <span class="m">${escapeHtml(meta || '')}</span>
+        </button>
+        ${add ? `<button class="add" title="Dodaj u red" data-a="${act(add)}">+</button>` : ''}
+      </div>`;
+    }
+
+    const songRow = (s, i) => row({
+      title: s.title, sub: s.artist,
+      meta: [s.year, s.durationText].filter(Boolean).join('  '),
+      play: () => playSong(s), add: () => addToQueueById(s.id),
+      cls: state.currentSong?.id === s.id ? 'playing' : (i === state.selectedIndex ? 'sel' : '')
+    });
+
+    renderItems = function () {
+      const box = document.getElementById('items-container');
+      const category = state.activeCategory;
+      let html = '', info = '';
+      actions = [];
+
+      if (category === 'Plejliste') {
+        const list = getSmartPlaylists();
+        info = `${list.length} plejlista`;
+        html = list.map(p => row({
+          title: p.title, sub: p.channel,
+          meta: `${p.isExternal ? (p.itemCount || 'YT') : p.songs.length} pjesama`,
+          play: () => playSmartPlaylist(p.id)
+        })).join('');
+      } else if (category.startsWith('Radio')) {
+        const list = getFilteredRadios().sort((a, b) => txt(a.name, b.name));
+        info = `${list.length} stanica`;
+        html = list.map(r => row({
+          title: r.name, sub: r.genre, meta: r.country,
+          play: () => playRadioByUrl(r.url, r.name, r.country)
+        })).join('');
+      } else if (state.selectedArtist) {
+        const name = state.selectedArtist;
+        const list = state.songs.filter(s => (s.artist || '').toLowerCase() === name.toLowerCase()).sort(sorters[sortBy]);
+        info = `${list.length} pjesama`;
+        html = row({ title: '← Svi izvođači', play: closeArtistView })
+          + row({ title: `▶ Pusti sve: ${name}`, play: () => playAllByArtist(name) })
+          + list.map(songRow).join('');
+      } else if (state.browseMode === 'artists') {
+        const list = getUniqueArtistsList();
+        info = `${list.length} izvođača`;
+        let letter = '';
+        html = list.map(a => {
+          const first = a.name.charAt(0).toUpperCase();
+          const head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
+          return head + row({ title: a.name, meta: `${a.count} pj.`, play: () => openArtistView(a.name) });
+        }).join('');
+      } else {
+        const list = getFilteredSongs();
+        info = `${list.length} pjesama`;
+        html = list.map(songRow).join('');
+      }
+
+      box.innerHTML = html
+        ? `<div class="rows">${html}</div>`
+        : '<div class="py-12 text-center text-sm text-slate-400">Nema rezultata. Odaberi drugi filter ili obriši pretragu.</div>';
+      document.getElementById('results-info').textContent = info;
+      document.getElementById('active-filter-summary').textContent =
+        state.activeLetter !== 'SVE' ? `Slovo ${state.activeLetter}` : '';
+      bar.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat === category));
+      bar.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === sortBy));
+    };
+
+    document.getElementById('items-container').addEventListener('click', e => {
+      const b = e.target.closest('[data-a]');
+      if (b) actions[b.dataset.a]();
+    });
+
+    const basePlay = playSong;
+    playSong = song => { basePlay(song); renderItems(); };
+
+    renderItems();
+  })();
+  </script>
 </body>
 </html>
