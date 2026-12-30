@@ -9,420 +9,89 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     :root {
-      --bg-base: #0b101a;
-      --bg-surface: #121926;
-      --bg-elevated: #1a2333;
-      --border-hairline: rgba(255, 255, 255, 0.08);
-      --accent: #d4a853;
-      --accent-soft: rgba(212, 168, 83, 0.14);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
+      --bg-base: #0b101a; --bg-surface: #121926; --bg-elevated: #1a2333;
+      --border-hairline: rgba(255, 255, 255, 0.08); --accent: #d4a853;
+      --accent-soft: rgba(212, 168, 83, 0.14); --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8; --text-muted: #64748b;
     }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      width: 100%;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background-color: var(--bg-base); color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow: hidden;
+      -webkit-font-smoothing: antialiased; overflow: hidden;
     }
-
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .main-grid > aside:first-child,
-    #btn-view-toggle,
-    #browse-mode-pills {
-      display: none !important;
-    }
-
-    .main-grid > main {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-height: 0;
-      min-width: 0;
-      overflow: hidden;
-      background: var(--bg-base);
-    }
-
-    #items-container {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 16px;
-    }
-
-    .main-grid > aside:last-child {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-height: 0;
-      min-width: 0;
-      overflow: hidden;
-      background: #0e1420;
-      border-left: 1px solid var(--border-hairline);
-    }
-
-    /* Diskretni scrollbar */
-    .clean-scroll {
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
-    }
-    .clean-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .clean-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .clean-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-    }
-
-    /* A-Ž tipke */
+    .app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; width: 100%; overflow: hidden; }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
+    .main-grid > aside:first-child, #btn-view-toggle, #browse-mode-pills { display: none !important; }
+    .main-grid > main { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; overflow: hidden; background: var(--bg-base); }
+    #items-container { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
+    .main-grid > aside:last-child { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; overflow: hidden; background: #0e1420; border-left: 1px solid var(--border-hairline); }
+    .clean-scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.14) transparent; }
+    .clean-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .clean-scroll::-webkit-scrollbar-track { background: transparent; }
+    .clean-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
     .alpha-key {
-      min-width: 30px;
-      height: 30px;
-      padding: 0 7px;
-      border-radius: 7px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      transition: all 0.12s ease;
-      flex-shrink: 0;
-      cursor: pointer;
+      min-width: 30px; height: 30px; padding: 0 7px; border-radius: 7px; font-size: 0.72rem; font-weight: 600;
+      border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--text-secondary);
+      transition: all 0.12s ease; flex-shrink: 0; cursor: pointer;
     }
-    .alpha-key:hover {
-      color: var(--text-primary);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .alpha-key.active {
-      background: var(--accent);
-      color: #0b101a;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-    .alpha-key.empty {
-      opacity: 0.28;
-      color: var(--text-muted);
-    }
-
-    /* Player i Audio-Only mod */
-    .player-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 210px;
-      background: #070a11;
-      border-bottom: 1px solid var(--border-hairline);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-    #yt-player-wrap {
-      width: 100%;
-      height: 100%;
-    }
-    #yt-player-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .audio-only-hidden {
-      position: absolute !important;
-      width: 1px !important;
-      height: 1px !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-      overflow: hidden !important;
-      left: 0;
-      top: 0;
-    }
-
-    /* Kad je ugašen video -> sakrij cijeli video okvir da lista dobije maksimum mjesta */
-    .app-shell.audio-mode .player-frame {
-      display: none !important;
-    }
-
-    /* Red čekanja */
-    .queue-section {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 10px 14px;
-      gap: 8px;
-    }
-    #queue-list {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Prilagođeni range slider */
-    input[type="range"].sleek-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      outline: none;
-    }
-    input[type="range"].sleek-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      cursor: pointer;
-    }
-
-    /* Mobilni / uži ekran */
+    .alpha-key:hover { color: var(--text-primary); border-color: rgba(255, 255, 255, 0.2); }
+    .alpha-key.active { background: var(--accent); color: #0b101a; border-color: var(--accent); font-weight: 700; }
+    .alpha-key.empty { opacity: 0.28; color: var(--text-muted); }
+    .player-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 210px; background: #070a11; border-bottom: 1px solid var(--border-hairline); overflow: hidden; flex-shrink: 0; }
+    #yt-player-wrap { width: 100%; height: 100%; }
+    #yt-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .audio-only-hidden { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden !important; left: 0; top: 0; }
+    .app-shell.audio-mode .player-frame { display: none !important; }
+    .queue-section { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding: 10px 14px; gap: 8px; }
+    #queue-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    input[type="range"].sleek-slider { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); outline: none; }
+    input[type="range"].sleek-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); cursor: pointer; }
     @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: minmax(0, 1fr) auto;
-      }
-      .main-grid > main {
-        order: 1;
-      }
-      .main-grid > aside:last-child {
-        order: 2;
-        height: auto;
-        max-height: 40vh;
-        border-left: 0;
-        border-top: 2px solid var(--accent);
-        overflow-y: auto;
-      }
-      .app-shell.audio-mode .main-grid > aside:last-child {
-        max-height: 22vh;
-      }
-      .player-frame {
-        max-height: 165px;
-      }
-      .queue-section {
-        max-height: 130px;
-      }
-      footer {
-        display: none !important;
-      }
+      .main-grid { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+      .main-grid > main { order: 1; }
+      .main-grid > aside:last-child { order: 2; height: auto; max-height: 40vh; border-left: 0; border-top: 2px solid var(--accent); overflow-y: auto; }
+      .app-shell.audio-mode .main-grid > aside:last-child { max-height: 22vh; }
+      .player-frame { max-height: 165px; }
+      .queue-section { max-height: 130px; }
+      footer { display: none !important; }
     }
-
-    /* Menubar u jednom redu */
-    #menubar {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 12px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-hairline);
-      position: relative;
-      z-index: 40;
-      flex-shrink: 0;
-      scrollbar-width: none;
-    }
-    #menubar::-webkit-scrollbar {
-      display: none;
-    }
-    #menubar .brand {
-      font-weight: 800;
-      margin-right: 10px;
-      white-space: nowrap;
-      font-size: 14px;
-    }
-    #menubar .brand span {
-      color: var(--accent);
-    }
-    #menubar details {
-      position: relative;
-      flex-shrink: 0;
-    }
-    #menubar summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    #menubar summary::-webkit-details-marker {
-      display: none;
-    }
-    #menubar summary:hover,
-    #menubar details[open] summary {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    #menubar .drop {
-      position: fixed;
-      top: 48px;
-      left: 10px;
-      right: 10px;
-      max-width: 280px;
-      max-height: 60vh;
-      overflow-y: auto;
-      padding: 6px;
-      background: var(--bg-elevated);
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 10px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, .65);
-      z-index: 60;
-    }
-    #menubar .drop button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 7px;
-      font-size: 14px;
-      color: var(--text-primary);
-    }
-    #menubar .drop button:hover,
-    #menubar .drop button.on {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Mix Deluxe bar bez sticky preklapanja */
-    .mix-deluxe-bar {
-      position: relative;
-      z-index: 1;
-      background: var(--bg-elevated);
-      border: 1px solid rgba(212, 168, 83, 0.35);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .rows {
-      border-top: 1px solid var(--border-hairline);
-    }
-    .row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .row:hover,
-    .row.sel {
-      background: var(--bg-surface);
-    }
-    .row.playing {
-      box-shadow: inset 3px 0 0 var(--accent);
-      background: var(--accent-soft);
-    }
-    .row .main {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      gap: 14px;
-      align-items: baseline;
-      text-align: left;
-      padding: 11px 10px;
-    }
-    .row .t {
-      flex: 1;
-      min-width: 0;
-      font-size: 14px;
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .row .s {
-      display: block;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--text-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .row .m {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .row .add {
-      width: 34px;
-      height: 34px;
-      margin-right: 6px;
-      border-radius: 8px;
-      border: 1px solid var(--border-hairline);
-      flex-shrink: 0;
-    }
-    .row .add:hover {
-      background: var(--accent);
-      color: var(--bg-base);
-    }
-    .row .chk {
-      width: 22px;
-      height: 22px;
-      margin-left: 10px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .group {
-      padding: 14px 10px 4px;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 14px;
-    }
+    #menubar { display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: center; gap: 4px; padding: 8px 12px; background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); position: relative; z-index: 40; flex-shrink: 0; scrollbar-width: none; }
+    #menubar::-webkit-scrollbar { display: none; }
+    #menubar .brand { font-weight: 800; margin-right: 10px; white-space: nowrap; font-size: 14px; }
+    #menubar .brand span { color: var(--accent); }
+    #menubar details { position: relative; flex-shrink: 0; }
+    #menubar summary { list-style: none; cursor: pointer; padding: 7px 11px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    #menubar summary::-webkit-details-marker { display: none; }
+    #menubar summary:hover, #menubar details[open] summary { background: var(--accent-soft); color: var(--accent); }
+    #menubar .drop { position: fixed; top: 48px; left: 10px; right: 10px; max-width: 280px; max-height: 60vh; overflow-y: auto; padding: 6px; background: var(--bg-elevated); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; box-shadow: 0 14px 34px rgba(0, 0, 0, .65); z-index: 60; }
+    #menubar .drop button { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 7px; font-size: 14px; color: var(--text-primary); }
+    #menubar .drop button:hover, #menubar .drop button.on { background: var(--accent-soft); color: var(--accent); }
+    .mix-deluxe-bar { position: relative; z-index: 1; background: var(--bg-elevated); border: 1px solid rgba(212, 168, 83, 0.35); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .rows { border-top: 1px solid var(--border-hairline); }
+    .row { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-hairline); }
+    .row:hover, .row.sel { background: var(--bg-surface); }
+    .row.playing { box-shadow: inset 3px 0 0 var(--accent); background: var(--accent-soft); }
+    .row .main { flex: 1; min-width: 0; display: flex; gap: 14px; align-items: baseline; text-align: left; padding: 11px 10px; }
+    .row .t { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row .s { display: block; font-size: 12px; font-weight: 400; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; }
+    .row .m { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .row .add { width: 34px; height: 34px; margin-right: 6px; border-radius: 8px; border: 1px solid var(--border-hairline); flex-shrink: 0; }
+    .row .add:hover { background: var(--accent); color: var(--bg-base); }
+    .row .chk { width: 22px; height: 22px; margin-left: 10px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .group { padding: 14px 10px 4px; color: var(--accent); font-weight: 800; font-size: 14px; }
   </style>
 </head>
 <body>
   <div class="app-shell" id="app-shell">
-    <!-- GLAVNI RASPORED -->
     <div class="main-grid">
-      <!-- Sakriveni originalni sidebar radi kompatibilnosti -->
       <aside class="hidden">
         <div id="header-song-count">0 pjesama</div>
         <div id="sidebar-queue-badge">Red: 0</div>
       </aside>
 
-      <!-- SREDNJI STUPAC: Pretraga, A-Ž i Sadržaj -->
       <main>
         <header class="px-3 sm:px-5 pt-3 pb-2.5 border-b border-white/[0.07] flex flex-col gap-2.5 flex-shrink-0">
           <div class="flex items-center gap-2">
@@ -477,7 +146,6 @@
         <div id="items-container" class="px-3 sm:px-5 pt-1"></div>
       </main>
 
-      <!-- DESNI / DONJI STUPAC: Zakucani Player i Red čekanja -->
       <aside>
         <div class="px-3.5 py-2 border-b border-white/[0.07] flex items-center justify-between gap-2 flex-shrink-0">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sada svira</span>
@@ -538,7 +206,7 @@
             <button id="btn-radio-playpause" onclick="toggleRadioPlayPause()"
               class="px-2.5 py-1 rounded-md bg-white/[0.08] hover:bg-white/[0.14] text-slate-100 text-[11px] font-medium">Pauza</button>
             <button onclick="stopRadio()"
-              class="px-2 py-1 rounded-md bg-white/[0.06] hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 text-[11px]">⏹</button>
+              class="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 text-[11px]">⏹</button>
           </div>
           <audio id="radio-audio" preload="none"></audio>
         </div>
@@ -622,7 +290,7 @@
                 class="w-full bg-[#0b101a] border border-white/[0.1] rounded-lg px-2.5 py-2 text-[11px] text-slate-200 outline-none font-mono"></textarea>
               <div class="flex flex-wrap gap-2">
                 <button onclick="saveCustomArtistsList()" class="bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg text-xs">Spremi listu</button>
-                <button onclick="resetDefaultArtistsList()" class="bg-white/[0.08] text-slate-200 font-medium px-3 py-1.5 rounded-lg text-xs">Vrati zadanih 130+</button>
+                <button onclick="resetDefaultArtistsList()" class="bg-white/[0.08] text-slate-200 font-medium px-3 py-1.5 rounded-lg text-xs">Vrati zadanih 250+</button>
               </div>
             </div>
           </details>
@@ -699,31 +367,18 @@
 
   <script>
     const STORAGE_KEYS = {
-      SONGS: 'soundbox_deluxe_songs',
-      APIKEYS: 'soundbox_deluxe_apikeys',
-      QUEUE: 'soundbox_deluxe_queue',
-      AUDIO_ONLY: 'soundbox_deluxe_audio_only',
-      PROGRESS: 'soundbox_fetch_progress',
-      ARTISTS: 'soundbox_custom_artists',
-      RADIO_EXTRA: 'soundbox_deluxe_radio_extra',
-      PLAYLISTS: 'soundbox_deluxe_playlists'
+      SONGS: 'soundbox_deluxe_songs', APIKEYS: 'soundbox_deluxe_apikeys', QUEUE: 'soundbox_deluxe_queue',
+      AUDIO_ONLY: 'soundbox_deluxe_audio_only', PROGRESS: 'soundbox_fetch_progress', ARTISTS: 'soundbox_custom_artists',
+      RADIO_EXTRA: 'soundbox_deluxe_radio_extra', PLAYLISTS: 'soundbox_deluxe_playlists'
     };
-
     const PLAYLIST_FILTERS = [
-      { id: 'all', label: 'Sve' },
-      { id: 'top', label: 'Najgledanije' },
-      { id: 'new', label: 'Najnovije' },
-      { id: 'classic', label: 'Klasici' }
+      { id: 'all', label: 'Sve' }, { id: 'top', label: 'Najgledanije' },
+      { id: 'new', label: 'Najnovije' }, { id: 'classic', label: 'Klasici' }
     ];
-
     const MIX_FILTERS = [
-      { id: 'all', label: 'Svi mixevi' },
-      { id: 'lt20', label: 'Do 20 min' },
-      { id: '20to60', label: '20 min – 1h' },
-      { id: '60to120', label: '1h – 2h' },
-      { id: 'gt120', label: '2h+' }
+      { id: 'all', label: 'Svi mixevi' }, { id: 'lt20', label: 'Do 20 min' },
+      { id: '20to60', label: '20 min – 1h' }, { id: '60to120', label: '1h – 2h' }, { id: 'gt120', label: '2h+' }
     ];
-
     const RADIO_COUNTRIES = ['SVE', 'HR', 'BiH', 'SRB', 'CG'];
     const ALPHABET = ['SVE', 'A', 'B', 'C', 'Č', 'Ć', 'D', 'Đ', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'Š', 'T', 'U', 'V', 'Z', 'Ž'];
 
@@ -752,6 +407,7 @@
     ];
 
     const BALKAN_ARTISTS = [
+      // Trap & Novi Val
       { name: 'Jala Brat', genre: 'Trap & Novi Val' }, { name: 'Buba Corelli', genre: 'Trap & Novi Val' },
       { name: 'Voyage', genre: 'Trap & Novi Val' }, { name: 'Nucci', genre: 'Trap & Novi Val' },
       { name: 'Breskvica', genre: 'Trap & Novi Val' }, { name: 'Teodora', genre: 'Trap & Novi Val' },
@@ -769,6 +425,16 @@
       { name: 'Cunami Flo', genre: 'Trap & Novi Val' }, { name: 'Mahrina', genre: 'Trap & Novi Val' },
       { name: 'Henny', genre: 'Trap & Novi Val' }, { name: 'Gazda Paja', genre: 'Trap & Novi Val' },
       { name: 'DJ Shone', genre: 'Trap & Novi Val' }, { name: 'Connect', genre: 'Trap & Novi Val' },
+      { name: 'Miach', genre: 'Trap & Novi Val' }, { name: 'Baks', genre: 'Trap & Novi Val' },
+      { name: 'Klinac', genre: 'Trap & Novi Val' }, { name: 'Lacku', genre: 'Trap & Novi Val' },
+      { name: 'Elon', genre: 'Trap & Novi Val' }, { name: 'Generacija Zed', genre: 'Trap & Novi Val' },
+      { name: 'Đana', genre: 'Trap & Novi Val' }, { name: 'Zera', genre: 'Trap & Novi Val' },
+      { name: 'Albino', genre: 'Trap & Novi Val' }, { name: 'Edo Maajka', genre: 'Trap & Novi Val' },
+      { name: 'Frenkie', genre: 'Trap & Novi Val' }, { name: 'Kontra', genre: 'Trap & Novi Val' },
+      { name: 'TBF', genre: 'Trap & Novi Val' }, { name: 'Dječaci', genre: 'Trap & Novi Val' },
+      { name: 'Krankšvester', genre: 'Trap & Novi Val' }, { name: 'Pekka', genre: 'Trap & Novi Val' },
+
+      // Turbofolk & Folk
       { name: 'Aleksandra Prijović', genre: 'Turbofolk & Folk' }, { name: 'Tea Tairović', genre: 'Turbofolk & Folk' },
       { name: 'Barbara Bobak', genre: 'Turbofolk & Folk' }, { name: 'Jana', genre: 'Turbofolk & Folk' },
       { name: 'Seka Aleksić', genre: 'Turbofolk & Folk' }, { name: 'Dara Bubamara', genre: 'Turbofolk & Folk' },
@@ -786,7 +452,21 @@
       { name: 'Aco Pejović', genre: 'Turbofolk & Folk' }, { name: 'Boban Rajović', genre: 'Turbofolk & Folk' },
       { name: 'Dado Polumenta', genre: 'Turbofolk & Folk' }, { name: 'Šako Polumenta', genre: 'Turbofolk & Folk' },
       { name: 'Osman Hadžić', genre: 'Turbofolk & Folk' }, { name: 'Mitar Mirić', genre: 'Turbofolk & Folk' },
-      { name: 'Fazlija', genre: 'Turbofolk & Folk' },
+      { name: 'Fazlija', genre: 'Turbofolk & Folk' }, { name: 'Elma Sinanović', genre: 'Turbofolk & Folk' },
+      { name: 'Marta Savić', genre: 'Turbofolk & Folk' }, { name: 'Goga Sekulić', genre: 'Turbofolk & Folk' },
+      { name: 'Tina Ivanović', genre: 'Turbofolk & Folk' }, { name: 'Viki Miljković', genre: 'Turbofolk & Folk' },
+      { name: 'Slađa Allegro', genre: 'Turbofolk & Folk' }, { name: 'Radiša Trajković Đani', genre: 'Turbofolk & Folk' },
+      { name: 'Šerif Konjević', genre: 'Turbofolk & Folk' }, { name: 'Enes Begović', genre: 'Turbofolk & Folk' },
+      { name: 'Semir Cerić Koke', genre: 'Turbofolk & Folk' }, { name: 'Nihad Alibegović', genre: 'Turbofolk & Folk' },
+      { name: 'Rade Lacković', genre: 'Turbofolk & Folk' }, { name: 'Bane Bojanić', genre: 'Turbofolk & Folk' },
+      { name: 'Keba', genre: 'Turbofolk & Folk' }, { name: 'Ćana', genre: 'Turbofolk & Folk' },
+      { name: 'Mina Kostić', genre: 'Turbofolk & Folk' }, { name: 'Jami', genre: 'Turbofolk & Folk' },
+      { name: 'Maja Marijana', genre: 'Turbofolk & Folk' }, { name: 'Ljuba Aličić', genre: 'Turbofolk & Folk' },
+      { name: 'Elvira Rahić', genre: 'Turbofolk & Folk' }, { name: 'Selma Bajrami', genre: 'Turbofolk & Folk' },
+      { name: 'Donna Ares', genre: 'Turbofolk & Folk' }, { name: 'Hanka Paldum', genre: 'Turbofolk & Folk' },
+      { name: 'Roki Vulović', genre: 'Turbofolk & Folk' }, { name: 'Baja Mali Knindža', genre: 'Turbofolk & Folk' },
+
+      // Narodna & Kafanska
       { name: 'Šaban Šaulić', genre: 'Narodna & Kafanska' }, { name: 'Sinan Sakić', genre: 'Narodna & Kafanska' },
       { name: 'Halid Bešlić', genre: 'Narodna & Kafanska' }, { name: 'Halid Muslimović', genre: 'Narodna & Kafanska' },
       { name: 'Haris Džinović', genre: 'Narodna & Kafanska' }, { name: 'Džej', genre: 'Narodna & Kafanska' },
@@ -798,6 +478,21 @@
       { name: 'Tozovac', genre: 'Narodna & Kafanska' }, { name: 'Miroslav Ilić', genre: 'Narodna & Kafanska' },
       { name: 'Zvonko Bogdan', genre: 'Narodna & Kafanska' }, { name: 'Marinko Rokvić', genre: 'Narodna & Kafanska' },
       { name: 'Nikola Rokvić', genre: 'Narodna & Kafanska' }, { name: 'Luis', genre: 'Narodna & Kafanska' },
+      { name: 'Južni Vetar', genre: 'Narodna & Kafanska' }, { name: 'Mehmed Mujkanović', genre: 'Narodna & Kafanska' },
+      { name: 'Safet Isović', genre: 'Narodna & Kafanska' }, { name: 'Himzo Polovina', genre: 'Narodna & Kafanska' },
+      { name: 'Nedžad Salković', genre: 'Narodna & Kafanska' }, { name: 'Beba Selimović', genre: 'Narodna & Kafanska' },
+      { name: 'Zehra Deović', genre: 'Narodna & Kafanska' }, { name: 'Merima Njegomir', genre: 'Narodna & Kafanska' },
+      { name: 'Vida Pavlović', genre: 'Narodna & Kafanska' }, { name: 'Cune Gojković', genre: 'Narodna & Kafanska' },
+      { name: 'Silvana Armenulić', genre: 'Narodna & Kafanska' }, { name: 'Usnija Redžepova', genre: 'Narodna & Kafanska' },
+      { name: 'Muharem Serbezovski', genre: 'Narodna & Kafanska' }, { name: 'Zoran Kalezić', genre: 'Narodna & Kafanska' },
+      { name: 'Slavko Banjac', genre: 'Narodna & Kafanska' }, { name: 'Rade Jorović', genre: 'Narodna & Kafanska' },
+      { name: 'Novica Urošević', genre: 'Narodna & Kafanska' }, { name: 'Duško Kuliš', genre: 'Narodna & Kafanska' },
+      { name: 'Krunoslav Kićo Slabinac', genre: 'Narodna & Kafanska' }, { name: 'Zlatni Dukati', genre: 'Narodna & Kafanska' },
+      { name: 'Najbolji Hrvatski Tamburaši', genre: 'Narodna & Kafanska' }, { name: 'Gazde', genre: 'Narodna & Kafanska' },
+      { name: 'Miroslav Škoro', genre: 'Narodna & Kafanska' }, { name: 'Vera Matović', genre: 'Narodna & Kafanska' },
+      { name: 'Lepomir Bakić', genre: 'Narodna & Kafanska' }, { name: 'Bora Drljača', genre: 'Narodna & Kafanska' },
+
+      // Pop & Zabavna
       { name: 'Dino Merlin', genre: 'Pop & Zabavna' }, { name: 'Željko Joksimović', genre: 'Pop & Zabavna' },
       { name: 'Zdravko Čolić', genre: 'Pop & Zabavna' }, { name: 'Gibonni', genre: 'Pop & Zabavna' },
       { name: 'Oliver Dragojević', genre: 'Pop & Zabavna' }, { name: 'Tony Cetinski', genre: 'Pop & Zabavna' },
@@ -813,6 +508,25 @@
       { name: 'Daleka Obala', genre: 'Pop & Zabavna' }, { name: 'Dražen Zečić', genre: 'Pop & Zabavna' },
       { name: 'Jasmin Stavros', genre: 'Pop & Zabavna' }, { name: 'Maja Šuput', genre: 'Pop & Zabavna' },
       { name: 'Matija Cvek', genre: 'Pop & Zabavna' }, { name: 'Adi Šoše', genre: 'Pop & Zabavna' },
+      { name: 'Magazin', genre: 'Pop & Zabavna' }, { name: 'Novi Fosili', genre: 'Pop & Zabavna' },
+      { name: 'Riva', genre: 'Pop & Zabavna' }, { name: 'Colonia', genre: 'Pop & Zabavna' },
+      { name: 'Karma', genre: 'Pop & Zabavna' }, { name: 'ET', genre: 'Pop & Zabavna' },
+      { name: 'Denis & Denis', genre: 'Pop & Zabavna' }, { name: 'Jole', genre: 'Pop & Zabavna' },
+      { name: 'Lidija Bačić', genre: 'Pop & Zabavna' }, { name: 'Žanamari', genre: 'Pop & Zabavna' },
+      { name: 'Franko Krajcar', genre: 'Pop & Zabavna' }, { name: 'Franko', genre: 'Pop & Zabavna' },
+      { name: 'Marko Kutlić', genre: 'Pop & Zabavna' }, { name: 'Vanna', genre: 'Pop & Zabavna' },
+      { name: 'Jacques Houdek', genre: 'Pop & Zabavna' }, { name: 'Damir Kedžo', genre: 'Pop & Zabavna' },
+      { name: 'Mia Dimšić', genre: 'Pop & Zabavna' }, { name: 'Baby Lasagna', genre: 'Pop & Zabavna' },
+      { name: 'Tereza Kesovija', genre: 'Pop & Zabavna' }, { name: 'Gabi Novak', genre: 'Pop & Zabavna' },
+      { name: 'Arsen Dedić', genre: 'Pop & Zabavna' }, { name: 'Kemal Monteno', genre: 'Pop & Zabavna' },
+      { name: 'Zdravko Šćekić', genre: 'Pop & Zabavna' }, { name: 'Bojan Marović', genre: 'Pop & Zabavna' },
+      { name: 'Aleksandra Radović', genre: 'Pop & Zabavna' }, { name: 'Lena Kovačević', genre: 'Pop & Zabavna' },
+      { name: 'Tijana Bogićević', genre: 'Pop & Zabavna' }, { name: 'Sara Jo', genre: 'Pop & Zabavna' },
+      { name: 'Angellina', genre: 'Pop & Zabavna' }, { name: 'Bojana Vunturišević', genre: 'Pop & Zabavna' },
+      { name: 'Klapa Cambi', genre: 'Pop & Zabavna' }, { name: 'Klapa Intrade', genre: 'Pop & Zabavna' },
+      { name: 'Klapa Maslina', genre: 'Pop & Zabavna' }, { name: 'Klapa Rišpet', genre: 'Pop & Zabavna' },
+
+      // Ex-YU Rock & Classic
       { name: 'Bijelo Dugme', genre: 'Ex-YU Rock & Classic' }, { name: 'Riblja Čorba', genre: 'Ex-YU Rock & Classic' },
       { name: 'Parni Valjak', genre: 'Ex-YU Rock & Classic' }, { name: 'Prljavo Kazalište', genre: 'Ex-YU Rock & Classic' },
       { name: 'Bajaga i Instruktori', genre: 'Ex-YU Rock & Classic' }, { name: 'Azra', genre: 'Ex-YU Rock & Classic' },
@@ -826,164 +540,97 @@
       { name: 'Indexi', genre: 'Ex-YU Rock & Classic' }, { name: 'Atomsko Sklonište', genre: 'Ex-YU Rock & Classic' },
       { name: 'Leb i Sol', genre: 'Ex-YU Rock & Classic' }, { name: 'YU Grupa', genre: 'Ex-YU Rock & Classic' },
       { name: 'Galija', genre: 'Ex-YU Rock & Classic' }, { name: 'Valentino', genre: 'Ex-YU Rock & Classic' },
-      { name: 'Hari Mata Hari', genre: 'Ex-YU Rock & Classic' }
+      { name: 'Hari Mata Hari', genre: 'Ex-YU Rock & Classic' }, { name: 'Film', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Aerodrom', genre: 'Ex-YU Rock & Classic' }, { name: 'Psihomodo Pop', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Majke', genre: 'Ex-YU Rock & Classic' }, { name: 'KUD Idijoti', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Laufer', genre: 'Ex-YU Rock & Classic' }, { name: 'Urban & 4', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Let 3', genre: 'Ex-YU Rock & Classic' }, { name: 'Osmi Putnik', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Vatreni Poljubac', genre: 'Ex-YU Rock & Classic' }, { name: 'Teška Industrija', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Ambasadori', genre: 'Ex-YU Rock & Classic' }, { name: 'Regina', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Buldožer', genre: 'Ex-YU Rock & Classic' }, { name: 'Laibach', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Disciplina Kičme', genre: 'Ex-YU Rock & Classic' }, { name: 'Obojeni Program', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Kanda Kodža i Nebojša', genre: 'Ex-YU Rock & Classic' }, { name: 'Darkwood Dub', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Block Out', genre: 'Ex-YU Rock & Classic' }, { name: 'Orthodox Celts', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Brkovi', genre: 'Ex-YU Rock & Classic' }, { name: 'M.O.R.T.', genre: 'Ex-YU Rock & Classic' },
+      { name: 'Repetitor', genre: 'Ex-YU Rock & Classic' }, { name: 'Buč Kesidi', genre: 'Ex-YU Rock & Classic' }
     ];
 
     const state = {
-      songs: [],
-      radios: [...DEFAULT_RADIO_STATIONS],
-      ytPlaylists: [],
-      queue: [],
-      activeCategory: 'Izvođači',
-      browseMode: 'artists',
-      selectedArtist: null,
-      artistSongsSort: 'year',
-      activeMixFilter: 'all',
-      activePlaylistFilter: 'all',
-      activePlaylistSort: 'views',
-      activeRadioCountry: 'SVE',
-      activeLetter: 'SVE',
-      searchQuery: '',
-      viewMode: 'grid',
-      audioOnly: false,
-      currentSong: null,
-      currentRadio: null,
-      selectedIndex: 0
+      songs: [], radios: [...DEFAULT_RADIO_STATIONS], ytPlaylists: [], queue: [],
+      activeCategory: 'Izvođači', browseMode: 'artists', selectedArtist: null, artistSongsSort: 'year',
+      activeMixFilter: 'all', activePlaylistFilter: 'all', activePlaylistSort: 'views',
+      activeRadioCountry: 'SVE', activeLetter: 'SVE', searchQuery: '', viewMode: 'grid',
+      audioOnly: false, currentSong: null, currentRadio: null, selectedIndex: 0
     };
 
-    let fillAbortRequested = false;
-    let toastTimer = null;
+    let fillAbortRequested = false, toastTimer = null;
 
     function showToast(msg) {
       const box = document.getElementById('toast-box');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+      box.textContent = msg; box.classList.remove('hidden');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
     }
-
     function decodeHtml(str) {
       if (!str) return '';
       const txt = document.createElement('textarea');
       let out = String(str);
-      for (let i = 0; i < 2; i++) {
-        txt.innerHTML = out;
-        const next = txt.value;
-        if (next === out) break;
-        out = next;
-      }
+      for (let i = 0; i < 2; i++) { txt.innerHTML = out; if (txt.value === out) break; out = txt.value; }
       return out;
     }
-
     function escapeHtml(str) {
-      return decodeHtml(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return decodeHtml(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
-
     function normalizeTextForDedupe(str) {
       if (!str) return '';
-      return decodeHtml(str)
-        .toLowerCase()
+      return decodeHtml(str).toLowerCase()
         .replace(/č/g, 'c').replace(/ć/g, 'c').replace(/ž/g, 'z').replace(/š/g, 's').replace(/đ/g, 'd')
         .replace(/\((official\s*(video|audio|music\s*video|lyric\s*video)?|lyrics?|spot|hd|4k|live|topic|visualizer|remastered)\)/gi, '')
         .replace(/\[(official\s*(video|audio)?|lyrics?|spot|hd|4k|live|topic)\]/gi, '')
-        .replace(/-\s*topic/gi, '')
-        .replace(/\b(official|video|audio|lyrics|spot|4k|hd|ft\.?|feat\.?|prod\.?)\b/gi, '')
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+        .replace(/-\s*topic/gi, '').replace(/\b(official|video|audio|lyrics|spot|4k|hd|ft\.?|feat\.?|prod\.?)\b/gi, '')
+        .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
     }
-
-    function getSongFingerprint(artist, title) {
-      return `${normalizeTextForDedupe(artist)}|${normalizeTextForDedupe(title)}`;
-    }
-
+    function getSongFingerprint(artist, title) { return `${normalizeTextForDedupe(artist)}|${normalizeTextForDedupe(title)}`; }
     function extractVideoId(input) {
       const s = (input || '').trim();
       if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
       const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/);
       return m ? m[1] : null;
     }
-
     function parseIsoDurationToSec(iso) {
       const m = (iso || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
       if (!m) return 0;
       return (parseInt(m[1] || 0, 10) * 3600) + (parseInt(m[2] || 0, 10) * 60) + parseInt(m[3] || 0, 10);
     }
-
     function formatSeconds(sec) {
       if (!sec || sec <= 0) return '';
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      return `${m}:${String(s).padStart(2, '0')}`;
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+      return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
     }
-
     function parseManualDurationToSec(txt) {
       if (!txt) return 0;
       const parts = txt.trim().split(':').map(n => parseInt(n, 10));
       if (parts.some(isNaN)) return 0;
-      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-      if (parts.length === 2) return parts[0] * 60 + parts[1];
-      return parts[0] || 0;
+      return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts.length === 2 ? parts[0] * 60 + parts[1] : parts[0] || 0;
     }
 
     function loadState() {
-      try {
-        const s = localStorage.getItem(STORAGE_KEYS.SONGS);
-        state.songs = s ? JSON.parse(s) : [...DEFAULT_SONGS];
-      } catch (e) {
-        state.songs = [...DEFAULT_SONGS];
-      }
-      state.songs = state.songs.map(s => ({
-        ...s,
-        title: decodeHtml(s.title),
-        artist: decodeHtml(s.artist)
-      }));
-      try {
-        const q = localStorage.getItem(STORAGE_KEYS.QUEUE);
-        state.queue = q ? JSON.parse(q) : [];
-      } catch (e) {
-        state.queue = [];
-      }
+      try { const s = localStorage.getItem(STORAGE_KEYS.SONGS); state.songs = s ? JSON.parse(s) : [...DEFAULT_SONGS]; } catch (e) { state.songs = [...DEFAULT_SONGS]; }
+      state.songs = state.songs.map(s => ({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }));
+      try { const q = localStorage.getItem(STORAGE_KEYS.QUEUE); state.queue = q ? JSON.parse(q) : []; } catch (e) { state.queue = []; }
       try {
         const extraRadio = localStorage.getItem(STORAGE_KEYS.RADIO_EXTRA);
-        if (extraRadio) {
-          const parsed = JSON.parse(extraRadio);
-          if (Array.isArray(parsed) && parsed.length) state.radios = [...DEFAULT_RADIO_STATIONS, ...parsed];
-        }
+        if (extraRadio) { const parsed = JSON.parse(extraRadio); if (Array.isArray(parsed) && parsed.length) state.radios = [...DEFAULT_RADIO_STATIONS, ...parsed]; }
       } catch (e) {}
-      try {
-        const pl = localStorage.getItem(STORAGE_KEYS.PLAYLISTS);
-        state.ytPlaylists = pl ? JSON.parse(pl) : [];
-      } catch (e) {
-        state.ytPlaylists = [];
-      }
+      try { const pl = localStorage.getItem(STORAGE_KEYS.PLAYLISTS); state.ytPlaylists = pl ? JSON.parse(pl) : []; } catch (e) { state.ytPlaylists = []; }
       state.audioOnly = localStorage.getItem(STORAGE_KEYS.AUDIO_ONLY) === 'true';
       document.getElementById('api-key-input').value = localStorage.getItem(STORAGE_KEYS.APIKEYS) || '';
     }
-
-    function saveSongs() {
-      localStorage.setItem(STORAGE_KEYS.SONGS, JSON.stringify(state.songs));
-      document.getElementById('header-song-count').textContent = `${state.songs.length} pjesama`;
-    }
-
-    function saveQueue() {
-      localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue));
-      document.getElementById('queue-count-panel').textContent = state.queue.length;
-      document.getElementById('sidebar-queue-badge').textContent = `Red: ${state.queue.length}`;
-    }
+    function saveSongs() { localStorage.setItem(STORAGE_KEYS.SONGS, JSON.stringify(state.songs)); document.getElementById('header-song-count').textContent = `${state.songs.length} pjesama`; }
+    function saveQueue() { localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue)); document.getElementById('queue-count-panel').textContent = state.queue.length; document.getElementById('sidebar-queue-badge').textContent = `Red: ${state.queue.length}`; }
 
     function renderCategories() {
       document.getElementById('active-section-title').textContent = state.activeCategory.replace(' (HR/BiH/SRB/CG)', '');
-      const isMix = state.activeCategory === 'Mixevi';
-      const isPl = state.activeCategory === 'Plejliste';
-      const isRadio = state.activeCategory.startsWith('Radio');
+      const isMix = state.activeCategory === 'Mixevi', isPl = state.activeCategory === 'Plejliste', isRadio = state.activeCategory.startsWith('Radio');
       document.getElementById('subfilters-bar').classList.toggle('hidden', !(isMix || isPl || isRadio));
       document.getElementById('mix-duration-panel').classList.toggle('hidden', !isMix);
       document.getElementById('playlist-filter-panel').classList.toggle('hidden', !isPl);
@@ -992,7 +639,6 @@
       if (isPl) renderPlaylistFilters();
       if (isRadio) renderRadioCountryFilters();
     }
-
     function renderMixDurationFilters() {
       document.getElementById('mix-duration-list').innerHTML = MIX_FILTERS.map(f => {
         const act = state.activeMixFilter === f.id ? 'bg-[#d4a853] text-[#0b101a] font-semibold' : 'bg-[#121926] text-slate-300 border border-white/[0.08]';
@@ -1000,7 +646,6 @@
       }).join('');
     }
     function setMixFilter(id) { state.activeMixFilter = id; renderMixDurationFilters(); renderItems(); }
-
     function renderPlaylistFilters() {
       document.getElementById('playlist-filter-list').innerHTML = PLAYLIST_FILTERS.map(f => {
         const act = state.activePlaylistFilter === f.id ? 'bg-[#d4a853] text-[#0b101a] font-semibold' : 'bg-[#121926] text-slate-300 border border-white/[0.08]';
@@ -1009,7 +654,6 @@
     }
     function setPlaylistFilter(id) { state.activePlaylistFilter = id; renderPlaylistFilters(); renderItems(); }
     function setPlaylistSort(val) { state.activePlaylistSort = val; renderItems(); }
-
     function renderRadioCountryFilters() {
       document.getElementById('radio-country-list').innerHTML = RADIO_COUNTRIES.map(c => {
         const act = state.activeRadioCountry === c ? 'bg-[#d4a853] text-[#0b101a] font-semibold' : 'bg-[#121926] text-slate-300 border border-white/[0.08]';
@@ -1020,21 +664,13 @@
 
     function getAvailableLetters() {
       const letters = new Set(['SVE']);
-      const isRadio = state.activeCategory.startsWith('Radio');
-      const isPlaylists = state.activeCategory === 'Plejliste';
+      const isRadio = state.activeCategory.startsWith('Radio'), isPlaylists = state.activeCategory === 'Plejliste';
       if (isRadio) {
-        state.radios.forEach(r => {
-          if (state.activeRadioCountry !== 'SVE' && r.country !== state.activeRadioCountry) return;
-          const ch = (r.name || '').trim().charAt(0).toUpperCase();
-          if (ch) letters.add(ch);
-        });
+        state.radios.forEach(r => { if (state.activeRadioCountry !== 'SVE' && r.country !== state.activeRadioCountry) return; const ch = (r.name || '').trim().charAt(0).toUpperCase(); if (ch) letters.add(ch); });
         return letters;
       }
       if (isPlaylists) {
-        state.ytPlaylists.forEach(p => {
-          const ch = (p.title || '').trim().charAt(0).toUpperCase();
-          if (ch) letters.add(ch);
-        });
+        state.ytPlaylists.forEach(p => { const ch = (p.title || '').trim().charAt(0).toUpperCase(); if (ch) letters.add(ch); });
         ['N', 'K', 'E', 'T'].forEach(l => letters.add(l));
         return letters;
       }
@@ -1043,27 +679,19 @@
         if (state.activeCategory === 'Mixevi') return s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600);
         return s.genre === state.activeCategory;
       });
-      pool.forEach(s => {
-        const ch = (s.artist || '').trim().charAt(0).toUpperCase();
-        if (ch) letters.add(ch);
-      });
+      pool.forEach(s => { const ch = (s.artist || '').trim().charAt(0).toUpperCase(); if (ch) letters.add(ch); });
       return letters;
     }
-
     function renderAlphabet() {
-      const el = document.getElementById('alpha-strip');
-      const available = getAvailableLetters();
+      const el = document.getElementById('alpha-strip'), available = getAvailableLetters();
       el.innerHTML = ALPHABET.map(ch => {
-        const act = state.activeLetter === ch ? 'active' : '';
-        const empty = (ch !== 'SVE' && !available.has(ch)) ? 'empty' : '';
+        const act = state.activeLetter === ch ? 'active' : '', empty = (ch !== 'SVE' && !available.has(ch)) ? 'empty' : '';
         return `<button class="alpha-key ${act} ${empty}" onclick="selectLetter('${ch}')">${ch}</button>`;
       }).join('');
     }
 
     function getSmartPlaylists() {
-      const songs = state.songs;
-      const byYearDesc = [...songs].sort((a, b) => (parseInt(b.year || '0', 10) - parseInt(a.year || '0', 10)));
-      const byDurDesc = [...songs].sort((a, b) => (b.durationSec || 0) - (a.durationSec || 0));
+      const songs = state.songs, byYearDesc = [...songs].sort((a, b) => (parseInt(b.year || '0', 10) - parseInt(a.year || '0', 10))), byDurDesc = [...songs].sort((a, b) => (b.durationSec || 0) - (a.durationSec || 0));
       const builtIn = [
         { id: 'smart-new-balkan', title: 'Najnoviji Balkan Hitovi', channel: 'SOUNDBOX Smart', tag: 'new', publishedAt: '2026-01-01', viewScore: 950000, songs: byYearDesc.slice(0, 30) },
         { id: 'smart-top-mixes', title: 'Najgledaniji / Top Mixevi', channel: 'SOUNDBOX Smart', tag: 'top', publishedAt: '2025-11-15', viewScore: 1200000, songs: songs.filter(s => s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600)).slice(0, 30) },
@@ -1083,34 +711,25 @@
       else all.sort((a, b) => (b.viewScore || 0) - (a.viewScore || 0));
       return all;
     }
-
     function playSmartPlaylist(id) {
       const pl = getSmartPlaylists().find(p => p.id === id);
       if (!pl) return;
       if (pl.isExternal) {
-        stopRadio(true);
-        state.currentSong = { id: pl.id, title: pl.title, artist: pl.channel };
+        stopRadio(true); state.currentSong = { id: pl.id, title: pl.title, artist: pl.channel };
         document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(pl.id)}&autoplay=1`;
-        document.getElementById('now-playing-title').textContent = pl.title;
-        document.getElementById('now-playing-artist').textContent = pl.channel;
-        document.getElementById('now-playing-badge').textContent = 'PLAYLIST';
-        applyAudioOnlyUI();
-        return;
+        document.getElementById('now-playing-title').textContent = pl.title; document.getElementById('now-playing-artist').textContent = pl.channel;
+        document.getElementById('now-playing-badge').textContent = 'PLAYLIST'; applyAudioOnlyUI(); return;
       }
       if (!pl.songs.length) return showToast('Plejlista je prazna.');
-      state.queue = [...pl.songs.slice(1), ...state.queue];
-      renderQueue();
-      playSong(pl.songs[0]);
+      state.queue = [...pl.songs.slice(1), ...state.queue]; renderQueue(); playSong(pl.songs[0]);
     }
 
     function getUniqueArtistsList() {
-      const q = state.searchQuery.trim().toLowerCase();
-      const map = new Map();
+      const q = state.searchQuery.trim().toLowerCase(), map = new Map();
       state.songs.forEach(s => {
         if (state.activeCategory !== 'Sve pjesme' && state.activeCategory !== 'Izvođači' && state.activeCategory !== 'Mix Deluxe' && state.activeCategory !== 'Mixevi' && s.genre !== state.activeCategory) return;
         if (state.activeCategory === 'Mixevi' && !(s.genre === 'Mixevi' || (s.durationSec && s.durationSec >= 600))) return;
-        const name = decodeHtml(s.artist || 'Nepoznato').trim();
-        const key = name.toLowerCase();
+        const name = decodeHtml(s.artist || 'Nepoznato').trim(), key = name.toLowerCase();
         if (!map.has(key)) map.set(key, { name, count: 0, genre: s.genre || 'Pop & Zabavna' });
         map.get(key).count++;
       });
@@ -1120,17 +739,13 @@
       arr.sort((a, b) => a.name.localeCompare(b.name, 'hr'));
       return arr;
     }
-
     function openArtistView(name) { state.selectedArtist = name; state.selectedIndex = 0; renderItems(); }
     function closeArtistView() { state.selectedArtist = null; renderItems(); }
     function playAllByArtist(name) {
       const list = state.songs.filter(s => (s.artist || '').toLowerCase() === name.toLowerCase());
       if (!list.length) return;
-      state.queue = [...list.slice(1), ...state.queue];
-      renderQueue();
-      playSong(list[0]);
+      state.queue = [...list.slice(1), ...state.queue]; renderQueue(); playSong(list[0]);
     }
-
     function getFilteredSongs() {
       const q = state.searchQuery.trim().toLowerCase();
       return state.songs.filter(s => {
@@ -1152,7 +767,6 @@
         return true;
       });
     }
-
     function getFilteredRadios() {
       const q = state.searchQuery.trim().toLowerCase();
       return state.radios.filter(r => {
@@ -1162,16 +776,10 @@
         return true;
       });
     }
-
     function renderItems() {}
-
     function renderQueue() {
-      const el = document.getElementById('queue-list');
-      saveQueue();
-      if (!state.queue.length) {
-        el.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Red čekanja je prazan.</div>`;
-        return;
-      }
+      const el = document.getElementById('queue-list'); saveQueue();
+      if (!state.queue.length) { el.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Red čekanja je prazan.</div>`; return; }
       el.innerHTML = state.queue.map((s, idx) => `
         <div class="bg-[#121926] border border-white/[0.06] rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
           <div class="min-w-0 cursor-pointer flex-1" onclick="playQueueItem(${idx})">
@@ -1179,300 +787,117 @@
             <div class="text-[11px] text-slate-400 truncate">${escapeHtml(s.artist)}</div>
           </div>
           <button onclick="removeQueueItem(${idx})" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
-
     function applyAudioOnlyUI() {
-      const shell = document.getElementById('app-shell');
-      const wrap = document.getElementById('yt-player-wrap');
-      const btn = document.getElementById('btn-audio-toggle');
-      const hasSong = Boolean(state.currentSong);
-
+      const shell = document.getElementById('app-shell'), wrap = document.getElementById('yt-player-wrap'), btn = document.getElementById('btn-audio-toggle'), hasSong = Boolean(state.currentSong);
       shell.classList.toggle('audio-mode', state.audioOnly);
-
-      if (state.audioOnly) {
-        wrap.classList.add('audio-only-hidden');
-        btn.textContent = 'Prikaži video';
-        btn.classList.add('border-[#d4a853]/50', 'text-[#d4a853]');
-      } else {
-        wrap.classList.remove('audio-only-hidden');
-        btn.textContent = 'Ugasi video';
-        btn.classList.remove('border-[#d4a853]/50', 'text-[#d4a853]');
-      }
+      if (state.audioOnly) { wrap.classList.add('audio-only-hidden'); btn.textContent = 'Prikaži video'; btn.classList.add('border-[#d4a853]/50', 'text-[#d4a853]'); }
+      else { wrap.classList.remove('audio-only-hidden'); btn.textContent = 'Ugasi video'; btn.classList.remove('border-[#d4a853]/50', 'text-[#d4a853]'); }
       document.getElementById('player-empty-overlay').classList.toggle('hidden', hasSong);
     }
-
-    function toggleAudioOnlyMode() {
-      state.audioOnly = !state.audioOnly;
-      localStorage.setItem(STORAGE_KEYS.AUDIO_ONLY, String(state.audioOnly));
-      applyAudioOnlyUI();
-      showToast(state.audioOnly ? 'Audio mod (više mjesta za listu)' : 'Video mod uključen');
-    }
-
+    function toggleAudioOnlyMode() { state.audioOnly = !state.audioOnly; localStorage.setItem(STORAGE_KEYS.AUDIO_ONLY, String(state.audioOnly)); applyAudioOnlyUI(); showToast(state.audioOnly ? 'Audio mod' : 'Video mod'); }
     function playSong(song) {
-      if (!song) return;
-      stopRadio(true);
+      if (!song) return; stopRadio(true);
       const cleanSong = { ...song, title: decodeHtml(song.title), artist: decodeHtml(song.artist) };
       state.currentSong = cleanSong;
       document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${cleanSong.id}?autoplay=1&rel=0&playsinline=1`;
-      document.getElementById('now-playing-title').textContent = cleanSong.title;
-      document.getElementById('now-playing-artist').textContent = cleanSong.artist;
-      document.getElementById('now-playing-badge').textContent = 'YOUTUBE';
-      applyAudioOnlyUI();
+      document.getElementById('now-playing-title').textContent = cleanSong.title; document.getElementById('now-playing-artist').textContent = cleanSong.artist;
+      document.getElementById('now-playing-badge').textContent = 'YOUTUBE'; applyAudioOnlyUI();
     }
-
-    function addToQueueById(id) {
-      const s = state.songs.find(x => x.id === id);
-      if (!s) return;
-      state.queue.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) });
-      renderQueue();
-      showToast(`Dodano u red: ${decodeHtml(s.title)}`);
-    }
-
-    function playQueueItem(idx) {
-      const item = state.queue.splice(idx, 1)[0];
-      renderQueue();
-      if (item) playSong(item);
-    }
+    function addToQueueById(id) { const s = state.songs.find(x => x.id === id); if (!s) return; state.queue.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }); renderQueue(); showToast(`Dodano: ${decodeHtml(s.title)}`); }
+    function playQueueItem(idx) { const item = state.queue.splice(idx, 1)[0]; renderQueue(); if (item) playSong(item); }
     function removeQueueItem(idx) { state.queue.splice(idx, 1); renderQueue(); }
     function clearQueue() { state.queue = []; renderQueue(); }
-
-    function playNextFromQueue() {
-      if (state.queue.length > 0) playQueueItem(0);
-      else {
-        const list = getFilteredSongs();
-        if (list.length) playSong(list[Math.floor(Math.random() * list.length)]);
-      }
-    }
-
-    function startButtonAction() {
-      if (state.queue.length > 0) playQueueItem(0);
-      else {
-        const list = getFilteredSongs();
-        if (list.length > 0) playSong(list[state.selectedIndex] || list[0]);
-      }
-    }
-
-    function moveSelection(delta) {
-      const list = getFilteredSongs();
-      if (!list.length) return;
-      state.selectedIndex = (state.selectedIndex + delta + list.length) % list.length;
-      renderItems();
-    }
-
+    function playNextFromQueue() { if (state.queue.length > 0) playQueueItem(0); else { const list = getFilteredSongs(); if (list.length) playSong(list[Math.floor(Math.random() * list.length)]); } }
+    function startButtonAction() { if (state.queue.length > 0) playQueueItem(0); else { const list = getFilteredSongs(); if (list.length > 0) playSong(list[state.selectedIndex] || list[0]); } }
+    function moveSelection(delta) { const list = getFilteredSongs(); if (!list.length) return; state.selectedIndex = (state.selectedIndex + delta + list.length) % list.length; renderItems(); }
     function playRadioByUrl(url, name, country) {
-      const cleanName = decodeHtml(name);
-      state.currentRadio = { url, name: cleanName, country };
-      const audio = document.getElementById('radio-audio');
-      audio.src = url;
-      audio.volume = parseFloat(document.getElementById('radio-volume').value || '0.85');
-      audio.play().catch(() => showToast('Klikni Slušaj ako preglednik blokira autoplay.'));
-      document.getElementById('radio-player-card').classList.remove('hidden');
-      document.getElementById('radio-station-name').textContent = `${cleanName} (${country})`;
-      document.getElementById('btn-radio-playpause').textContent = 'Pauza';
-      document.getElementById('now-playing-title').textContent = cleanName;
-      document.getElementById('now-playing-artist').textContent = `Radio uživo • ${country}`;
-      document.getElementById('now-playing-badge').textContent = 'RADIO';
+      const cleanName = decodeHtml(name); state.currentRadio = { url, name: cleanName, country };
+      const audio = document.getElementById('radio-audio'); audio.src = url; audio.volume = parseFloat(document.getElementById('radio-volume').value || '0.85');
+      audio.play().catch(() => showToast('Klikni Slušaj.'));
+      document.getElementById('radio-player-card').classList.remove('hidden'); document.getElementById('radio-station-name').textContent = `${cleanName} (${country})`;
+      document.getElementById('btn-radio-playpause').textContent = 'Pauza'; document.getElementById('now-playing-title').textContent = cleanName;
+      document.getElementById('now-playing-artist').textContent = `Radio uživo • ${country}`; document.getElementById('now-playing-badge').textContent = 'RADIO';
       document.getElementById('yt-iframe').src = 'about:blank';
     }
-
-    function toggleRadioPlayPause() {
-      const audio = document.getElementById('radio-audio');
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        document.getElementById('btn-radio-playpause').textContent = 'Pauza';
-      } else {
-        audio.pause();
-        document.getElementById('btn-radio-playpause').textContent = 'Pusti';
-      }
-    }
-
-    function setRadioVolume(val) {
-      const v = parseFloat(val);
-      document.getElementById('radio-audio').volume = v;
-      document.getElementById('radio-volume').value = v;
-      document.getElementById('master-volume').value = v;
-    }
-
-    function stopRadio(silent = false) {
-      const audio = document.getElementById('radio-audio');
-      audio.pause();
-      audio.src = '';
-      state.currentRadio = null;
-      document.getElementById('radio-player-card').classList.add('hidden');
-      if (!silent) showToast('Radio zaustavljen.');
-    }
-
+    function toggleRadioPlayPause() { const audio = document.getElementById('radio-audio'); if (audio.paused) { audio.play().catch(() => {}); document.getElementById('btn-radio-playpause').textContent = 'Pauza'; } else { audio.pause(); document.getElementById('btn-radio-playpause').textContent = 'Pusti'; } }
+    function setRadioVolume(val) { const v = parseFloat(val); document.getElementById('radio-audio').volume = v; document.getElementById('radio-volume').value = v; document.getElementById('master-volume').value = v; }
+    function stopRadio(silent = false) { const audio = document.getElementById('radio-audio'); audio.pause(); audio.src = ''; state.currentRadio = null; document.getElementById('radio-player-card').classList.add('hidden'); if (!silent) showToast('Radio zaustavljen.'); }
     async function refreshRadioFromApi() {
       const countryMap = { HR: 'Croatia', BiH: 'Bosnia And Herzegovina', SRB: 'Serbia', CG: 'Montenegro' };
       const target = state.activeRadioCountry === 'SVE' ? 'Croatia' : countryMap[state.activeRadioCountry];
       try {
         const res = await fetch(`https://de1.api.radio-browser.info/json/stations/bycountry/${encodeURIComponent(target)}?limit=15&order=clickcount&reverse=true&hidebroken=true`);
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        const added = [];
+        if (!res.ok) throw new Error(); const data = await res.json(), added = [];
         for (const st of data) {
           if (!st.url_resolved || state.radios.some(r => r.url === st.url_resolved)) continue;
           const entry = { name: decodeHtml(st.name).trim(), country: state.activeRadioCountry === 'SVE' ? 'HR' : state.activeRadioCountry, genre: 'Glazba', url: st.url_resolved };
-          state.radios.push(entry);
-          added.push(entry);
+          state.radios.push(entry); added.push(entry);
         }
-        if (added.length) {
-          localStorage.setItem(STORAGE_KEYS.RADIO_EXTRA, JSON.stringify(state.radios.slice(DEFAULT_RADIO_STATIONS.length)));
-          renderItems();
-          showToast(`Dodano ${added.length} novih stanica.`);
-        } else showToast('Sve stanice su već učitane.');
-      } catch (e) { showToast('Greška pri osvježavanju radio stanica.'); }
+        if (added.length) { localStorage.setItem(STORAGE_KEYS.RADIO_EXTRA, JSON.stringify(state.radios.slice(DEFAULT_RADIO_STATIONS.length))); renderItems(); showToast(`Dodano ${added.length} stanica.`); }
+        else showToast('Sve stanice su već učitane.');
+      } catch (e) { showToast('Greška pri osvježavanju.'); }
     }
-
     function selectCategory(cat) {
-      state.activeCategory = cat;
-      state.selectedIndex = 0;
-      state.selectedArtist = null;
+      state.activeCategory = cat; state.selectedIndex = 0; state.selectedArtist = null;
       if (cat === 'Izvođači' || cat === 'Mix Deluxe') state.browseMode = 'artists';
       else if (cat === 'Sve pjesme' || cat === 'Mixevi') state.browseMode = 'songs';
       else if (!cat.startsWith('Radio') && cat !== 'Plejliste') state.browseMode = 'artists';
-      renderCategories();
-      renderAlphabet();
-      renderItems();
+      renderCategories(); renderAlphabet(); renderItems();
     }
-
-    function selectLetter(ch) {
-      state.activeLetter = ch;
-      state.selectedIndex = 0;
-      state.selectedArtist = null;
-      renderAlphabet();
-      renderItems();
-    }
-
-    function clearSearch() {
-      document.getElementById('search-input').value = '';
-      state.searchQuery = '';
-      renderItems();
-    }
-
-    function toggleViewMode() {
-      state.viewMode = state.viewMode === 'grid' ? 'list' : 'grid';
-      renderItems();
-    }
-
-    function openSettingsModal() {
-      document.getElementById('settings-modal').classList.remove('hidden');
-      document.getElementById('artists-list-input').value = getActiveArtistsList().map(a => a.name).join('\n');
-      updateCheckpointUI();
-    }
+    function selectLetter(ch) { state.activeLetter = ch; state.selectedIndex = 0; state.selectedArtist = null; renderAlphabet(); renderItems(); }
+    function clearSearch() { document.getElementById('search-input').value = ''; state.searchQuery = ''; renderItems(); }
+    function toggleViewMode() { state.viewMode = state.viewMode === 'grid' ? 'list' : 'grid'; renderItems(); }
+    function openSettingsModal() { document.getElementById('settings-modal').classList.remove('hidden'); document.getElementById('artists-list-input').value = getActiveArtistsList().map(a => a.name).join('\n'); updateCheckpointUI(); }
     function closeSettingsModal() { document.getElementById('settings-modal').classList.add('hidden'); }
-
-    function parseApiKeys() {
-      return (document.getElementById('api-key-input').value || '').split(/[\n,;]+/).map(k => k.trim()).filter(k => k.length > 10);
-    }
-    function saveApiKeys() {
-      localStorage.setItem(STORAGE_KEYS.APIKEYS, document.getElementById('api-key-input').value.trim());
-      showToast(`Spremljeno ${parseApiKeys().length} API ključeva.`);
-    }
-    function appendKeyLog(msg) {
-      const el = document.getElementById('api-key-log');
-      el.classList.remove('hidden');
-      const line = document.createElement('div');
-      line.textContent = decodeHtml(msg);
-      el.appendChild(line);
-      el.scrollTop = el.scrollHeight;
-    }
-
+    function parseApiKeys() { return (document.getElementById('api-key-input').value || '').split(/[\n,;]+/).map(k => k.trim()).filter(k => k.length > 10); }
+    function saveApiKeys() { localStorage.setItem(STORAGE_KEYS.APIKEYS, document.getElementById('api-key-input').value.trim()); showToast(`Spremljeno ${parseApiKeys().length} ključeva.`); }
     function getActiveArtistsList() {
       try {
         const saved = localStorage.getItem(STORAGE_KEYS.ARTISTS);
-        if (saved) {
-          const lines = saved.split('\n').map(l => l.trim()).filter(Boolean);
-          if (lines.length) return lines.map(name => BALKAN_ARTISTS.find(a => a.name.toLowerCase() === name.toLowerCase()) || { name, genre: 'Pop & Zabavna' });
-        }
+        if (saved) { const lines = saved.split('\n').map(l => l.trim()).filter(Boolean); if (lines.length) return lines.map(name => BALKAN_ARTISTS.find(a => a.name.toLowerCase() === name.toLowerCase()) || { name, genre: 'Pop & Zabavna' }); }
       } catch (e) {}
       return BALKAN_ARTISTS;
     }
-    function saveCustomArtistsList() {
-      localStorage.setItem(STORAGE_KEYS.ARTISTS, document.getElementById('artists-list-input').value.trim());
-      updateCheckpointUI();
-      showToast('Lista izvođača je spremljena.');
-    }
-    function resetDefaultArtistsList() {
-      localStorage.removeItem(STORAGE_KEYS.ARTISTS);
-      document.getElementById('artists-list-input').value = BALKAN_ARTISTS.map(a => a.name).join('\n');
-      updateCheckpointUI();
-    }
-    function loadProgress() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS)) || { index: 0, processed: [], updatedAt: '' }; }
-      catch (e) { return { index: 0, processed: [], updatedAt: '' }; }
-    }
-    function saveProgress(prog) {
-      prog.updatedAt = new Date().toISOString();
-      localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(prog));
-      updateCheckpointUI(prog);
-    }
-    function updateCheckpointUI(prog) {
-      const list = getActiveArtistsList();
-      const p = prog || loadProgress();
-      document.getElementById('checkpoint-status').textContent = `Obrađeno: ${Math.min(p.index, list.length)} / ${list.length}`;
-    }
+    function saveCustomArtistsList() { localStorage.setItem(STORAGE_KEYS.ARTISTS, document.getElementById('artists-list-input').value.trim()); updateCheckpointUI(); showToast('Lista spremljena.'); }
+    function resetDefaultArtistsList() { localStorage.removeItem(STORAGE_KEYS.ARTISTS); document.getElementById('artists-list-input').value = BALKAN_ARTISTS.map(a => a.name).join('\n'); updateCheckpointUI(); }
+    function loadProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS)) || { index: 0, processed: [], updatedAt: '' }; } catch (e) { return { index: 0, processed: [], updatedAt: '' }; } }
+    function saveProgress(prog) { prog.updatedAt = new Date().toISOString(); localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(prog)); updateCheckpointUI(prog); }
+    function updateCheckpointUI(prog) { const list = getActiveArtistsList(), p = prog || loadProgress(); document.getElementById('checkpoint-status').textContent = `Obrađeno: ${Math.min(p.index, list.length)} / ${list.length}`; }
     function requestRefreshAll() { document.getElementById('refresh-confirm-box').classList.remove('hidden'); }
-    function confirmRefreshAll(yes) {
-      document.getElementById('refresh-confirm-box').classList.add('hidden');
-      if (yes) { saveProgress({ index: 0, processed: [], updatedAt: '' }); startOrResumeFill(true); }
-    }
+    function confirmRefreshAll(yes) { document.getElementById('refresh-confirm-box').classList.add('hidden'); if (yes) { saveProgress({ index: 0, processed: [], updatedAt: '' }); startOrResumeFill(true); } }
     function stopFillProcess() { fillAbortRequested = true; }
-
     function cleanExistingDuplicates() {
-      const seenIds = new Set(), seenFp = new Set(), cleaned = [];
-      let removed = 0;
+      const seenIds = new Set(), seenFp = new Set(), cleaned = []; let removed = 0;
       for (const s of state.songs) {
         const fp = getSongFingerprint(s.artist, s.title);
         if (!s.id || seenIds.has(s.id) || (fp !== '|' && seenFp.has(fp))) { removed++; continue; }
-        seenIds.add(s.id); if (fp !== '|') seenFp.add(fp);
-        cleaned.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) });
+        seenIds.add(s.id); if (fp !== '|') seenFp.add(fp); cleaned.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) });
       }
-      state.songs = cleaned;
-      saveSongs();
-      renderItems();
-      showToast(removed > 0 ? `Očišćeno ${removed} duplikata.` : 'Nema duplikata.');
+      state.songs = cleaned; saveSongs(); renderItems(); showToast(removed > 0 ? `Očišćeno ${removed} duplikata.` : 'Nema duplikata.');
     }
-
     async function startOrResumeFill(fromStart = false) {
-      const keys = parseApiKeys();
-      if (!keys.length) return showToast('Upiši barem jedan API ključ.');
-      saveApiKeys();
-      const isAudioMode = document.getElementById('audio-topic-checkbox').checked;
-      const artists = getActiveArtistsList();
-      const progress = fromStart ? { index: 0, processed: [], updatedAt: '' } : loadProgress();
-      const status = document.getElementById('fill-status');
-      document.getElementById('btn-resume-db').disabled = true;
-      document.getElementById('btn-refresh-db').disabled = true;
-      document.getElementById('btn-stop-db').disabled = false;
-      fillAbortRequested = false;
-
+      const keys = parseApiKeys(); if (!keys.length) return showToast('Upiši API ključ.'); saveApiKeys();
+      const isAudioMode = document.getElementById('audio-topic-checkbox').checked, artists = getActiveArtistsList(), progress = fromStart ? { index: 0, processed: [], updatedAt: '' } : loadProgress(), status = document.getElementById('fill-status');
+      document.getElementById('btn-resume-db').disabled = true; document.getElementById('btn-refresh-db').disabled = true; document.getElementById('btn-stop-db').disabled = false; fillAbortRequested = false;
       let keyIndex = 0, added = 0;
-      const existingIds = new Set(state.songs.map(s => s.id));
-      const existingFp = new Set(state.songs.map(s => getSongFingerprint(s.artist, s.title)));
-      const processedSet = new Set(progress.processed || []);
-
+      const existingIds = new Set(state.songs.map(s => s.id)), existingFp = new Set(state.songs.map(s => getSongFingerprint(s.artist, s.title))), processedSet = new Set(progress.processed || []);
       for (let i = progress.index; i < artists.length; i++) {
         if (fillAbortRequested) { progress.index = i; saveProgress(progress); break; }
-        const art = artists[i];
-        if (processedSet.has(art.name)) { progress.index = i + 1; continue; }
+        const art = artists[i]; if (processedSet.has(art.name)) { progress.index = i + 1; continue; }
         let done = false;
         while (!done && keyIndex < keys.length) {
           status.textContent = `[Ključ #${keyIndex + 1}] ${i + 1}/${artists.length}: ${art.name}`;
           try {
-            const q = isAudioMode ? `${art.name} Official Audio Topic` : `${art.name} official`;
-            const extra = isAudioMode ? '&videoCategoryId=10' : '';
+            const q = isAudioMode ? `${art.name} Official Audio Topic` : `${art.name} official`, extra = isAudioMode ? '&videoCategoryId=10' : '';
             const res = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true${extra}&maxResults=4&q=${encodeURIComponent(q)}&key=${encodeURIComponent(keys[keyIndex])}`);
             if (res.status === 403 || res.status === 429) { keyIndex++; continue; }
             if (!res.ok) { done = true; continue; }
             const data = await res.json();
             for (const item of (data.items || [])) {
-              const vid = item.id?.videoId;
-              if (!vid) continue;
-              const title = decodeHtml(item.snippet.title);
-              const fp = getSongFingerprint(art.name, title);
+              const vid = item.id?.videoId; if (!vid) continue;
+              const title = decodeHtml(item.snippet.title), fp = getSongFingerprint(art.name, title);
               if (existingIds.has(vid) || existingFp.has(fp)) continue;
               existingIds.add(vid); existingFp.add(fp);
               state.songs.push({ id: vid, title, artist: art.name, year: (item.snippet.publishedAt || '').slice(0, 4), genre: art.genre, durationSec: 0, durationText: '', thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` });
@@ -1482,29 +907,19 @@
           } catch (e) { done = true; }
         }
         if (keyIndex >= keys.length) { progress.index = i; saveProgress(progress); break; }
-        processedSet.add(art.name); progress.processed.push(art.name); progress.index = i + 1;
-        saveProgress(progress); saveSongs();
+        processedSet.add(art.name); progress.processed.push(art.name); progress.index = i + 1; saveProgress(progress); saveSongs();
       }
-      document.getElementById('btn-resume-db').disabled = false;
-      document.getElementById('btn-refresh-db').disabled = false;
-      document.getElementById('btn-stop-db').disabled = true;
-      renderAlphabet(); renderItems();
-      status.textContent = `Gotovo: +${added} novih.`;
+      document.getElementById('btn-resume-db').disabled = false; document.getElementById('btn-refresh-db').disabled = false; document.getElementById('btn-stop-db').disabled = true;
+      renderAlphabet(); renderItems(); status.textContent = `Gotovo: +${added} novih.`;
     }
-
     async function fetchTopMixes() {
-      const keys = parseApiKeys();
-      if (!keys.length) return showToast('Upiši API ključ.');
+      const keys = parseApiKeys(); if (!keys.length) return showToast('Upiši API ključ.');
       const query = document.getElementById('mix-query-input').value.trim() || 'balkan mix';
       try {
-        const k = encodeURIComponent(keys[0]);
-        const sRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&videoDuration=long&videoEmbeddable=true&maxResults=25&q=${encodeURIComponent(query)}&key=${k}`);
-        const sData = await sRes.json();
-        const ids = (sData.items || []).map(x => x.id?.videoId).filter(Boolean);
-        if (!ids.length) return;
+        const k = encodeURIComponent(keys[0]), sData = await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&order=viewCount&videoDuration=long&videoEmbeddable=true&maxResults=25&q=${encodeURIComponent(query)}&key=${k}`)).json();
+        const ids = (sData.items || []).map(x => x.id?.videoId).filter(Boolean); if (!ids.length) return;
         const dData = await (await fetch(`https://www.googleapis.com/youtube/v3/videos?part=contentDetails,snippet&id=${ids.join(',')}&key=${k}`)).json();
-        const existingIds = new Set(state.songs.map(s => s.id));
-        let added = 0;
+        const existingIds = new Set(state.songs.map(s => s.id)); let added = 0;
         for (const v of (dData.items || [])) {
           if (existingIds.has(v.id)) continue;
           const sec = parseIsoDurationToSec(v.contentDetails?.duration);
@@ -1514,67 +929,36 @@
         saveSongs(); renderItems(); showToast(`Dodano ${added} mixeva.`);
       } catch (e) { showToast('Greška.'); }
     }
-
     async function fetchYouTubePlaylists() {
-      const keys = parseApiKeys();
-      if (!keys.length) return showToast('Upiši API ključ.');
-      const query = (document.getElementById('playlist-query-input')?.value || '').trim() || 'balkan hitovi';
-      const order = document.getElementById('playlist-order-input')?.value || 'viewCount';
+      const keys = parseApiKeys(); if (!keys.length) return showToast('Upiši API ključ.');
+      const query = (document.getElementById('playlist-query-input')?.value || '').trim() || 'balkan hitovi', order = document.getElementById('playlist-order-input')?.value || 'viewCount';
       try {
-        const k = encodeURIComponent(keys[0]);
-        const data = await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=playlist&order=${encodeURIComponent(order)}&maxResults=15&q=${encodeURIComponent(query)}&key=${k}`)).json();
-        const existing = new Set(state.ytPlaylists.map(p => p.id));
-        let added = 0;
+        const k = encodeURIComponent(keys[0]), data = await (await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=playlist&order=${encodeURIComponent(order)}&maxResults=15&q=${encodeURIComponent(query)}&key=${k}`)).json();
+        const existing = new Set(state.ytPlaylists.map(p => p.id)); let added = 0;
         for (const item of (data.items || [])) {
-          const pid = item.id?.playlistId;
-          if (!pid || existing.has(pid)) continue;
-          existing.add(pid);
+          const pid = item.id?.playlistId; if (!pid || existing.has(pid)) continue; existing.add(pid);
           state.ytPlaylists.unshift({ id: pid, title: decodeHtml(item.snippet?.title || 'Plejlista'), channel: decodeHtml(item.snippet?.channelTitle || 'YouTube'), publishedAt: item.snippet?.publishedAt || '', itemCount: 0, viewCount: 500000, tag: order === 'date' ? 'new' : 'top' });
           added++;
         }
-        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(state.ytPlaylists));
-        showToast(`Dodano ${added} plejlista.`);
+        localStorage.setItem(STORAGE_KEYS.PLAYLISTS, JSON.stringify(state.ytPlaylists)); showToast(`Dodano ${added} plejlista.`);
       } catch (e) { showToast('Greška.'); }
     }
-
     function addManualSong() {
-      const id = extractVideoId(document.getElementById('manual-url').value);
-      const artist = decodeHtml(document.getElementById('manual-artist').value.trim());
-      const title = decodeHtml(document.getElementById('manual-title').value.trim());
-      const year = document.getElementById('manual-year').value.trim();
-      const durTxt = document.getElementById('manual-duration').value.trim();
-      const genre = document.getElementById('manual-genre').value;
+      const id = extractVideoId(document.getElementById('manual-url').value), artist = decodeHtml(document.getElementById('manual-artist').value.trim()), title = decodeHtml(document.getElementById('manual-title').value.trim()), year = document.getElementById('manual-year').value.trim(), durTxt = document.getElementById('manual-duration').value.trim(), genre = document.getElementById('manual-genre').value;
       if (!id || !artist || !title) return showToast('Unesi link/ID, izvođača i naziv.');
       const sec = parseManualDurationToSec(durTxt);
       state.songs.unshift({ id, title, artist, year, genre, durationSec: sec, durationText: sec ? formatSeconds(sec) : durTxt, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` });
-      saveSongs(); renderAlphabet(); renderItems();
-      showToast(`Dodano: ${artist} – ${title}`);
+      saveSongs(); renderAlphabet(); renderItems(); showToast(`Dodano: ${artist} – ${title}`);
     }
-
-    function exportJson() {
-      const blob = new Blob([JSON.stringify(state.songs, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'pjesme.json';
-      a.click();
-    }
-
+    function exportJson() { const blob = new Blob([JSON.stringify(state.songs, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pjesme.json'; a.click(); }
     function importJson(event, mode) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
+      const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error();
-          if (mode === 'replace') {
-            state.songs = parsed.map(s => ({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }));
-          } else {
-            const seen = new Set(state.songs.map(s => s.id));
-            parsed.forEach(s => { if (s.id && !seen.has(s.id)) { seen.add(s.id); state.songs.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }); } });
-          }
-          saveSongs(); renderAlphabet(); renderItems();
-          showToast('Baza učitana.');
+          const parsed = JSON.parse(reader.result); if (!Array.isArray(parsed)) throw new Error();
+          if (mode === 'replace') state.songs = parsed.map(s => ({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }));
+          else { const seen = new Set(state.songs.map(s => s.id)); parsed.forEach(s => { if (s.id && !seen.has(s.id)) { seen.add(s.id); state.songs.push({ ...s, title: decodeHtml(s.title), artist: decodeHtml(s.artist) }); } }); }
+          saveSongs(); renderAlphabet(); renderItems(); showToast('Baza učitana.');
         } catch (e) { showToast('Neispravan JSON.'); }
         event.target.value = '';
       };
@@ -1582,67 +966,36 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      saveSongs();
-      renderCategories();
-      renderAlphabet();
-      renderItems();
-      renderQueue();
-      applyAudioOnlyUI();
-      updateCheckpointUI();
+      loadState(); saveSongs(); renderCategories(); renderAlphabet(); renderItems(); renderQueue(); applyAudioOnlyUI(); updateCheckpointUI();
     });
   </script>
 
   <script>
   (function () {
     let sortBy = 'artist';
-    const C = 'Radio (HR/BiH/SRB/CG)';
-    const txt = (a, b) => decodeHtml(a || '').localeCompare(decodeHtml(b || ''), 'hr');
+    const C = 'Radio (HR/BiH/SRB/CG)', txt = (a, b) => decodeHtml(a || '').localeCompare(decodeHtml(b || ''), 'hr');
     const sorters = {
       artist: (a, b) => txt(a.artist, b.artist) || txt(a.title, b.title),
       title:  (a, b) => txt(a.title, b.title),
       year:   (a, b) => (+b.year || 0) - (+a.year || 0) || txt(a.title, b.title)
     };
-
     const baseFiltered = getFilteredSongs;
     getFilteredSongs = () => baseFiltered().sort(sorters[sortBy]);
-
     const cat = (label, value) => ({ label, cat: value, run: () => selectCategory(value) });
     const sort = (label, key) => ({ label, sort: key, run: () => { sortBy = key; state.selectedIndex = 0; renderItems(); } });
 
-    const mixSelectedArtists = new Set();
-    let mixPlayMode = 'shuffle';
-
-    function toggleMixArtist(name) {
-      if (mixSelectedArtists.has(name)) mixSelectedArtists.delete(name);
-      else mixSelectedArtists.add(name);
-      renderItems();
-    }
-    function selectAllVisibleMixArtists() {
-      getUniqueArtistsList().forEach(a => mixSelectedArtists.add(a.name));
-      renderItems();
-    }
-    function clearMixSelection() {
-      mixSelectedArtists.clear();
-      renderItems();
-    }
+    const mixSelectedArtists = new Set(); let mixPlayMode = 'shuffle';
+    function toggleMixArtist(name) { if (mixSelectedArtists.has(name)) mixSelectedArtists.delete(name); else mixSelectedArtists.add(name); renderItems(); }
+    function selectAllVisibleMixArtists() { getUniqueArtistsList().forEach(a => mixSelectedArtists.add(a.name)); renderItems(); }
+    function clearMixSelection() { mixSelectedArtists.clear(); renderItems(); }
     function generateMixDeluxe() {
       if (!mixSelectedArtists.size) return showToast('Označi barem jednog izvođača.');
       const selectedLower = new Set(Array.from(mixSelectedArtists).map(x => x.toLowerCase()));
       let pool = state.songs.filter(s => selectedLower.has((s.artist || '').toLowerCase()));
       if (!pool.length) return showToast('Nema pjesama za odabrane izvođače.');
-      if (mixPlayMode === 'shuffle') {
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-      } else {
-        pool.sort((a, b) => txt(a.artist, b.artist) || txt(a.title, b.title));
-      }
-      state.queue = pool.slice(1);
-      renderQueue();
-      playSong(pool[0]);
-      showToast(`Mix Deluxe: ${pool.length} pjesama (${mixSelectedArtists.size} izvođača)`);
+      if (mixPlayMode === 'shuffle') { for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } }
+      else pool.sort((a, b) => txt(a.artist, b.artist) || txt(a.title, b.title));
+      state.queue = pool.slice(1); renderQueue(); playSong(pool[0]); showToast(`Mix Deluxe: ${pool.length} pjesama (${mixSelectedArtists.size} izvođača)`);
     }
 
     const MENUS = {
@@ -1658,151 +1011,60 @@
       ]
     };
 
-    const bar = document.createElement('nav');
-    bar.id = 'menubar';
-    bar.innerHTML = '<div class="brand">SOUNDBOX <span>PRO</span></div>';
-
+    const bar = document.createElement('nav'); bar.id = 'menubar'; bar.innerHTML = '<div class="brand">SOUNDBOX <span>PRO</span></div>';
     Object.entries(MENUS).forEach(([name, items]) => {
-      const d = document.createElement('details');
-      d.innerHTML = `<summary>${escapeHtml(name)} ▾</summary><div class="drop"></div>`;
-      items.forEach(it => {
-        const b = document.createElement('button');
-        b.textContent = it.label;
-        if (it.cat) b.dataset.cat = it.cat;
-        if (it.sort) b.dataset.sort = it.sort;
-        b.onclick = () => { d.open = false; it.run(); };
-        d.lastChild.appendChild(b);
-      });
-      d.addEventListener('toggle', () => {
-        if (d.open) bar.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; });
-      });
+      const d = document.createElement('details'); d.innerHTML = `<summary>${escapeHtml(name)} ▾</summary><div class="drop"></div>`;
+      items.forEach(it => { const b = document.createElement('button'); b.textContent = it.label; if (it.cat) b.dataset.cat = it.cat; if (it.sort) b.dataset.sort = it.sort; b.onclick = () => { d.open = false; it.run(); }; d.lastChild.appendChild(b); });
+      d.addEventListener('toggle', () => { if (d.open) bar.querySelectorAll('details').forEach(o => { if (o !== d) o.open = false; }); });
       bar.appendChild(d);
     });
     document.querySelector('.app-shell').prepend(bar);
+    document.addEventListener('click', e => { if (!bar.contains(e.target)) bar.querySelectorAll('details').forEach(d => d.open = false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') bar.querySelectorAll('details').forEach(d => d.open = false); });
 
-    document.addEventListener('click', e => {
-      if (!bar.contains(e.target)) bar.querySelectorAll('details').forEach(d => d.open = false);
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') bar.querySelectorAll('details').forEach(d => d.open = false);
-    });
-
-    let actions = [];
-    const act = fn => actions.push(fn) - 1;
-
+    let actions = []; const act = fn => actions.push(fn) - 1;
     function row({ title, sub, meta, play, add, cls = '' }) {
-      return `<div class="row ${cls}">
-        <button class="main" data-a="${act(play)}">
-          <span class="t">${escapeHtml(title)}${sub ? `<span class="s">${escapeHtml(sub)}</span>` : ''}</span>
-          <span class="m">${escapeHtml(meta || '')}</span>
-        </button>
-        ${add ? `<button class="add" title="Dodaj u red" data-a="${act(add)}">+</button>` : ''}
-      </div>`;
+      return `<div class="row ${cls}"><button class="main" data-a="${act(play)}"><span class="t">${escapeHtml(title)}${sub ? `<span class="s">${escapeHtml(sub)}</span>` : ''}</span><span class="m">${escapeHtml(meta || '')}</span></button>${add ? `<button class="add" title="Dodaj u red" data-a="${act(add)}">+</button>` : ''}</div>`;
     }
-
-    const songRow = (s, i) => row({
-      title: s.title, sub: s.artist,
-      meta: [s.year, s.durationText].filter(Boolean).join('  '),
-      play: () => playSong(s), add: () => addToQueueById(s.id),
-      cls: state.currentSong?.id === s.id ? 'playing' : (i === state.selectedIndex ? 'sel' : '')
-    });
+    const songRow = (s, i) => row({ title: s.title, sub: s.artist, meta: [s.year, s.durationText].filter(Boolean).join('  '), play: () => playSong(s), add: () => addToQueueById(s.id), cls: state.currentSong?.id === s.id ? 'playing' : (i === state.selectedIndex ? 'sel' : '') });
 
     renderItems = function () {
-      const box = document.getElementById('items-container');
-      const category = state.activeCategory;
-      let html = '', info = '';
-      actions = [];
-
+      const box = document.getElementById('items-container'), category = state.activeCategory;
+      let html = '', info = ''; actions = [];
       if (category === 'Mix Deluxe') {
-        const list = getUniqueArtistsList();
-        info = `${list.length} izvođača • označeno ${mixSelectedArtists.size}`;
-        const toolbar = `
-          <div class="mix-deluxe-bar">
-            <div class="flex flex-col gap-0.5 min-w-0">
-              <span class="text-xs font-bold text-[#d4a853]">Mix Deluxe — Odaberi izvođače (${mixSelectedArtists.size})</span>
-              <span class="text-[11px] text-slate-400">Označi koga želiš u mixu i klikni Pokreni</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button data-a="${act(() => { mixPlayMode = mixPlayMode === 'shuffle' ? 'order' : 'shuffle'; renderItems(); })}"
-                class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-200 text-xs font-medium">
-                ${mixPlayMode === 'shuffle' ? '🔀 Izmiješaj' : '☰ Po redu'}
-              </button>
-              <button data-a="${act(selectAllVisibleMixArtists)}"
-                class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-200 text-xs font-medium">Svi</button>
-              <button data-a="${act(clearMixSelection)}"
-                class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-400 text-xs font-medium">Očisti</button>
-              <button data-a="${act(generateMixDeluxe)}"
-                class="px-3.5 py-1.5 rounded-lg bg-[#d4a853] text-[#0b101a] text-xs font-bold">▶ Pokreni Mix Deluxe</button>
-            </div>
-          </div>`;
+        const list = getUniqueArtistsList(); info = `${list.length} izvođača • označeno ${mixSelectedArtists.size}`;
+        const toolbar = `<div class="mix-deluxe-bar"><div class="flex flex-col gap-0.5 min-w-0"><span class="text-xs font-bold text-[#d4a853]">Mix Deluxe — Odaberi izvođače (${mixSelectedArtists.size})</span><span class="text-[11px] text-slate-400">Označi koga želiš u mixu i klikni Pokreni</span></div><div class="flex flex-wrap items-center gap-1.5"><button data-a="${act(() => { mixPlayMode = mixPlayMode === 'shuffle' ? 'order' : 'shuffle'; renderItems(); })}" class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-200 text-xs font-medium">${mixPlayMode === 'shuffle' ? '🔀 Izmiješaj' : '☰ Po redu'}</button><button data-a="${act(selectAllVisibleMixArtists)}" class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-200 text-xs font-medium">Svi</button><button data-a="${act(clearMixSelection)}" class="px-2.5 py-1.5 rounded-lg bg-[#121926] border border-white/[0.12] text-slate-400 text-xs font-medium">Očisti</button><button data-a="${act(generateMixDeluxe)}" class="px-3.5 py-1.5 rounded-lg bg-[#d4a853] text-[#0b101a] text-xs font-bold">▶ Pokreni Mix Deluxe</button></div></div>`;
         let letter = '';
         html = toolbar + list.map(a => {
-          const first = a.name.charAt(0).toUpperCase();
-          const head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
-          const checked = mixSelectedArtists.has(a.name) ? 'checked' : '';
-          const aIdx = act(() => toggleMixArtist(a.name));
-          return head + `<div class="row ${checked ? 'playing' : ''}">
-            <input type="checkbox" class="chk" ${checked} data-a="${aIdx}" />
-            <button class="main" data-a="${aIdx}">
-              <span class="t">${escapeHtml(a.name)}</span>
-              <span class="m">${escapeHtml(a.count + ' pj.')}</span>
-            </button>
-          </div>`;
+          const first = a.name.charAt(0).toUpperCase(), head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
+          const checked = mixSelectedArtists.has(a.name) ? 'checked' : '', aIdx = act(() => toggleMixArtist(a.name));
+          return head + `<div class="row ${checked ? 'playing' : ''}"><input type="checkbox" class="chk" ${checked} data-a="${aIdx}" /><button class="main" data-a="${aIdx}"><span class="t">${escapeHtml(a.name)}</span><span class="m">${escapeHtml(a.count + ' pj.')}</span></button></div>`;
         }).join('');
       } else if (category === 'Plejliste') {
-        const list = getSmartPlaylists();
-        info = `${list.length} plejlista`;
-        html = list.map(p => row({
-          title: p.title, sub: p.channel,
-          meta: `${p.isExternal ? (p.itemCount || 'YT') : p.songs.length} pj.`,
-          play: () => playSmartPlaylist(p.id)
-        })).join('');
+        const list = getSmartPlaylists(); info = `${list.length} plejlista`;
+        html = list.map(p => row({ title: p.title, sub: p.channel, meta: `${p.isExternal ? (p.itemCount || 'YT') : p.songs.length} pj.`, play: () => playSmartPlaylist(p.id) })).join('');
       } else if (category.startsWith('Radio')) {
-        const list = getFilteredRadios().sort((a, b) => txt(a.name, b.name));
-        info = `${list.length} stanica`;
-        html = list.map(r => row({
-          title: r.name, sub: r.genre, meta: r.country,
-          play: () => playRadioByUrl(r.url, r.name, r.country)
-        })).join('');
+        const list = getFilteredRadios().sort((a, b) => txt(a.name, b.name)); info = `${list.length} stanica`;
+        html = list.map(r => row({ title: r.name, sub: r.genre, meta: r.country, play: () => playRadioByUrl(r.url, r.name, r.country) })).join('');
       } else if (state.selectedArtist) {
-        const name = state.selectedArtist;
-        const list = state.songs.filter(s => (s.artist || '').toLowerCase() === name.toLowerCase()).sort(sorters[sortBy]);
-        info = `${list.length} pjesama`;
-        html = row({ title: '← Svi izvođači', play: closeArtistView })
-          + row({ title: `▶ Pusti sve: ${name}`, play: () => playAllByArtist(name) })
-          + list.map(songRow).join('');
+        const name = state.selectedArtist, list = state.songs.filter(s => (s.artist || '').toLowerCase() === name.toLowerCase()).sort(sorters[sortBy]); info = `${list.length} pjesama`;
+        html = row({ title: '← Svi izvođači', play: closeArtistView }) + row({ title: `▶ Pusti sve: ${name}`, play: () => playAllByArtist(name) }) + list.map(songRow).join('');
       } else if (state.browseMode === 'artists') {
-        const list = getUniqueArtistsList();
-        info = `${list.length} izvođača`;
+        const list = getUniqueArtistsList(); info = `${list.length} izvođača`;
         let letter = '';
-        html = list.map(a => {
-          const first = a.name.charAt(0).toUpperCase();
-          const head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : '';
-          return head + row({ title: a.name, meta: `${a.count} pj.`, play: () => openArtistView(a.name) });
-        }).join('');
+        html = list.map(a => { const first = a.name.charAt(0).toUpperCase(), head = first !== letter ? `<div class="group">${escapeHtml(letter = first)}</div>` : ''; return head + row({ title: a.name, meta: `${a.count} pj.`, play: () => openArtistView(a.name) }); }).join('');
       } else {
-        const list = getFilteredSongs();
-        info = `${list.length} pjesama`;
-        html = list.map(songRow).join('');
+        const list = getFilteredSongs(); info = `${list.length} pjesama`; html = list.map(songRow).join('');
       }
-
-      box.innerHTML = html
-        ? `<div class="rows">${html}</div>`
-        : '<div class="py-10 text-center text-sm text-slate-400">Nema rezultata.</div>';
+      box.innerHTML = html ? `<div class="rows">${html}</div>` : '<div class="py-10 text-center text-sm text-slate-400">Nema rezultata.</div>';
       document.getElementById('results-info').textContent = info;
       document.getElementById('active-filter-summary').textContent = state.activeLetter !== 'SVE' ? `Slovo ${state.activeLetter}` : '';
       bar.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b.dataset.cat === category));
       bar.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === sortBy));
     };
 
-    document.getElementById('items-container').addEventListener('click', e => {
-      const b = e.target.closest('[data-a]');
-      if (b) actions[b.dataset.a]();
-    });
-
-    const basePlay = playSong;
-    playSong = song => { basePlay(song); renderItems(); };
-
+    document.getElementById('items-container').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) actions[b.dataset.a](); });
+    const basePlay = playSong; playSong = song => { basePlay(song); renderItems(); };
     renderItems();
   })();
   </script>
