@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Soundbox Jukebox</title>
+<style>
+:root{
+  --cabinet:#151226;
+  --bezel1:#24236b;
+  --bezel2:#3a1d5e;
+  --gold:#ffd447;
+  --gold2:#d98b1c;
+  --red:#d93036;
+  --cyan:#59d8ff;
+  --lcd:#0c1738;
+  --lcd2:#16295e;
+  --panel:#213a7a;
+  --card:#f7ecd2;
+  --ink:#1d1424;
+  --txt:#f6f1ff;
+  --dim:#b9c3e8;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% 0%, #35235c 0%, #120f1d 65%),
+    var(--cabinet);
+  color:var(--txt);
+  font:15px/1.35 system-ui,"Segoe UI",Roboto,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px;
+}
+button,select,input{font:inherit}
+button{
+  cursor:pointer;
+  border:1px solid rgba(255,212,71,.35);
+  background:linear-gradient(180deg,#2d488f,#1a2b5c);
+  color:var(--txt);
+  border-radius:7px;
+  padding:8px 12px;
+  min-height:40px;
+}
+button.on{
+  background:linear-gradient(180deg,#ffe37a,#e19b1e);
+  color:var(--ink);
+  border-color:#fff0a8;
+  font-weight:700;
+}
+button.glavni{
+  background:linear-gradient(180deg,#f0494f,#a81d24);
+  border-color:#ff9397;
+  color:#fff;
+  font-weight:700;
+}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{
+  background:#f8f3e6;
+  color:var(--ink);
+  border:2px solid #7e97d6;
+  border-radius:7px;
+  padding:8px 10px;
+  min-height:40px;
+  max-width:100%;
+}
+
+/* Kabinet okvir */
+.kabinet{
+  width:100%;
+  max-width:1180px;
+  background:linear-gradient(180deg,var(--bezel1),var(--bezel2) 48%,#1b1436);
+  border:4px solid #6c77c7;
+  border-top-left-radius:220px;
+  border-top-right-radius:220px;
+  border-bottom-left-radius:24px;
+  border-bottom-right-radius:24px;
+  box-shadow:0 0 0 4px #100d1c, 0 24px 60px rgba(0,0,0,.7), inset 0 0 40px rgba(255,212,71,.14);
+  padding:18px 20px 22px;
+  position:relative;
+}
+.marquee{
+  text-align:center;
+  padding:6px 12px 14px;
+  position:relative;
+}
+.marquee .stars{
+  color:var(--gold);
+  letter-spacing:10px;
+  font-size:18px;
+  text-shadow:0 0 12px rgba(255,212,71,.7);
+}
+.marquee h1{
+  margin:2px 0 0;
+  font-size:clamp(28px,5vw,46px);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  -webkit-text-stroke:1.5px #8a1d1d;
+  text-shadow:0 4px 0 #7a1919, 0 0 22px rgba(255,212,71,.45);
+}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.brand-badge{
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--gold);
+  background:#121c42;
+  border:2px solid var(--gold2);
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:13px;
+}
+
+/* LCD ekran */
+.ekran{
+  background:linear-gradient(180deg,var(--lcd2),var(--lcd));
+  border:5px solid #96a8e8;
+  border-radius:14px;
+  box-shadow:inset 0 0 28px rgba(0,0,0,.75), 0 0 20px rgba(89,216,255,.18);
+  padding:12px;
+}
+.lcd-head{
+  display:grid;
+  grid-template-columns:120px 1fr auto;
+  gap:10px;
+  align-items:center;
+  background:#09112b;
+  border:2px solid #4868b8;
+  border-radius:8px;
+  padding:8px 12px;
+  margin-bottom:12px;
+}
+.timer{
+  font-variant-numeric:tabular-nums;
+  font-weight:800;
+  font-size:20px;
+  color:var(--cyan);
+  background:#040817;
+  border:2px solid #3c78b8;
+  border-radius:999px;
+  padding:4px 12px;
+  text-align:center;
+}
+.now-playing{min-width:0}
+.now-playing b{
+  display:block;
+  font-size:18px;
+  color:#fff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.now-playing span{
+  display:block;
+  font-size:13px;
+  color:var(--gold);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.lcd-grid{
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr) 290px;
+  gap:12px;
+  align-items:start;
+}
+
+/* Lijevi stupac: Credits + Linux/MP3 + Grupe */
+.left-col{display:flex;flex-direction:column;gap:10px}
+.credits-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#112257;
+  border:2px solid #5978cc;
+  border-radius:10px;
+  padding:8px;
+}
+.coin{
+  width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff099,#e5a623 65%,#8f5208);
+  border:3px solid #fff5c2;
+  color:#2b1400;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;line-height:1;flex-shrink:0;
+}
+.coin small{font-size:9px;letter-spacing:1px}
+.coin strong{font-size:22px}
+.badges{font-size:12px;color:var(--dim)}
+.badges .mp3{color:var(--gold);font-weight:800;font-size:15px}
+.grupe{display:flex;flex-direction:column;gap:5px;max-height:420px;overflow:auto}
+.grupe button{text-align:left;justify-content:flex-start;min-height:36px;padding:6px 10px;font-size:14px}
+
+/* Sredina: filteri + pjesme */
+.mid-col{min-width:0}
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.filter-bar.klizi{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+.filter-bar button{flex-shrink:0;min-height:34px;padding:5px 10px;font-size:13px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.search-row select,.search-row input{flex:1;min-width:160px}
+.lista{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:8px;
+  max-height:460px;
+  overflow:auto;
+  padding-right:2px;
+}
+.traka{
+  display:flex;
+  background:var(--card);
+  color:var(--ink);
+  border-radius:6px;
+  border-left:6px solid var(--red);
+  overflow:hidden;
+}
+.traka.sad{border-color:#d98b1c;box-shadow:0 0 0 3px var(--gold)}
+.traka .p{flex:1;min-width:0;text-align:left;background:none;border:0;border-radius:0;color:inherit;padding:8px 10px}
+.traka .p b,.traka .p span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.traka .p b{font-size:14px}
+.traka .p span{font-size:12px;color:#5a4134}
+.traka .m{background:#efe0bf;border:0;border-left:1px dashed #c4aa7e;border-radius:0;color:var(--ink);width:38px;padding:0;font-size:18px}
+
+/* Desni stupac: video + cover + red čekanja */
+.right-col{display:flex;flex-direction:column;gap:10px}
+#okvir{position:relative;aspect-ratio:16/9;background:#000;border:2px solid #6b88d8;border-radius:8px;overflow:hidden}
+#okvir iframe,#okvir #player{position:absolute;inset:0;width:100%;height:100%}
+.cover-row{
+  display:flex;align-items:center;gap:10px;
+  background:#112257;border:2px solid #5978cc;border-radius:8px;padding:8px;
+}
+.cover-row img{width:68px;height:50px;object-fit:cover;border-radius:5px;background:#081029;flex-shrink:0}
+.queue-count{
+  margin-left:auto;width:36px;height:36px;border-radius:50%;
+  background:#18a84a;border:2px solid #9effbe;color:#fff;
+  display:grid;place-items:center;font-weight:900;
+}
+#redc{list-style:none;margin:0;padding:0;max-height:175px;overflow:auto;background:#09112b;border:1px solid #3955a3;border-radius:8px;padding:6px 8px}
+#redc li{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #22356b;padding:4px 0;font-size:13px}
+#redc li:last-child{border-bottom:0}
+#redc button{border:0;background:none;padding:2px 6px;min-height:28px;color:#ff9397}
+
+/* Donji retro panel */
+.deck{
+  margin-top:14px;
+  background:linear-gradient(180deg,#251d47,#140f29);
+  border:2px solid #5d68b8;
+  border-radius:14px;
+  padding:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:8px}
+.arrow-btn{
+  width:56px;height:56px;padding:0;
+  background:linear-gradient(180deg,#f0494f,#9e1920);
+  border:2px solid #ff9a9e;
+  color:#fff;font-size:22px;font-weight:900;
+  clip-path:polygon(15% 0,85% 0,100% 15%,100% 85%,85% 100%,15% 100%,0 85%,0 15%);
+}
+.start-btn{
+  width:92px;height:92px;border-radius:18px;
+  background:linear-gradient(180deg,#ff5b61,#b31922);
+  border:3px solid #ffd447;
+  color:#ffd447;font-weight:900;font-size:18px;letter-spacing:1px;
+  box-shadow:0 6px 0 #6b0d13, 0 0 18px rgba(255,212,71,.35);
+}
+
+#poruka{padding:8px 12px;border-left:4px solid var(--gold);background:#172b66;border-radius:6px;margin-bottom:8px;overflow-wrap:anywhere}
+.dim{color:var(--dim);font-size:13px}
+
+dialog{background:#182759;color:var(--txt);border:2px solid var(--gold);border-radius:12px;max-width:640px;width:calc(100% - 24px);max-height:90vh;overflow:auto}
+dialog label{display:block;margin:10px 0 4px}
+dialog input,dialog select{width:100%}
+dialog a{color:var(--gold)}
+dialog ol{padding-left:22px}
+textarea{width:100%;height:170px;font:13px monospace;border-radius:8px;padding:8px;background:#0d1636;color:#fff;border:1px solid #5978cc}
+
+@media(max-width:980px){
+  .lcd-grid{grid-template-columns:1fr}
+  .kabinet{border-top-left-radius:48px;border-top-right-radius:48px}
+}
+</style>
+</head>
+<body>
+<div class="kabinet">
+  <div class="top-bar">
+    <span class="brand-badge">FREE PLAY · SOUNDBOX</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button id="bBilo" class="glavni">Pusti bilo što</button>
+      <button id="bTop">Najslušanije</button>
+      <button id="bPostavke">Postavke i baza</button>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="stars">★ ★ ★ ★ ★ ★</div>
+    <h1>Jukebox Music</h1>
+  </div>
+
+  <div class="ekran">
+    <div class="lcd-head">
+      <div class="timer" id="tajmer">00:00</div>
+      <div class="now-playing" id="svira">
+        <b>Ništa ne svira</b>
+        <span>Odaberi pjesmu ili stisni START</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button id="bPlay" class="glavni">Play / pauza</button>
+        <button id="bDalje">Sljedeća</button>
+        <a id="yt" class="dim" target="_blank" rel="noopener" hidden style="align-self:center;color:var(--gold)">YouTube</a>
+      </div>
+    </div>
+
+    <div id="poruka" role="status" hidden></div>
+
+    <div class="lcd-grid">
+      <aside class="left-col">
+        <div class="credits-box">
+          <div class="coin"><small>QUEUE</small><strong id="brojRed">0</strong></div>
+          <div class="badges">
+            <div class="mp3">YT / MP3</div>
+            <div>Balkanski katalog</div>
+            <div id="broj"></div>
+          </div>
+        </div>
+        <div class="grupe" id="fStil" aria-label="Kategorije"></div>
+      </aside>
+
+      <section class="mid-col">
+        <div class="filter-bar klizi" id="fDoba"></div>
+        <div class="search-row">
+          <select id="fIzv" aria-label="Izvođač"></select>
+          <input id="trazi" type="search" placeholder="Traži pjesmu ili izvođača..." aria-label="Traži pjesmu">
+        </div>
+        <div class="lista" id="lista"></div>
+        <p style="margin:8px 0 0"><button id="bJos" hidden>Prikaži još</button></p>
+      </section>
+
+      <aside class="right-col">
+        <div id="okvir"><div id="player"></div></div>
+        <div class="cover-row">
+          <img id="cover" alt="Omot" src="">
+          <div style="min-width:0">
+            <div style="font-weight:700;font-size:13px">Red čekanja</div>
+            <div class="dim" id="coverInfo">Čeka odabir</div>
+          </div>
+          <div class="queue-count" id="qBadge">0</div>
+        </div>
+        <ul id="redc"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="pad" aria-label="Kontrole">
+      <div></div>
+      <button class="arrow-btn" id="padGore" title="Prethodna kategorija">▲</button>
+      <div></div>
+      <button class="arrow-btn" id="padLijevo" title="Prethodna pjesma">◀</button>
+      <button class="arrow-btn" id="padDolje" title="Sljedeća kategorija">▼</button>
+      <button class="arrow-btn" id="padDesno" title="Sljedeća pjesma">▶</button>
+    </div>
+    <button class="start-btn" id="padStart">START</button>
+  </div>
+</div>
+
+<dialog id="dPost">
+  <h2>1. YouTube ključ</h2>
+  <ol>
+    <li>Otvori <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">Google Cloud Console</a> i napravi projekt.</li>
+    <li>Uključi <b>YouTube Data API v3</b>.</li>
+    <li>Pod Credentials napravi <b>API key</b> i ograniči ga na YouTube Data API v3.</li>
+  </ol>
+  <label for="kljuc">API ključ (ostaje samo u ovom pregledniku)</label>
+  <input id="kljuc" type="password" autocomplete="off">
+  <h2>2. Izvođači</h2>
+  <p class="dim">Jedan po retku: ime | stil. Dodaj ili obriši koga želiš.</p>
+  <textarea id="tIzv" aria-label="Popis izvođača"></textarea>
+  <h2>3. Baza</h2>
+  <div class="filter-bar">
+    <button id="bPuni" class="glavni">Napuni bazu</button>
+    <button id="bStop" hidden>Zaustavi</button>
+    <button id="bIzvoz">Izvezi JSON</button>
+    <button id="bUvoz">Uvezi JSON</button>
+  </div>
+  <input id="fUvoz" type="file" accept=".json" hidden>
+  <p id="stanje" class="dim" role="status"></p>
+  <button id="bZatvori">Zatvori</button>
+</dialog>
+
+<dialog id="dUredi">
+  <h2 id="uNaslov"></h2>
+  <label for="uStil">Stil</label><select id="uStil"></select>
+  <label for="uGod">Godina pjesme</label><input id="uGod" type="number" min="1950" max="2100">
+  <div class="filter-bar" style="margin-top:14px">
+    <button id="uSpremi" class="glavni">Spremi</button>
+    <button id="uRed">Dodaj u red</button>
+    <button id="uSakrij">Makni pjesmu</button>
+    <button id="uZatvori">Zatvori</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const POCETNI=`Ceca | Turbofolk
+Aca Lukas | Turbofolk
+Mile Kitić | Turbofolk
+Seka Aleksić | Turbofolk
+Dragana Mirković | Turbofolk
+Lepa Brena | Turbofolk
+Jelena Karleuša | Pop-folk i trap
+Dara Bubamara | Turbofolk
+Stoja | Turbofolk
+Indira Radić | Turbofolk
+Viki Miljković | Turbofolk
+Ana Nikolić | Pop-folk i trap
+Nikolija | Pop-folk i trap
+Milica Pavlović | Pop-folk i trap
+Milica Todorović | Pop-folk i trap
+Katarina Grujić | Pop-folk i trap
+Aleksandra Prijović | Pop-folk i trap
+Tea Tairović | Pop-folk i trap
+Rasta | Pop-folk i trap
+Jala Brat | Pop-folk i trap
+Buba Corelli | Pop-folk i trap
+Darko Lazić | Turbofolk
+Đani | Turbofolk
+Dado Polumenta | Turbofolk
+MC Stojan | Pop-folk i trap
+Sandra Afrika | Pop-folk i trap
+Goga Sekulić | Turbofolk
+Mina Kostić | Turbofolk
+Boban Rajović | Turbofolk
+Rada Manojlović | Turbofolk
+Tanja Savić | Turbofolk
+Saša Matić | Balade
+Dejan Matić | Balade
+Željko Joksimović | Balade
+Aco Pejović | Balade
+Adil Maksutović | Balade
+Halid Bešlić | Starije narodne
+Haris Džinović | Starije narodne
+Šaban Šaulić | Starije narodne
+Sinan Sakić | Starije narodne
+Miroslav Ilić | Starije narodne
+Halid Muslimović | Starije narodne
+Hanka Paldum | Starije narodne
+Vesna Zmijanac | Starije narodne
+Ana Bekuta | Starije narodne
+Zorica Brunclik | Starije narodne
+Nino Rešić | Starije narodne
+Džej Ramadanovski | Starije narodne
+Ljuba Aličić | Starije narodne
+Mitar Mirić | Starije narodne
+Keba | Starije narodne
+Šemsa Suljaković | Starije narodne`;
+const IZDAVACI=["grand production","city records","hayat production","hayat music","idj videos","idjvideos","idjtunes","gold audio video","vip production","renome","croatia records","pgp rts","diskos","bn music","bn televizija"];
+const DOBA=[["Sve godine",0,9999],["2016. do danas",2016,9999],["2006.–2015.",2006,2015],["1996.–2005.",1996,2005],["Prije 1996.",1,1995],["Nepoznata godina",-1,-1]];
+const API="https://www.googleapis.com/youtube/v3/";
+
+const citaj=(k,d)=>{try{return JSON.parse(localStorage.getItem("jb_"+k))??d}catch(e){return d}};
+const pisi=(k,v)=>{try{localStorage.setItem("jb_"+k,JSON.stringify(v));return true}catch(e){poruka("Preglednik nema mjesta za spremanje. Izvezi bazu u JSON.");return false}};
+let pjesme=citaj("pjesme",[]),kanali=citaj("kanali",{}),ispravci=citaj("ispravci",{}),popis=citaj("popis",POCETNI);
+let stil="Sve",doba=0,poTop=true,limit=120,red=[],sad=null,povijest=[],player=null,spreman=false,cekaj=null,greske=0,stop=false,uredjujem=null,tajmerInt=null;
+
+function poruka(t){$("poruka").hidden=!t;$("poruka").textContent=t||""}
+const CIR={а:"a",б:"b",в:"v",г:"g",д:"d",ђ:"dj",е:"e",ж:"z",з:"z",и:"i",ј:"j",к:"k",л:"l",љ:"lj",м:"m",н:"n",њ:"nj",о:"o",п:"p",р:"r",с:"s",т:"t",ћ:"c",у:"u",ф:"f",х:"h",ц:"c",ч:"c",џ:"dz",ш:"s"};
+const norm=s=>s.toLowerCase().replace(/[а-џ]/g,c=>CIR[c]||c).replace(/đ/g,"dj").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const izvodjaci=()=>popis.split("\n").map(r=>r.split("|").map(x=>x.trim())).filter(r=>r[0]).map(r=>({ime:r[0],stil:r[1]||"Ostalo"}));
+const ima=(t,ime)=>(" "+norm(t)+" ").includes(" "+norm(ime)+" ");
+const cistKanal=s=>norm(s).replace(/\b(official|oficial|zvanicni|sluzbeni|kanal|channel|topic|music|tv|vevo)\b/g," ").replace(/\s+/g," ").trim();
+const sluzbeni=(kanal,ime)=>cistKanal(kanal)===norm(ime)||norm(kanal).replace(/ /g,"")===norm(ime).replace(/ /g,"")+"vevo"||IZDAVACI.includes(norm(kanal));
+const sekunde=d=>{const m=/^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||"");return m?(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0):0};
+function godina(naslov,opis){
+  const ok=g=>g>=1950&&g<=new Date().getFullYear()?g:0;
+  let m=/Released on:\s*(\d{4})/i.exec(opis)||/[℗©]\s*(\d{4})/.exec(opis);
+  const n=[...naslov.matchAll(/\b(19[5-9]\d|20[0-4]\d)\b/g)].map(x=>+x[1]);
+  if(/\b(live|uzivo|koncert)\b/.test(norm(naslov)))return 0;
+  return (n.length&&ok(Math.min(...n)))||(m&&ok(+m[1]))||0;
+}
+function cistNaslov(t,ime){
+  let s=t.replace(/[\(\[][^)\]]*\b(official|oficial|audio|video|hd|4k|lyrics?|tekst|spot|remaster\w*|19\d\d|20\d\d)\b[^)\]]*[\)\]]/gi," ").replace(/\b(official (music )?video|official audio)\b/gi," ").replace(/\s+/g," ").trim();
+  const d=s.split(/\s+[-–—|]\s+/);
+  if(d.length>1&&ima(d[0],ime))s=d.slice(1).join(" - ");
+  return s.replace(/^[\s\-–|]+|[\s\-–|]+$/g,"")||t;
+}
+const LOSE=/\b(karaoke|cover|reakcija|reaction|mix|najava|trailer|teaser|intervju|emisija|epizoda|uzivo cela|ceo album|full album|behind the scenes|shorts)\b/;
+
+class ApiGreska extends Error{}
+async function api(put,par){
+  const u=new URL(API+put);for(const k in par)u.searchParams.set(k,par[k]);u.searchParams.set("key",citaj("kljuc",""));
+  let r,j;
+  try{r=await fetch(u);j=await r.json()}catch(e){throw new ApiGreska("Nema veze s YouTubeom. Provjeri internet i pokušaj ponovno.")}
+  if(r.ok)return j;
+  const raz=j.error?.errors?.[0]?.reason||"";
+  if(r.status===404)return{items:[]};
+  if(/quota|rateLimit/i.test(raz)||r.status===429)throw new ApiGreska("Dnevni limit je potrošen. Dosadašnje je spremljeno, nastavi sutra istim gumbom.");
+  throw new ApiGreska("YouTube je odbio zahtjev: "+(j.error?.message||r.status).replace(/<[^>]*>/g,""));
+}
+async function kanalVidei(id,max){
+  let out=[],t="";
+  do{const p={part:"contentDetails",playlistId:"UU"+id.slice(2),maxResults:50};if(t)p.pageToken=t;
+    const j=await api("playlistItems",p);out.push(...(j.items||[]).map(x=>x.contentDetails.videoId));t=j.nextPageToken;
+  }while(t&&out.length<max&&!stop);
+  return out;
+}
+async function detalji(ids,a){
+  const out=[];
+  for(let i=0;i<ids.length;i+=50){
+    const j=await api("videos",{part:"snippet,contentDetails,status,statistics",id:ids.slice(i,i+50).join(","),maxResults:50});
+    for(const v of j.items||[]){
+      const s=v.snippet,tr=sekunde(v.contentDetails?.duration),rr=v.contentDetails?.regionRestriction;
+      if(!sluzbeni(s.channelTitle,a.ime))continue;
+      if(!(ima(s.title,a.ime)||cistKanal(s.channelTitle)===norm(a.ime)))continue;
+      if(!v.status?.embeddable||tr<90||tr>540||LOSE.test(norm(s.title)))continue;
+      if(rr&&(rr.blocked?.includes("HR")||(rr.allowed&&!rr.allowed.includes("HR"))))continue;
+      out.push({id:v.id,i:a.ime,n:cistNaslov(s.title,a.ime),s:a.stil,g:godina(s.title,s.description||""),v:+(v.statistics?.viewCount||0),t:tr});
+    }
+  }
+  const m=new Map();
+  for(const p of out.sort((x,y)=>y.v-x.v)){const k=norm(p.n),b=m.get(k);if(!b)m.set(k,p);else if(p.g&&(!b.g||p.g<b.g))b.g=p.g}
+  return [...m.values()];
+}
+async function puni(){
+  const k=$("kljuc").value.trim();if(!k){$("stanje").textContent="Prvo upiši API ključ.";$("kljuc").focus();return}
+  pisi("kljuc",k);popis=$("tIzv").value;pisi("popis",popis);
+  const svi=izvodjaci(),imena=new Set(svi.map(a=>a.ime));
+  pjesme=pjesme.filter(p=>imena.has(p.i));
+  stop=false;$("bPuni").disabled=true;$("bStop").hidden=false;
+  const ima0=new Set(pjesme.map(p=>p.i));svi.sort((a,b)=>ima0.has(a.ime)-ima0.has(b.ime));
+  let kraj="Gotovo";
+  try{
+    for(let n=0;n<svi.length&&!stop;n++){
+      const a=svi[n];$("stanje").textContent=`${n+1}/${svi.length}: ${a.ime} (u bazi ${pjesme.length} pjesama)`;
+      let z=kanali[a.ime];
+      if(!z){
+        const j=await api("search",{part:"snippet",type:"video",q:a.ime+" pjesma",videoCategoryId:10,videoEmbeddable:"true",regionCode:"HR",maxResults:50});
+        z={k:[],v:[]};
+        for(const x of j.items||[]){const c=x.snippet;if(!sluzbeni(c.channelTitle,a.ime))continue;
+          z.v.push(x.id.videoId);if(!IZDAVACI.includes(norm(c.channelTitle))&&!z.k.includes(c.channelId))z.k.push(c.channelId)}
+        if(z.v.length){kanali[a.ime]=z;pisi("kanali",kanali)}
+      }
+      let ids=[...z.v];for(const c of z.k)ids.push(...await kanalVidei(c,400));
+      if(stop)break;
+      const nove=await detalji([...new Set(ids)],a);
+      pjesme=pjesme.filter(p=>p.i!==a.ime).concat(nove);
+      if(!pisi("pjesme",pjesme))break;
+    }
+    if(stop)kraj="Zaustavljeno";
+  }catch(e){kraj=e instanceof ApiGreska?e.message:"Greška: "+e.message}
+  const bez=svi.filter(a=>!pjesme.some(p=>p.i===a.ime)).map(a=>a.ime);
+  $("stanje").textContent=`${kraj.replace(/\.$/,"")}. U bazi je ${pjesme.length} pjesama.`+(bez.length?` Bez pjesama: ${bez.join(", ")}.`:"");
+  $("bPuni").disabled=false;$("bStop").hidden=true;filtri();crtaj();
+}
+
+const pun=p=>({...p,...(ispravci[p.id]||{})});
+function filtrirane(){
+  const q=norm($("trazi").value),iz=$("fIzv").value,[,od,dd]=DOBA[doba];
+  const l=pjesme.map(pun).filter(p=>!p.x&&(stil==="Sve"||p.s===stil)&&(!iz||p.i===iz)&&(doba===0||(od<0?!p.g:p.g>=od&&p.g<=dd))&&(!q||norm(p.i+" "+p.n).includes(q)));
+  return l.sort(poTop?(a,b)=>b.v-a.v:(a,b)=>a.i.localeCompare(b.i,"hr")||a.n.localeCompare(b.n,"hr"));
+}
+const stilovi=()=>[...new Set([...izvodjaci().map(a=>a.stil),...pjesme.map(p=>pun(p).s)])];
+function gumbi(el,arr,akt,fn){el.replaceChildren(...arr.map((t,i)=>{const b=document.createElement("button");b.textContent=t;const on=akt(t,i);b.className=on?"on":"";b.setAttribute("aria-pressed",on);b.onclick=()=>{fn(t,i);limit=120;filtri();crtaj()};return b}))}
+function filtri(){
+  const st=["Sve",...stilovi()];
+  gumbi($("fStil"),st,t=>t===stil,t=>stil=t);
+  gumbi($("fDoba"),DOBA.map(d=>d[0]),(t,i)=>i===doba,(t,i)=>doba=i);
+  const v=$("fIzv").value,im=[...new Set(pjesme.map(p=>p.i))].sort((a,b)=>a.localeCompare(b,"hr"));
+  $("fIzv").replaceChildren(new Option("Svi izvođači",""),...im.map(i=>new Option(i,i)));$("fIzv").value=im.includes(v)?v:"";
+  $("bTop").className=poTop?"on":"";$("bTop").setAttribute("aria-pressed",poTop);
+}
+function crtaj(){
+  const l=filtrirane();
+  $("broj").textContent=pjesme.length?`${l.length} pjesama`:"Baza je prazna";
+  if(!pjesme.length)poruka("Baza je prazna. Otvori „Postavke i baza”, upiši ključ i stisni „Napuni bazu”.");
+  $("lista").replaceChildren(...l.slice(0,limit).map(p=>{
+    const d=document.createElement("div");d.className="traka"+(sad?.id===p.id?" sad":"");
+    const b=document.createElement("button");b.className="p";const n=document.createElement("b"),i=document.createElement("span");
+    n.textContent=p.n;i.textContent=p.i+(p.g?" · "+p.g:"");b.append(n,i);b.title=p.i+" - "+p.n;b.onclick=()=>pusti(p);
+    const m=document.createElement("button");m.className="m";m.textContent="+";m.setAttribute("aria-label","Dodaj u red: "+p.n);m.onclick=()=>{red.push(p);crtajRed()};
+    const e=document.createElement("button");e.className="m";e.textContent="⋯";e.setAttribute("aria-label","Uredi: "+p.n);e.onclick=()=>uredi(p);
+    d.append(b,m,e);return d}));
+  $("bJos").hidden=l.length<=limit;
+}
+function crtajRed(){
+  $("brojRed").textContent=red.length;
+  $("qBadge").textContent=red.length;
+  $("coverInfo").textContent=red.length?`Sljedeća: ${red[0].i} - ${red[0].n}`:"Auto-playlist aktivna";
+  if(!red.length){const li=document.createElement("li");li.className="dim";li.textContent="Prazan. Nakon pjesme ide sljedeća iz odabrane kategorije.";$("redc").replaceChildren(li);return}
+  $("redc").replaceChildren(...red.map((p,i)=>{const li=document.createElement("li"),s=document.createElement("span"),b=document.createElement("button");s.textContent=p.i+" - "+p.n;b.textContent="✕";b.setAttribute("aria-label","Makni iz reda");b.onclick=()=>{red.splice(i,1);crtajRed()};li.append(s,b);return li}));
+}
+function fmt(sec){const m=Math.floor(sec/60),s=Math.floor(sec%60);return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function startTajmer(){
+  clearInterval(tajmerInt);
+  tajmerInt=setInterval(()=>{
+    if(!spreman||!player?.getCurrentTime)return;
+    const cur=player.getCurrentTime()||0,dur=player.getDuration()||0;
+    $("tajmer").textContent=dur?`${fmt(cur)}/${fmt(dur)}`:fmt(cur);
+  },500);
+}
+function pusti(p){
+  sad=p;povijest.push(p.id);if(povijest.length>300)povijest.shift();
+  const s=$("svira");s.replaceChildren();const b=document.createElement("b"),i=document.createElement("span");b.textContent=p.n;i.textContent=p.i+(p.g?" · "+p.g:"");s.append(b,i);
+  $("cover").src=`https://i.ytimg.com/vi/${encodeURIComponent(p.id)}/hqdefault.jpg`;
+  $("yt").href="https://www.youtube.com/watch?v="+encodeURIComponent(p.id);$("yt").hidden=false;
+  if(spreman)player.loadVideoById(p.id);else{cekaj=p.id;ucitajPlayer()}
+  startTajmer();crtaj();
+}
+function sljedeca(){
+  if(red.length){const p=red.shift();crtajRed();return pusti(p)}
+  const l=filtrirane();if(!l.length)return;
+  const i=l.findIndex(p=>p.id===sad?.id);pusti(l[(i+1)%l.length]);
+}
+function prethodna(){
+  const l=filtrirane();if(!l.length)return;
+  const i=l.findIndex(p=>p.id===sad?.id);pusti(l[(i-1+l.length)%l.length]);
+}
+function pomakniStil(dir){
+  const st=["Sve",...stilovi()];
+  const idx=Math.max(0,st.indexOf(stil));
+  stil=st[(idx+dir+st.length)%st.length];
+  limit=120;filtri();crtaj();
+}
+function biloSto(){
+  const l=filtrirane();if(!l.length)return poruka("Nema pjesama u ovoj kategoriji.");
+  const svj=l.filter(p=>!povijest.includes(p.id)),iz=[...(svj.length?svj:l)];
+  for(let i=iz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[iz[i],iz[j]]=[iz[j],iz[i]]}
+  red=iz.slice(1,31);crtajRed();pusti(iz[0]);
+}
+let ucitava=false;
+function ucitajPlayer(){
+  if(ucitava)return;ucitava=true;
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{ucitava=false;poruka("YouTube player se nije učitao. Provjeri internet.")};document.head.append(s);
+}
+window.onYouTubeIframeAPIReady=()=>{
+  const v={playsinline:1,rel:0};if(location.protocol.startsWith("http"))v.origin=location.origin;
+  player=new YT.Player("player",{width:"100%",height:"100%",playerVars:v,events:{
+    onReady:()=>{spreman=true;if(cekaj){player.loadVideoById(cekaj);cekaj=null}startTajmer()},
+    onStateChange:e=>{if(e.data===1){greske=0;poruka("")}if(e.data===0)sljedeca()},
+    onError:e=>{
+      if(e.data===153||(e.data!==100&&location.protocol==="file:"))return poruka("YouTube ne dopušta puštanje iz datoteke otvorene dvoklikom. Pokreni: python -m http.server 8000");
+      if(++greske>=5)return poruka("Pet pjesama zaredom ne radi. Osvježi bazu u postavkama.");
+      poruka("Ova pjesma se ne može pustiti, idem na sljedeću.");setTimeout(sljedeca,1200)}
+  }});
+};
+function uredi(p){uredjujem=p;$("uNaslov").textContent=p.i+" - "+p.n;$("uStil").replaceChildren(...stilovi().map(s=>new Option(s,s)));$("uStil").value=p.s;$("uGod").value=p.g||"";$("dUredi").showModal()}
+function ispravi(o){ispravci[uredjujem.id]={...(ispravci[uredjujem.id]||{}),...o};pisi("ispravci",ispravci);$("dUredi").close();filtri();crtaj()}
+
+$("uSpremi").onclick=()=>ispravi({s:$("uStil").value,g:+$("uGod").value||0});
+$("uSakrij").onclick=()=>ispravi({x:1});
+$("uRed").onclick=()=>{red.push(uredjujem);crtajRed();$("dUredi").close()};
+$("uZatvori").onclick=()=>$("dUredi").close();
+$("bPostavke").onclick=()=>{$("kljuc").value=citaj("kljuc","");$("tIzv").value=popis;$("dPost").showModal()};
+$("bZatvori").onclick=()=>{popis=$("tIzv").value;pisi("popis",popis);$("dPost").close();filtri();crtaj()};
+$("bPuni").onclick=puni;$("bStop").onclick=()=>{stop=true};
+$("bPlay").onclick=()=>{if(!sad)return sljedeca();if(!spreman)return;player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
+$("bDalje").onclick=sljedeca;$("bBilo").onclick=biloSto;
+$("bTop").onclick=()=>{poTop=!poTop;filtri();crtaj()};
+$("fIzv").onchange=$("trazi").oninput=()=>{limit=120;crtaj()};
+$("bJos").onclick=()=>{limit+=120;crtaj()};
+$("padGore").onclick=()=>pomakniStil(-1);
+$("padDolje").onclick=()=>pomakniStil(1);
+$("padLijevo").onclick=prethodna;
+$("padDesno").onclick=sljedeca;
+$("padStart").onclick=()=>{if(!sad)return biloSto();if(spreman)player.getPlayerState()===1?player.pauseVideo():player.playVideo()};
+
+$("bIzvoz").onclick=()=>{
+  const d=pjesme.map(pun).filter(p=>!p.x).map(p=>({id:p.id,izvodjac:p.i,naslov:p.n,stil:p.s,godina:p.g||null,pregledi:p.v,trajanje:p.t,link:"https://www.youtube.com/watch?v="+p.id}));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:"application/json"}));a.download="pjesme.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$("bUvoz").onclick=()=>$("fUvoz").click();
+$("fUvoz").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const d=JSON.parse(await f.text()).filter(x=>/^[\w-]{11}$/.test(x.id)&&x.naslov&&x.izvodjac).map(x=>({id:x.id,i:String(x.izvodjac),n:String(x.naslov),s:String(x.stil||"Ostalo"),g:+x.godina||0,v:+x.pregledi||0,t:+x.trajanje||0}));
+    const m=new Map(pjesme.map(p=>[p.id,p]));d.forEach(p=>m.set(p.id,p));pjesme=[...m.values()];pisi("pjesme",pjesme);$("stanje").textContent=`Uvezeno: ${d.length} pjesama.`;filtri();crtaj()
+  }catch(x){$("stanje").textContent="Ta datoteka nije ispravan popis pjesama."}};
+filtri();crtaj();crtajRed();
+</script>
+</body>
+</html>
